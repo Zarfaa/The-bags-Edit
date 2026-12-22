@@ -64,7 +64,7 @@ export default function Home() {
       </section>
 
       <section className="section container">
-        <h2 className="section-title left">Shop by category</h2>
+        <h2 className="section-title">Shop by category</h2>
         <div className="grid cats">
           {cats.map((c) => {
             const rep = inCollection(c.handle).find((p) => p.images.length)

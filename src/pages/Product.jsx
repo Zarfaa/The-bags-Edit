@@ -81,7 +81,7 @@ export default function Product() {
             {off > 0 && <span className="off">{off}% off</span>}
           </p>
           {product.colorName && <p className="muted">Colour: <strong>{product.colorName}</strong></p>}
-          <div className="desc" dangerouslySetInnerHTML={{ __html: product.description }} />
+          <div className="desc" dangerouslySetInnerHTML={{ __html: product.description.replace(/<p>(\s|&nbsp;|<br\s*\/?>)*<\/p>/gi, '').trim() }} />
           {product.material && <p className="pill">{product.material}</p>}
 
           <div className="buy" ref={buyRef}>
