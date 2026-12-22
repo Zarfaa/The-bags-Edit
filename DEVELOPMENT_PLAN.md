@@ -93,7 +93,7 @@ The-bags-Edit/
 
 **Done when:** a test order can be filled in end to end (still posting to a mock).
 
-### Phase 3: Order intake and email alerts (about 0.5 day)
+### Phase 3: Order intake and email alerts (about 0.5 day) — CODE DONE, owner deploys the script
 - [ ] Write `apps-script/Code.gs`: `doPost` validates the payload, generates an order ID, appends a row to `Orders`, sends an email to the owner, and returns JSON.
 - [ ] Deploy as a Web app (execute as owner, access: anyone); put the URL in `VITE_ORDERS_API_URL`.
 - [ ] Add a confirmation email to the customer if they provided an email.

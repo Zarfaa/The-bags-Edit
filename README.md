@@ -16,6 +16,7 @@ npm run dev
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build into `dist/` |
 | `npm run products` | Rebuild `src/data/products.json` from `scripts/input/products_export.csv` (a fresh Shopify export) |
+| `node scripts/test-apps-script.mjs` | Test the order script (apps-script/Code.gs) against mocked Google services |
 | `npm run images` | Download product images from the Shopify CDN into `public/images/` and point `products.json` at them (run with network access to `cdn.shopify.com`) |
 
 ## Settings
@@ -26,5 +27,5 @@ Shipping (flat Rs 199, free above Rs 3,999), payment methods, WhatsApp number an
 
 - [x] Phase 1: catalog, shop, product pages, cart state
 - [x] Phase 2: checkout (COD + bank transfer). Orders are simulated until Phase 3 connects the Google Sheet
-- [ ] Phase 3: order emails
+- [x] Phase 3: order intake and emails (code ready; follow `docs/PHASE3_SETUP.md` to deploy)
 - [ ] Phase 4: photo reviews

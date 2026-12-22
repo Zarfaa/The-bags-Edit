@@ -1,0 +1,277 @@
+/**
+ * The Bags Edit: order intake (Phase 3)
+ *
+ * Paste this file into a Google Sheet's Apps Script editor (Extensions > Apps Script).
+ * It receives orders from the website, saves them to the "Orders" tab, emails the owner,
+ * and (optionally) emails the customer a confirmation.
+ * Setup steps: docs/PHASE3_SETUP.md
+ */
+
+const CONFIG = {
+  OWNER_EMAIL: 'thebagsedit0@gmail.com', // new-order alerts go here
+  STORE_NAME: 'The Bags Edit',
+  ORDERS_SHEET: 'Orders',
+  TIMEZONE: 'Asia/Karachi',
+
+  // Keep in sync with src/config.js on the website
+  FLAT_SHIPPING: 199,
+  FREE_SHIPPING_ABOVE: 3999, // set to null to disable free shipping
+
+  SEND_CUSTOMER_EMAIL: true, // only when the customer typed an email address
+  BANK_DETAILS: '', // plain text shown in bank-transfer confirmation emails, e.g. 'Meezan Bank, Title: ..., Acc: ...'
+
+  DEDUPE_SECONDS: 60, // identical order within this window is treated as a double-click
+  MAX_ORDERS_PER_PHONE_PER_HOUR: 5,
+  MAX_ITEMS: 30,
+  MAX_QTY: 20,
+};
+
+const HEADERS = [
+  'Order ID', 'Created (PKT)', 'Name', 'Phone', 'Email', 'Address', 'City', 'Notes',
+  'Items', 'Subtotal', 'Shipping', 'Total', 'Payment', 'Status', 'Flags', 'Items JSON',
+];
+const STATUSES = ['New', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+const PAYMENT_LABELS = { cod: 'Cash on Delivery', bank: 'Bank Transfer' };
+
+/* ---------- web app entry points ---------- */
+
+function doPost(e) {
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (body.action === 'order') return json_(handleOrder_(body));
+    return json_({ ok: false, error: 'Unknown action' });
+  } catch (err) {
+    console.error(err && err.stack ? err.stack : err);
+    return json_({ ok: false, error: 'Server error' });
+  }
+}
+
+function doGet() {
+  return json_({ ok: true, service: CONFIG.STORE_NAME + ' orders', time: new Date().toISOString() });
+}
+
+/** Run once from the editor: creates the sheet, asks for permissions and sends a test email. */
+function setup() {
+  getOrdersSheet_();
+  MailApp.sendEmail(CONFIG.OWNER_EMAIL, CONFIG.STORE_NAME + ': order alerts are set up', 'If you can read this, new-order emails will reach this inbox.');
+  console.log('Setup complete. Now deploy as a web app (see docs/PHASE3_SETUP.md).');
+}
+
+/* ---------- order handling ---------- */
+
+function handleOrder_(body) {
+  // Bots fill the hidden "website" field; humans never see it.
+  if (body.website) return { ok: false, error: 'Rejected' };
+
+  const clean = validateOrder_(body);
+  if (clean.error) return { ok: false, error: clean.error };
+
+  const cache = CacheService.getScriptCache();
+
+  // Double-click / retry protection: same phone + same basket within a minute returns the first order.
+  const dupeKey = 'dd_' + hash_(clean.phone + '|' + clean.itemsKey + '|' + clean.paymentMethod);
+  const existing = cache.get(dupeKey);
+  if (existing) return { ok: true, orderId: existing, duplicate: true };
+
+  // Simple abuse limit per phone number.
+  const rlKey = 'rl_' + clean.phone;
+  const count = Number(cache.get(rlKey) || 0);
+  if (count >= CONFIG.MAX_ORDERS_PER_PHONE_PER_HOUR) return { ok: false, error: 'Too many orders from this number. Please contact us directly.' };
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  let order;
+  try {
+    order = Object.assign({}, clean, { orderId: nextOrderId_(), createdAt: new Date() });
+    appendOrder_(order);
+  } finally {
+    lock.releaseLock();
+  }
+
+  cache.put(dupeKey, order.orderId, CONFIG.DEDUPE_SECONDS);
+  cache.put(rlKey, String(count + 1), 3600);
+
+  const emailProblems = [];
+  try { notifyOwner_(order); } catch (err) { emailProblems.push('owner email failed: ' + err); console.error(err); }
+  if (CONFIG.SEND_CUSTOMER_EMAIL && order.email) {
+    try { notifyCustomer_(order); } catch (err) { emailProblems.push('customer email failed: ' + err); console.error(err); }
+  }
+  if (emailProblems.length) flagOrder_(order.orderId, emailProblems.join('; '));
+
+  return { ok: true, orderId: order.orderId };
+}
+
+/** Validates the payload and recomputes totals on the server so the client can't set its own. */
+function validateOrder_(b) {
+  const c = b.customer || {};
+  const name = str_(c.name, 80);
+  const phone = normalizePhone_(c.phone);
+  const email = str_(c.email, 120);
+  const address = str_(c.address, 300);
+  const city = str_(c.city, 60);
+  const notes = str_(c.notes, 400);
+
+  if (name.length < 3) return { error: 'Please enter your full name.' };
+  if (!phone) return { error: 'Please enter a valid Pakistani mobile number.' };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please check your email address.' };
+  if (address.length < 10) return { error: 'Please enter your full delivery address.' };
+  if (city.length < 2) return { error: 'Please enter your city.' };
+
+  const paymentMethod = PAYMENT_LABELS[b.paymentMethod] ? b.paymentMethod : null;
+  if (!paymentMethod) return { error: 'Please choose a payment method.' };
+
+  const rawItems = Array.isArray(b.items) ? b.items : [];
+  if (!rawItems.length || rawItems.length > CONFIG.MAX_ITEMS) return { error: 'Your cart is empty or too large.' };
+  const items = [];
+  for (let i = 0; i < rawItems.length; i++) {
+    const it = rawItems[i];
+    const qty = Math.floor(Number(it.qty));
+    const price = Number(it.price);
+    if (!(qty >= 1 && qty <= CONFIG.MAX_QTY) || !(price >= 0 && price < 1000000)) return { error: 'Invalid item in cart.' };
+    items.push({ handle: str_(it.handle, 100), title: str_(it.title, 120), price: Math.round(price), qty: qty });
+  }
+
+  const subtotal = items.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
+  const shipping = CONFIG.FREE_SHIPPING_ABOVE && subtotal >= CONFIG.FREE_SHIPPING_ABOVE ? 0 : CONFIG.FLAT_SHIPPING;
+  const total = subtotal + shipping;
+
+  const flags = [];
+  if (Number(b.total) !== total) flags.push('TOTAL MISMATCH: website said Rs ' + Number(b.total) + ', server calculated Rs ' + total + '. Check prices before confirming.');
+
+  return {
+    name: name, phone: phone, email: email, address: address, city: city, notes: notes,
+    items: items, itemsKey: items.map(function (i) { return i.handle + 'x' + i.qty; }).join(','),
+    subtotal: subtotal, shipping: shipping, total: total, paymentMethod: paymentMethod, flags: flags,
+  };
+}
+
+/* ---------- sheet ---------- */
+
+function getOrdersSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(CONFIG.ORDERS_SHEET);
+  if (!sheet) sheet = ss.insertSheet(CONFIG.ORDERS_SHEET);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#fddde8');
+    const statusCol = HEADERS.indexOf('Status') + 1;
+    sheet.getRange(2, statusCol, 1000, 1).setDataValidation(
+      SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build()
+    );
+  }
+  return sheet;
+}
+
+function appendOrder_(o) {
+  const sheet = getOrdersSheet_();
+  sheet.appendRow([
+    o.orderId,
+    Utilities.formatDate(o.createdAt, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm'),
+    o.name, "'" + o.phone, o.email, o.address, o.city, o.notes,
+    itemsText_(o.items), o.subtotal, o.shipping, o.total,
+    PAYMENT_LABELS[o.paymentMethod], 'New', o.flags.join(' | '), JSON.stringify(o.items),
+  ]);
+}
+
+function flagOrder_(orderId, text) {
+  const sheet = getOrdersSheet_();
+  const ids = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();
+  const flagCol = HEADERS.indexOf('Flags') + 1;
+  for (let r = ids.length - 1; r >= 1; r--) {
+    if (ids[r][0] === orderId) {
+      const cell = sheet.getRange(r + 1, flagCol);
+      cell.setValue([cell.getValue(), text].filter(String).join(' | '));
+      return;
+    }
+  }
+}
+
+function nextOrderId_() {
+  const props = PropertiesService.getScriptProperties();
+  const today = Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyMMdd');
+  const seq = Number(props.getProperty('SEQ_' + today) || 0) + 1;
+  props.setProperty('SEQ_' + today, String(seq));
+  return 'TBE-' + today + '-' + String(seq).padStart(3, '0');
+}
+
+/* ---------- emails ---------- */
+
+function notifyOwner_(o) {
+  const pay = PAYMENT_LABELS[o.paymentMethod];
+  const subject = 'New order ' + o.orderId + ' | ' + o.name + ' | Rs ' + fmt_(o.total) + ' (' + pay + ')';
+  const wa = 'https://wa.me/' + toIntlPhone_(o.phone);
+  const lines = [
+    'New order ' + o.orderId,
+    '',
+    'Customer: ' + o.name,
+    'Phone: ' + o.phone + '  (WhatsApp: ' + wa + ')',
+    o.email ? 'Email: ' + o.email : null,
+    'Address: ' + o.address + ', ' + o.city,
+    o.notes ? 'Notes: ' + o.notes : null,
+    '',
+    'Items:',
+    itemsText_(o.items),
+    '',
+    'Subtotal: Rs ' + fmt_(o.subtotal),
+    'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
+    'TOTAL: Rs ' + fmt_(o.total) + '  (' + pay + ')',
+    o.paymentMethod === 'bank' ? '\nBANK TRANSFER: wait for the payment screenshot before shipping.' : '\nCash on Delivery: confirm with the customer by call/WhatsApp before shipping.',
+    o.flags.length ? '\nWARNING: ' + o.flags.join(' | ') : null,
+  ].filter(function (l) { return l !== null; });
+
+  const rows = o.items.map(function (i) {
+    return '<tr><td>' + esc_(i.qty + ' × ' + i.title) + '</td><td align="right">Rs ' + fmt_(i.price * i.qty) + '</td></tr>';
+  }).join('');
+  const html =
+    '<div style="font-family:Arial,sans-serif;max-width:520px">' +
+    '<h2 style="color:#7b1e3a;margin:0 0 8px">New order ' + esc_(o.orderId) + '</h2>' +
+    (o.flags.length ? '<p style="background:#fdecea;padding:8px;border-radius:6px"><b>Warning:</b> ' + esc_(o.flags.join(' | ')) + '</p>' : '') +
+    '<p><b>' + esc_(o.name) + '</b><br>' + esc_(o.phone) + ' · <a href="' + wa + '">WhatsApp</a>' + (o.email ? '<br>' + esc_(o.email) : '') +
+    '<br>' + esc_(o.address) + ', ' + esc_(o.city) + (o.notes ? '<br><i>' + esc_(o.notes) + '</i>' : '') + '</p>' +
+    '<table width="100%" cellpadding="4" style="border-top:1px solid #eee;border-bottom:1px solid #eee">' + rows + '</table>' +
+    '<p>Subtotal Rs ' + fmt_(o.subtotal) + '<br>Shipping ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') +
+    '<br><b>Total Rs ' + fmt_(o.total) + '</b> · ' + esc_(pay) + '</p></div>';
+
+  MailApp.sendEmail({ to: CONFIG.OWNER_EMAIL, subject: subject, body: lines.join('\n'), htmlBody: html, name: CONFIG.STORE_NAME + ' orders' });
+}
+
+function notifyCustomer_(o) {
+  const pay = PAYMENT_LABELS[o.paymentMethod];
+  const bankLine = o.paymentMethod === 'bank'
+    ? '\nPlease transfer Rs ' + fmt_(o.total) + (CONFIG.BANK_DETAILS ? ' to:\n' + CONFIG.BANK_DETAILS : ' (we will send our bank details shortly)') + '\nThen reply with the payment screenshot and your order number.\n'
+    : '\nYou will pay Rs ' + fmt_(o.total) + ' in cash when your order arrives.\n';
+  const body = [
+    'Hi ' + o.name.split(' ')[0] + ',',
+    '',
+    'Thank you for shopping with ' + CONFIG.STORE_NAME + '! We have received your order ' + o.orderId + '.',
+    '',
+    itemsText_(o.items),
+    'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
+    'Total: Rs ' + fmt_(o.total) + ' (' + pay + ')',
+    bankLine,
+    'Delivery to: ' + o.address + ', ' + o.city,
+    '',
+    'We will contact you on ' + o.phone + ' to confirm your order.',
+    '',
+    CONFIG.STORE_NAME,
+  ].join('\n');
+  MailApp.sendEmail({ to: o.email, subject: 'Your ' + CONFIG.STORE_NAME + ' order ' + o.orderId, body: body, name: CONFIG.STORE_NAME, replyTo: CONFIG.OWNER_EMAIL });
+}
+
+/* ---------- helpers ---------- */
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+function str_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, max); }
+function fmt_(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function esc_(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function itemsText_(items) { return items.map(function (i) { return i.qty + ' × ' + i.title + ' @ Rs ' + fmt_(i.price); }).join('\n'); }
+function normalizePhone_(input) {
+  const d = String(input == null ? '' : input).replace(/[\s\-()]/g, '');
+  const m = d.match(/^(?:\+92|0092|92|0)(3\d{9})$/);
+  return m ? '0' + m[1] : null;
+}
+function toIntlPhone_(local) { return '92' + local.slice(1); }
+function hash_(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h >>> 0); }

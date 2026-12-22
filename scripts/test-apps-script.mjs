@@ -1,0 +1,115 @@
+// Runs apps-script/Code.gs against mocked Google services to check the order logic.
+// Usage: node scripts/test-apps-script.mjs
+import fs from 'node:fs'
+import vm from 'node:vm'
+import assert from 'node:assert/strict'
+
+function makeEnv({ failMail = false } = {}) {
+  const rows = []
+  const mails = []
+  const cacheStore = new Map()
+  const props = new Map()
+  const sheet = {
+    getLastRow: () => rows.length,
+    appendRow: (r) => rows.push(r),
+    setFrozenRows() {},
+    getRange: (r, c) => ({
+      setFontWeight() { return this }, setBackground() { return this }, setDataValidation() { return this },
+      getValues: () => rows.map((x) => [x[0]]),
+      getValue: () => rows[r - 1][c - 1] ?? '',
+      setValue: (v) => { rows[r - 1][c - 1] = v },
+    }),
+  }
+  const ctx = {
+    console: { ...console, error() {} }, // the script logs expected failures; keep test output clean
+    SpreadsheetApp: {
+      getActiveSpreadsheet: () => ({ getSheetByName: () => sheet, insertSheet: () => sheet }),
+      newDataValidation: () => ({ requireValueInList() { return this }, build() { return {} } }),
+    },
+    MailApp: { sendEmail: (m) => { if (failMail) throw new Error('quota'); mails.push(m) } },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ text: t, setMimeType() { return this } }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    CacheService: { getScriptCache: () => ({ get: (k) => cacheStore.get(k) ?? null, put: (k, v) => cacheStore.set(k, v) }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props.get(k) ?? null, setProperty: (k, v) => props.set(k, v) }) },
+    Utilities: { formatDate: (d, tz, f) => (f === 'yyMMdd' ? '261222' : '2026-12-22 10:30') },
+  }
+  vm.createContext(ctx)
+  vm.runInContext(fs.readFileSync('apps-script/Code.gs', 'utf8') + '\nthis.__t = { doPost, doGet };', ctx)
+  const post = (payload) => JSON.parse(ctx.__t.doPost({ postData: { contents: JSON.stringify(payload) } }).text)
+  return { post, rows, mails, ctx }
+}
+
+const order = (over = {}) => ({
+  action: 'order', website: '',
+  customer: { name: 'Ayesha Khan', phone: '+92 300-1234567', email: 'ayesha@example.com', address: 'House 12, Street 4, F-10', city: 'Islamabad', notes: '' },
+  items: [{ handle: 'black-canvas-bag', title: 'Black Canvas Bag', price: 2599, qty: 1 }],
+  subtotal: 2599, shipping: 199, total: 2798, paymentMethod: 'cod', ...over,
+})
+
+let n = 0
+const test = (name, fn) => { fn(); n++; console.log('PASS', name) }
+
+test('valid COD order: saved, owner + customer emailed, phone normalised', () => {
+  const e = makeEnv(); const r = e.post(order())
+  assert.deepEqual(r, { ok: true, orderId: 'TBE-261222-001' })
+  assert.equal(e.rows.length, 2) // header + order
+  assert.equal(e.rows[1][3], "'03001234567")
+  assert.equal(e.rows[1][11], 2798)
+  assert.equal(e.mails.length, 2)
+  assert.match(e.mails[0].subject, /New order TBE-261222-001 \| Ayesha Khan \| Rs 2,798 \(Cash on Delivery\)/)
+  assert.equal(e.mails[0].to, 'thebagsedit0@gmail.com'); assert.equal(e.mails[1].to, 'ayesha@example.com')
+})
+test('no customer email: only owner is emailed', () => {
+  const e = makeEnv(); e.post(order({ customer: { ...order().customer, email: '' } })); assert.equal(e.mails.length, 1)
+})
+test('honeypot rejected, nothing saved', () => {
+  const e = makeEnv(); const r = e.post(order({ website: 'http://spam' })); assert.equal(r.ok, false); assert.equal(e.rows.length, 0); assert.equal(e.mails.length, 0)
+})
+test('invalid phone / short address / empty cart / bad payment rejected', () => {
+  const e = makeEnv()
+  assert.equal(e.post(order({ customer: { ...order().customer, phone: '12345' } })).ok, false)
+  assert.equal(e.post(order({ customer: { ...order().customer, address: 'x' } })).ok, false)
+  assert.equal(e.post(order({ items: [] })).ok, false)
+  assert.equal(e.post(order({ paymentMethod: 'crypto' })).ok, false)
+  assert.equal(e.post(order({ items: [{ handle: 'a', title: 'A', price: 100, qty: 999 }] })).ok, false)
+  assert.equal(e.rows.length, 0)
+})
+test('double submit within a minute returns the same order, no second row/email', () => {
+  const e = makeEnv(); const a = e.post(order()); const b = e.post(order())
+  assert.equal(b.orderId, a.orderId); assert.equal(b.duplicate, true); assert.equal(e.rows.length, 2); assert.equal(e.mails.length, 2)
+})
+test('different basket gets the next order number', () => {
+  const e = makeEnv(); e.post(order())
+  const r = e.post(order({ items: [{ handle: 'cyme-tote', title: 'Cyme Tote', price: 3299, qty: 1 }], total: 3498 }))
+  assert.equal(r.orderId, 'TBE-261222-002')
+})
+test('server recomputes totals; tampered total is flagged', () => {
+  const e = makeEnv(); e.post(order({ total: 1 }))
+  assert.equal(e.rows[1][11], 2798); assert.match(e.rows[1][14], /TOTAL MISMATCH/); assert.match(e.mails[0].body, /WARNING/)
+})
+test('free shipping at or above Rs 3,999', () => {
+  const e = makeEnv(); e.post(order({ items: [{ handle: 'x', title: 'X', price: 2000, qty: 2 }], total: 4000 }))
+  assert.equal(e.rows[1][10], 0); assert.equal(e.rows[1][11], 4000)
+})
+test('bank transfer order is labelled and owner told to wait for payment', () => {
+  const e = makeEnv(); e.post(order({ paymentMethod: 'bank' }))
+  assert.equal(e.rows[1][12], 'Bank Transfer'); assert.match(e.mails[0].body, /wait for the payment screenshot/)
+})
+test('email failure still saves the order and flags it', () => {
+  const e = makeEnv({ failMail: true }); const r = e.post(order())
+  assert.equal(r.ok, true); assert.equal(e.rows.length, 2); assert.match(e.rows[1][14], /owner email failed/)
+})
+test('HTML in customer fields is escaped in the owner email', () => {
+  const e = makeEnv(); e.post(order({ customer: { ...order().customer, name: '<script>alert(1)</script> Bob' } }))
+  assert.ok(!e.mails[0].htmlBody.includes('<script>')); assert.ok(e.mails[0].htmlBody.includes('&lt;script&gt;'))
+})
+test('rate limit: 6th different order from one phone in an hour is refused', () => {
+  const e = makeEnv(); let last
+  for (let i = 1; i <= 6; i++) last = e.post(order({ items: [{ handle: 'p' + i, title: 'P' + i, price: 1000, qty: 1 }], total: 1199 }))
+  assert.equal(last.ok, false); assert.equal(e.rows.length, 6) // header + 5
+})
+test('unknown action and malformed body are handled', () => {
+  const e = makeEnv(); assert.equal(e.post({ action: 'nope' }).ok, false)
+  const bad = JSON.parse(e.ctx.__t.doPost({ postData: { contents: 'not json' } }).text); assert.equal(bad.ok, false)
+})
+console.log(`\n${n} tests passed`)
