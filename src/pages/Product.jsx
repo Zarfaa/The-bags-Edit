@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import ProductImage from '../components/ProductImage'
 import ProductCard from '../components/ProductCard'
@@ -24,9 +24,21 @@ export default function Product() {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const [allReviews, setAllReviews] = useState([])
+  const buyRef = useRef(null)
+  const [barOn, setBarOn] = useState(false)
   useEffect(() => { fetchReviews().then(setAllReviews) }, [])
 
   useEffect(() => { setActive(0); setQty(1); setAdded(false) }, [handle])
+  // phone only: show a sticky "Add to cart" bar once the main buttons have scrolled out of view
+  useEffect(() => {
+    let raf = 0
+    const check = () => { raf = 0; const el = buyRef.current; if (el) setBarOn(el.getBoundingClientRect().bottom < 0) }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check) }
+    check()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf) }
+  }, [handle, product])
   const baseMeta = product ? productMeta(product, SITE_URL) : noindexMeta('Product not found')
   const reviewsForSeo = allReviews.filter((r) => product && r.productId === product.handle)
   useSeo(product && reviewsForSeo.length
@@ -72,7 +84,7 @@ export default function Product() {
           <div className="desc" dangerouslySetInnerHTML={{ __html: product.description }} />
           {product.material && <p className="pill">{product.material}</p>}
 
-          <div className="buy">
+          <div className="buy" ref={buyRef}>
             <div className="qty" aria-label="Quantity">
               <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease">−</button>
               <span>{qty}</span>
@@ -115,6 +127,14 @@ export default function Product() {
         <h2 className="section-title left">You may also like</h2>
         <div className="grid">{related(product).map((p) => <ProductCard key={p.id} product={p} />)}</div>
       </section>
+
+      {product.inStock && (
+        <div className={`sticky-buy ${barOn ? 'show' : ''}`} aria-hidden={!barOn}>
+          <div className="sticky-buy-info"><strong>{formatPrice(product.price)}</strong><span>{product.title}</span></div>
+          <button className="btn btn-ink" tabIndex={barOn ? 0 : -1} onClick={addToCart}>Add to cart</button>
+        </div>
+      )}
+      {product.inStock && <div className="sticky-spacer" />}
     </>
   )
 }
