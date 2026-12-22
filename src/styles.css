@@ -238,7 +238,11 @@ main:focus { outline: none; }
 @media (max-width: 899px) { .wa-float.above-bar { bottom: calc(88px + env(safe-area-inset-bottom)); } }
 
 /* product page: the "Write a review" form sits under the reviews list */
-.review-box { max-width: 640px; margin: 0; }
+.review-box { max-width: 640px; margin: 0 auto; padding: clamp(22px, 4vw, 40px); }
+.reviews-layout .review-box { margin: 0; max-width: none; }
+.review-box .review-form h3, .review-box .review-thanks h3 { text-align: center; font-size: clamp(26px, 3vw, 32px); margin-bottom: 18px; }
+.review-box .field:has(.star-input) { text-align: center; } .review-box .star-input { justify-content: center; }
+.review-box .review-form > .btn { display: block; width: 100%; max-width: 280px; margin: 22px auto 0; }
 
 /* ===== Product page, inspired by a well-converting skincare PDP, in our brand ===== */
 .pdp-info { position: static; }
