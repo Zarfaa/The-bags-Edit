@@ -1,0 +1,38 @@
+import { Link } from 'react-router-dom'
+import { useCart } from '../context/CartContext'
+import ProductImage from '../components/ProductImage'
+import { formatPrice } from '../lib/format'
+
+// Phase 1 placeholder: lists the cart. Checkout form arrives in Phase 2.
+export default function Cart() {
+  const { items, subtotal, setQty, remove } = useCart()
+  if (!items.length)
+    return <section className="container section center"><h1 className="page-title">Your cart is empty</h1><Link to="/shop" className="btn btn-plum">Continue shopping</Link></section>
+  return (
+    <section className="container section">
+      <h1 className="page-title">Your cart</h1>
+      <ul className="cart-list">
+        {items.map(({ product, qty }) => (
+          <li key={product.handle}>
+            <div className="cart-img"><ProductImage product={product} /></div>
+            <div className="grow">
+              <Link to={`/products/${product.handle}`}><strong>{product.title}</strong></Link>
+              <p className="muted">{formatPrice(product.price)}</p>
+              <div className="qty small">
+                <button onClick={() => setQty(product.handle, qty - 1)} aria-label="Decrease">−</button>
+                <span>{qty}</span>
+                <button onClick={() => setQty(product.handle, qty + 1)} aria-label="Increase">+</button>
+              </div>
+            </div>
+            <div className="right">
+              <strong>{formatPrice(product.price * qty)}</strong>
+              <button className="link-arrow" onClick={() => remove(product.handle)}>Remove</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="cart-total">Subtotal <strong>{formatPrice(subtotal)}</strong></p>
+      <p className="muted right">Shipping and checkout are added in Phase 2.</p>
+    </section>
+  )
+}

@@ -1,0 +1,55 @@
+import { Link } from 'react-router-dom'
+import { SHIPPING, STORE } from '../config'
+import { formatPrice } from '../lib/format'
+
+const Icon = ({ d }) => (
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+)
+
+export function Badges() {
+  return (
+    <section className="badges" aria-label="Our promise">
+      <div className="container badges-row">
+        <div>
+          <Icon d={<><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" /><path d="m4 7 8 4 8-4M12 11v10" /></>} />
+          <h4>Free Shipping</h4>
+          <p>{SHIPPING.freeShippingThreshold ? `Orders above ${formatPrice(SHIPPING.freeShippingThreshold)} across Pakistan` : `Flat ${formatPrice(SHIPPING.flatRate)} across Pakistan`}</p>
+        </div>
+        <div>
+          <Icon d={<><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>} />
+          <h4>Free Exchange</h4>
+          <p>7-day exchange on damaged items</p>
+        </div>
+        <div>
+          <Icon d={<path d="M4 5h16v11H9l-5 4V5Z" />} />
+          <h4>Support Online</h4>
+          <p>We reply to every question</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function Footer() {
+  return (
+    <>
+      <Badges />
+      <footer className="footer">
+        <div className="container footer-row">
+          <div>
+            <strong>{STORE.name}</strong>
+            <p>{STORE.tagline}</p>
+          </div>
+          <div className="footer-links">
+            <Link to="/shop">Shop</Link>
+            <Link to="/collections/bundles">Bundles</Link>
+            <a href={`mailto:${STORE.email}`}>Contact</a>
+            <a href={STORE.instagram} target="_blank" rel="noreferrer">Instagram</a>
+            <a href={STORE.facebook} target="_blank" rel="noreferrer">Facebook</a>
+          </div>
+        </div>
+        <div className="container copyright">© {new Date().getFullYear()} {STORE.name}</div>
+      </footer>
+    </>
+  )
+}

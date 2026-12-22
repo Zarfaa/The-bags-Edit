@@ -74,7 +74,7 @@ The-bags-Edit/
 - [ ] Decide on payments: **COD only**, or COD + manual JazzCash/Easypaisa/bank transfer. Collect the account details.
 - [ ] Copy the policy text (shipping, returns, privacy) from the Shopify store.
 
-### Phase 1: Project setup and catalog (about 1 day)
+### Phase 1: Project setup and catalog (about 1 day) — DONE
 - [ ] Scaffold Vite + React; add React Router; add basic ESLint/Prettier.
 - [ ] Write `shopify-csv-to-json.mjs`: group variants, map `Handle`, `Title`, `Body (HTML)`, `Variant Price`, `Image Src`, `Tags`, `Type` into `products.json`.
 - [ ] Build layout (Header, Footer, mobile nav) matching the Shopify store's brand colors and fonts.

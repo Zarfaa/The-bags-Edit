@@ -1,0 +1,99 @@
+import { Link } from 'react-router-dom'
+import ProductCard from '../components/ProductCard'
+import ProductImage from '../components/ProductImage'
+import { bestSellers, getProduct, inCollection, products } from '../lib/products'
+import { COLLECTIONS, STORE } from '../config'
+
+const REVIEWS = [
+  { name: 'Sidra Naeem', city: 'Islamabad', product: 'Black Croc Leather Bag', text: 'I loved the colour and the quality of the bag.' },
+  { name: 'Wajeeha', city: 'Pakistan', product: 'Brown Aira Tote Bag', text: 'Received within 2 days as requested. Love the quality and detailing. Satisfied with my purchase!' },
+  { name: 'Ayesha', city: 'Pakistan', product: 'Brown Aira Tote Bag', text: 'I love this bag. Product finishing is good, the stitching, the look wise. I would give them 10/10.' },
+]
+
+export default function Home() {
+  const hero = getProduct('beige-canvas-bag') || products[0]
+  const bundles = inCollection('bundles').filter((p) => p.images.length).slice(0, 3)
+  const best = bestSellers().slice(0, 8)
+  const cats = COLLECTIONS.filter((c) => c.word && c.handle !== 'bundles')
+
+  return (
+    <>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">New arrivals</p>
+            <h1>Carry <em>beautifully.</em><br />Stay organised.</h1>
+            <p className="lead">Thoughtfully designed bags for university girls &amp; working women: stylish, functional, and made for your everyday.</p>
+            <div className="hero-actions">
+              <Link to="/shop" className="btn btn-plum">Shop Now</Link>
+              <Link to="/collections/tote-bags" className="link-arrow">View Collection →</Link>
+            </div>
+          </div>
+          <Link to={`/products/${hero.handle}`} className="hero-card" aria-label={`View ${hero.title}`}>
+            <span className="cod-pill">● Cash on Delivery</span>
+            <div className="hero-img"><ProductImage product={hero} eager /></div>
+            <p>{hero.title}</p>
+            <small>SHOP NOW</small>
+          </Link>
+        </div>
+      </section>
+
+      {bundles.length > 0 && (
+        <section className="section container">
+          <h2 className="section-title">Bundle Offers</h2>
+          <div className="grid grid-3">{bundles.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        </section>
+      )}
+
+      <section className="section container">
+        <h2 className="section-title">Best Sellers</h2>
+        <div className="grid">{best.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 4} />)}</div>
+        <p className="center"><Link to="/shop" className="btn btn-outline">View all</Link></p>
+      </section>
+
+      <section className="section container">
+        <h2 className="section-title left">Shop by category</h2>
+        <div className="grid cats">
+          {cats.map((c) => {
+            const rep = inCollection(c.handle).find((p) => p.images.length)
+            return (
+              <Link key={c.handle} to={`/collections/${c.handle}`} className="cat">
+                <div className="cat-media">
+                  <span className="cat-word" aria-hidden="true">{c.word}</span>
+                  {rep && <ProductImage product={rep} />}
+                </div>
+                <span>{c.title}</span>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="section reviews">
+        <div className="container">
+          <h2 className="section-title plum">Real Bags, Real People</h2>
+          <p className="center muted">Verified purchases from customers across Pakistan</p>
+          <div className="grid grid-3 review-grid">
+            {REVIEWS.map((r) => (
+              <figure key={r.name + r.text} className="review">
+                <div className="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <blockquote>“{r.text}”</blockquote>
+                <figcaption><strong>{r.name}</strong><span>{r.city} · {r.product}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="follow">
+        <p className="eyebrow light">Follow along</p>
+        <h2>{STORE.name}</h2>
+        <p><em>carry style, everywhere</em></p>
+        <div className="follow-links">
+          <a href={STORE.instagram} target="_blank" rel="noreferrer" className="btn btn-light">Instagram {STORE.instagramHandle}</a>
+          <a href={STORE.facebook} target="_blank" rel="noreferrer" className="btn btn-ghost">Facebook</a>
+        </div>
+      </section>
+    </>
+  )
+}

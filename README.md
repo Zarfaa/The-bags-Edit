@@ -1,2 +1,30 @@
-# The-bags-Edit
-A dupe of ecommerce shopify store
+# The Bags Edit
+
+Low-cost React storefront for The Bags Edit (women's bags, Pakistan). See `DEVELOPMENT_PLAN.md` for the roadmap and `DESIGN.md` for the visual guide.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build into `dist/` |
+| `npm run products` | Rebuild `src/data/products.json` from `scripts/input/products_export.csv` (a fresh Shopify export) |
+| `npm run images` | Download product images from the Shopify CDN into `public/images/` and point `products.json` at them (run with network access to `cdn.shopify.com`) |
+
+## Settings
+
+Shipping (flat Rs 199, free above Rs 3,999), payment methods, WhatsApp number and social links live in `src/config.js`.
+
+## Status
+
+- [x] Phase 1: catalog, shop, product pages, cart state
+- [ ] Phase 2: checkout (COD + bank transfer)
+- [ ] Phase 3: order emails
+- [ ] Phase 4: photo reviews
