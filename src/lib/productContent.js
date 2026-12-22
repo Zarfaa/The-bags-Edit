@@ -29,8 +29,11 @@ export const specsFor = (p) => specs[p.handle] || {}
 
 export function sizeRows(p) {
   const s = specsFor(p), rows = []
+  const cm = (n) => `${n}" (${Math.round(n * 2.54 * 10) / 10} cm)`
   if (s.height && s.width) {
-    rows.push(['Height', `${s.height}" (${Math.round(s.height * 2.54)} cm)`], ['Width', `${s.width}" (${Math.round(s.width * 2.54)} cm)`])
+    if (s.length) rows.push(['Length', cm(s.length)])
+    rows.push(['Width', cm(s.width)], ['Height', cm(s.height)])
+    if (!s.length) rows.reverse() // two measurements: keep Height first, then Width
   }
   const laptop = (s.specs || []).find((x) => /laptop/i.test(x))
   if (laptop) rows.push(['Laptop', laptop.replace(/^Fits up to an? /i, 'Up to a ').replace(/^Up to a (\d+)/i, 'Up to $1"').replace(/-inch laptop/i, ' laptop')])
@@ -40,7 +43,7 @@ export function sizeRows(p) {
 
 export function benefitsFor(p) {
   const s = specsFor(p), rows = []
-  if (s.height && s.width) rows.push(`Size: ${s.height}" tall × ${s.width}" wide`)
+  if (s.height && s.width) rows.push(s.length ? `Size: ${s.length}" L × ${s.width}" W × ${s.height}" H` : `Size: ${s.height}" tall × ${s.width}" wide`)
   ;(s.specs || []).forEach((x) => rows.push(x))
   const mat = s.material || p.material
   if (mat && rows.length < 3) rows.push(mat.replace(/^✓\s*/, ''))
