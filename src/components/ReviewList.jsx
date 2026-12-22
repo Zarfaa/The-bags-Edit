@@ -1,20 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Stars } from './Stars'
 import { thumb } from '../lib/photos'
-
-function Lightbox({ src, onClose }) {
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => { window.removeEventListener('keydown', onKey) }
-  }, [onClose])
-  return (
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label="Customer photo" onClick={onClose}>
-      <button className="lightbox-close" aria-label="Close" onClick={onClose}>×</button>
-      <img src={thumb(src, 1400)} alt="Customer photo, enlarged" onClick={(e) => e.stopPropagation()} />
-    </div>
-  )
-}
+import Lightbox from './Lightbox'
 
 export default function ReviewList({ reviews, showProduct = false }) {
   const [open, setOpen] = useState(null)
@@ -42,7 +29,7 @@ export default function ReviewList({ reviews, showProduct = false }) {
           </li>
         ))}
       </ul>
-      {open && <Lightbox src={open} onClose={() => setOpen(null)} />}
+      {open && <Lightbox src={open} onClose={() => setOpen(null)} label="Customer photo" alt="Customer photo, enlarged" />}
     </>
   )
 }
