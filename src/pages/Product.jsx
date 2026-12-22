@@ -6,6 +6,8 @@ import ReviewCarousel from '../components/ReviewCarousel'
 import ProductGallery from '../components/ProductGallery'
 import Accordion from '../components/Accordion'
 import PairWith from '../components/PairWith'
+import { BUNDLE_DISCOUNT } from '../config'
+import { kindOf } from '../lib/discount'
 import { benefitsFor, careFor, categoryLabel, deliveryWindow, faqsFor, intro, tagsFor } from '../lib/productContent'
 import { Stars } from '../components/Stars'
 import { average, fetchReviews } from '../lib/reviews'
@@ -102,6 +104,7 @@ export default function Product() {
           {STORE.whatsapp && (
             <a className="btn btn-outline full" href={`https://wa.me/${STORE.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer">Order via WhatsApp</a>
           )}
+          {BUNDLE_DISCOUNT.percent > 0 && kindOf(product) === 'accessory' && <p className="deal-hint">🎁 Add any bag to your cart and this accessory is <strong>{BUNDLE_DISCOUNT.percent}% off</strong>. <Link to="/shop" className="link-arrow">Browse bags →</Link></p>}
           {eta && <p className="eta">Estimated delivery: <strong>{eta}</strong></p>}
           <ul className="trust-icons">
             <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg><span><strong>{SHIPPING.freeShippingThreshold ? `Free above ${formatPrice(SHIPPING.freeShippingThreshold)}` : 'Fast delivery'}</strong>Flat {formatPrice(SHIPPING.flatRate)} otherwise</span></li>

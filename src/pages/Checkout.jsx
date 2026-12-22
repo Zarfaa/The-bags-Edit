@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext'
 import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
 import { shippingFor } from '../lib/shipping'
+import { kindOf } from '../lib/discount'
 import { CITIES, normalizePkPhone, validateCheckout } from '../lib/validate'
 import { newOrderId, submitOrder } from '../lib/api'
 import { PAYMENTS } from '../config'
@@ -24,7 +25,7 @@ function Field({ id, label, hint, error, children }) {
 }
 
 export default function Checkout() {
-  const { items, subtotal, clear } = useCart()
+  const { items, subtotal, discount, payable, clear } = useCart()
   const nav = useNavigate()
   const [f, setF] = useState(empty)
   const [payment, setPayment] = useState('cod')
@@ -35,13 +36,13 @@ export default function Checkout() {
   useSeo({ ...noindexMeta('Checkout'), path: '/checkout' })
   const started = useRef(false)
   useEffect(() => {
-    if (!started.current && items.length) { started.current = true; trackInitiateCheckout(items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty })), subtotal) }
+    if (!started.current && items.length) { started.current = true; trackInitiateCheckout(items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty })), payable) }
   }, [items.length]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!items.length && !placed.current) return <Navigate to="/cart" replace />
 
-  const shipping = shippingFor(subtotal)
-  const total = subtotal + shipping
+  const shipping = shippingFor(payable)
+  const total = payable + shipping
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }) }
 
   const onSubmit = async (e) => {
@@ -58,8 +59,8 @@ export default function Checkout() {
       orderId: newOrderId(),
       createdAt: new Date().toISOString(),
       customer: { name: f.name.trim(), phone: normalizePkPhone(f.phone), email: f.email.trim(), address: f.address.trim(), city: f.city.trim(), notes: f.notes.trim() },
-      items: items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty })),
-      subtotal, shipping, total, paymentMethod: payment,
+      items: items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty, kind: kindOf(l.product) })),
+      subtotal, discount, shipping, total, paymentMethod: payment,
       website: f.website,
     }
     setSending(true); setFailed('')
@@ -119,6 +120,7 @@ export default function Checkout() {
           </ul>
           <dl>
             <div><dt>Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
+            {discount > 0 && <div className="deal"><dt>Bag + accessory deal</dt><dd>−{formatPrice(discount)}</dd></div>}
             <div><dt>Shipping</dt><dd>{shipping ? formatPrice(shipping) : 'Free'}</dd></div>
             <div className="total"><dt>Total</dt><dd>{formatPrice(total)}</dd></div>
           </dl>

@@ -39,6 +39,7 @@ export default function OrderSuccess() {
         <h2>Order details</h2>
         <ul className="plain">
           {order.items.map((i) => <li key={i.handle}><span>{i.qty} × {i.title}</span><span>{formatPrice(i.price * i.qty)}</span></li>)}
+          {order.discount > 0 && <li className="deal"><span>Bag + accessory deal</span><span>−{formatPrice(order.discount)}</span></li>}
           <li><span>Shipping</span><span>{order.shipping ? formatPrice(order.shipping) : 'Free'}</span></li>
           <li className="total"><span>Total ({PAYMENTS.find((p) => p.id === order.paymentMethod)?.label})</span><span>{formatPrice(order.total)}</span></li>
         </ul>

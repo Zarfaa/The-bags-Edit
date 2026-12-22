@@ -38,6 +38,7 @@ Takes about 10 minutes. Everything is free. You need the Gmail account you want 
 
 ## How it works
 
+- **Bag + accessory deal:** when an order has at least one bag and one accessory, every accessory is 10% off. The server recalculates it (`BUNDLE_DISCOUNT_PERCENT` in `Code.gs`, `BUNDLE_DISCOUNT` in `src/config.js`; keep both the same, 0 turns it off). The Orders sheet has a **Discount** column at the far right (column Q), and the order emails show a "Bag + accessory deal" line. If your Orders sheet already exists, redeploy the script and the new column heading is added automatically.
 - Orders are checked on the server again (name, phone, address, items). The server **recalculates the total** from item prices and shipping rules. If the total the website sent differs, the row's **Flags** column says `TOTAL MISMATCH`, so check it before confirming the order.
 - A double-click or retry within 60 seconds returns the first order instead of creating a duplicate.
 - The same phone number can place at most 5 orders per hour.

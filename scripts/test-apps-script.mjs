@@ -67,6 +67,33 @@ test('valid COD order: saved, owner + customer emailed, phone normalised', () =>
   assert.match(e.mails[0].subject, /New order TBE-261222-001 \| Ayesha Khan \| Rs 2,798 \(Cash on Delivery\)/)
   assert.equal(e.mails[0].to, 'thebagsedit0@gmail.com'); assert.equal(e.mails[1].to, 'ayesha@example.com')
 })
+const bag = { handle: 'black-canvas-bag', title: 'Black Canvas Bag', price: 2599, qty: 1, kind: 'bag' }
+const acc = { handle: 'cherry-keychain', title: 'Cherry Keychain', price: 395, qty: 2, kind: 'accessory' }
+test('bag + accessory: accessories get 10% off, saved and shown in the email', () => {
+  const e = makeEnv(); const r = e.post(order({ items: [bag, acc], subtotal: 3389, discount: 79, shipping: 199, total: 3509 }))
+  assert.equal(r.ok, true); assert.equal(e.rows[1][11], 3509); assert.equal(e.rows[1][14], ''); assert.equal(e.rows[1][16], 79)
+  assert.match(e.mails[0].body, /Bag \+ accessory deal: -Rs 79/)
+})
+test('discount is recalculated on the server: a site that forgot it gets flagged, server total wins', () => {
+  const e = makeEnv(); e.post(order({ items: [bag, acc], subtotal: 3389, shipping: 199, total: 3588 }))
+  assert.equal(e.rows[1][11], 3509); assert.match(e.rows[1][14], /TOTAL MISMATCH/)
+})
+test('accessories alone, bundles, or a bag alone get no discount', () => {
+  for (const items of [[acc], [bag], [bag, { ...acc, kind: 'bundle' }]]) {
+    const e = makeEnv(); const sub = items.reduce((n, i) => n + i.price * i.qty, 0)
+    e.post(order({ items, subtotal: sub, shipping: sub >= 3999 ? 0 : 199, total: sub + (sub >= 3999 ? 0 : 199) })); assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][14], '')
+  }
+})
+test('missing or unknown item kind never earns a discount', () => {
+  const e = makeEnv(); e.post(order({ items: [{ ...bag, kind: undefined }, { ...acc, kind: 'hacker' }], subtotal: 3389, shipping: 199, total: 3588 }))
+  assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][11], 3588)
+})
+test('free shipping is judged after the discount', () => {
+  const big = { handle: 'x', title: 'Bag', price: 3700, qty: 1, kind: 'bag' }, a = { ...acc, price: 400, qty: 1 }
+  const e = makeEnv(); e.post(order({ items: [big, a], subtotal: 4100, discount: 40, shipping: 0, total: 4060 })); assert.equal(e.rows[1][10], 0)
+  const e2 = makeEnv(); e2.post(order({ items: [{ ...big, price: 3650 }, { ...a, price: 400 }], subtotal: 4050, discount: 40, shipping: 0, total: 4010 })); assert.equal(e2.rows[1][11], 4010)
+  const e3 = makeEnv(); e3.post(order({ items: [{ ...big, price: 3620 }, { ...a, price: 400 }], subtotal: 4020, discount: 40, shipping: 199, total: 4179 })); assert.equal(e3.rows[1][10], 199); assert.equal(e3.rows[1][14], '')
+})
 test('no customer email: only owner is emailed', () => {
   const e = makeEnv(); e.post(order({ customer: { ...order().customer, email: '' } })); assert.equal(e.mails.length, 1)
 })

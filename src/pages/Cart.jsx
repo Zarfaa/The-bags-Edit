@@ -5,9 +5,10 @@ import { useCart } from '../context/CartContext'
 import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
 import { amountToFreeShipping, shippingFor } from '../lib/shipping'
+import { discountHint, kindOf } from '../lib/discount'
 
 export default function Cart() {
-  const { items, subtotal, setQty, remove } = useCart()
+  const { items, subtotal, discount, payable, setQty, remove } = useCart()
   useSeo({ ...noindexMeta('Your cart'), path: '/cart' })
   if (!items.length)
     return <section className="container section center"><h1 className="page-title">Your cart is empty</h1><Link to="/shop" className="btn btn-plum">Continue shopping</Link></section>
@@ -35,9 +36,11 @@ export default function Cart() {
         ))}
       </ul>
       <div className="cart-foot">
-        {amountToFreeShipping(subtotal) > 0 && <p className="free-ship">Add {formatPrice(amountToFreeShipping(subtotal))} more for free shipping!</p>}
+        {(() => { const h = discountHint(items.map((l) => ({ kind: kindOf(l.product), price: l.product.price, qty: l.qty }))); return h && <p className="deal-hint">🎁 {h.text} <Link to={h.missing === 'bag' ? '/shop' : '/collections/accessories'} className="link-arrow">Browse {h.missing === 'bag' ? 'bags' : 'accessories'} →</Link></p> })()}
+        {amountToFreeShipping(payable) > 0 && <p className="free-ship">Add {formatPrice(amountToFreeShipping(payable))} more for free shipping!</p>}
         <p className="cart-total">Subtotal <strong>{formatPrice(subtotal)}</strong></p>
-        <p className="muted">Shipping: {shippingFor(subtotal) ? formatPrice(shippingFor(subtotal)) : 'Free'} · Total <strong>{formatPrice(subtotal + shippingFor(subtotal))}</strong></p>
+        {discount > 0 && <p className="cart-total deal">Bag + accessory deal <strong>−{formatPrice(discount)}</strong></p>}
+        <p className="muted">Shipping: {shippingFor(payable) ? formatPrice(shippingFor(payable)) : 'Free'} · Total <strong>{formatPrice(payable + shippingFor(payable))}</strong></p>
         <Link to="/checkout" className="btn btn-plum">Checkout</Link>
       </div>
     </section>

@@ -21,6 +21,10 @@ export const SHIPPING = {
   freeShippingThreshold: 3999, // free shipping at or above this subtotal; set to null to disable
 }
 
+// Bag + accessory discount: buy at least one bag and one accessory together and every accessory gets this % off.
+// Bundles are already discounted, so they neither qualify nor count as a bag. Set percent to 0 to turn it off.
+export const BUNDLE_DISCOUNT = { percent: 10 }
+
 // Payment methods offered at checkout (Phase 2)
 export const PAYMENTS = [
   { id: 'cod', label: 'Cash on Delivery', hint: 'Pay in cash when your order arrives.' },

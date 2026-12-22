@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { getProduct } from '../lib/products'
+import { bundleDiscount, kindOf } from '../lib/discount'
 
 const CartContext = createContext(null)
 const KEY = 'tbe-cart-v1'
@@ -14,10 +15,14 @@ export function CartProvider({ children }) {
     const items = lines
       .map((l) => ({ ...l, product: getProduct(l.handle) }))
       .filter((l) => l.product)
+    const subtotal = items.reduce((n, l) => n + l.qty * l.product.price, 0)
+    const discount = bundleDiscount(items.map((l) => ({ kind: kindOf(l.product), price: l.product.price, qty: l.qty })))
     return {
       items,
       count: items.reduce((n, l) => n + l.qty, 0),
-      subtotal: items.reduce((n, l) => n + l.qty * l.product.price, 0),
+      subtotal, // before discount
+      discount,
+      payable: subtotal - discount, // what shipping rules and the total use
       add: (handle, qty = 1) =>
         setLines((cur) => {
           const found = cur.find((l) => l.handle === handle)

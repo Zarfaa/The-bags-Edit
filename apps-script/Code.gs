@@ -17,7 +17,8 @@ const CONFIG = {
 
   // Keep in sync with src/config.js on the website
   FLAT_SHIPPING: 199,
-  FREE_SHIPPING_ABOVE: 3999, // set to null to disable free shipping
+  FREE_SHIPPING_ABOVE: 3999, // set to null to disable free shipping, applied after the bag + accessory discount
+  BUNDLE_DISCOUNT_PERCENT: 10, // bag + accessory deal, keep in sync with BUNDLE_DISCOUNT in src/config.js (0 = off)
 
   SEND_CUSTOMER_EMAIL: true, // only when the customer typed an email address
   BANK_DETAILS: '', // plain text shown in bank-transfer confirmation emails, e.g. 'Meezan Bank, Title: ..., Acc: ...'
@@ -37,7 +38,7 @@ const CONFIG = {
 
 const HEADERS = [
   'Order ID', 'Created (PKT)', 'Name', 'Phone', 'Email', 'Address', 'City', 'Notes',
-  'Items', 'Subtotal', 'Shipping', 'Total', 'Payment', 'Status', 'Flags', 'Items JSON',
+  'Items', 'Subtotal', 'Shipping', 'Total', 'Payment', 'Status', 'Flags', 'Items JSON', 'Discount',
 ];
 const REVIEW_HEADERS = ['Review ID', 'Created (PKT)', 'Product ID', 'Product', 'Name', 'Rating', 'Comment', 'Photos', 'Approved'];
 const STATUSES = ['New', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
@@ -142,12 +143,14 @@ function validateOrder_(b) {
     const qty = Math.floor(Number(it.qty));
     const price = Number(it.price);
     if (!(qty >= 1 && qty <= CONFIG.MAX_QTY) || !(price >= 0 && price < 1000000)) return { error: 'Invalid item in cart.' };
-    items.push({ handle: str_(it.handle, 100), title: str_(it.title, 120), price: Math.round(price), qty: qty });
+    items.push({ handle: str_(it.handle, 100), title: str_(it.title, 120), price: Math.round(price), qty: qty, kind: ['accessory', 'bundle'].indexOf(it.kind) >= 0 ? it.kind : 'bag' });
   }
 
   const subtotal = items.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
-  const shipping = CONFIG.FREE_SHIPPING_ABOVE && subtotal >= CONFIG.FREE_SHIPPING_ABOVE ? 0 : CONFIG.FLAT_SHIPPING;
-  const total = subtotal + shipping;
+  const discount = bundleDiscount_(items);
+  const payable = subtotal - discount;
+  const shipping = CONFIG.FREE_SHIPPING_ABOVE && payable >= CONFIG.FREE_SHIPPING_ABOVE ? 0 : CONFIG.FLAT_SHIPPING;
+  const total = payable + shipping;
 
   const flags = [];
   if (Number(b.total) !== total) flags.push('TOTAL MISMATCH: website said Rs ' + Number(b.total) + ', server calculated Rs ' + total + '. Check prices before confirming.');
@@ -155,8 +158,17 @@ function validateOrder_(b) {
   return {
     name: name, phone: phone, email: email, address: address, city: city, notes: notes,
     items: items, itemsKey: items.map(function (i) { return i.handle + 'x' + i.qty; }).join(','),
-    subtotal: subtotal, shipping: shipping, total: total, paymentMethod: paymentMethod, flags: flags,
+    subtotal: subtotal, discount: discount, shipping: shipping, total: total, paymentMethod: paymentMethod, flags: flags,
   };
+}
+
+/** Bag + accessory deal: with at least one bag in the order, every accessory is CONFIG.BUNDLE_DISCOUNT_PERCENT % off. Same rule as src/lib/discount.js. */
+function bundleDiscount_(items) {
+  const pct = CONFIG.BUNDLE_DISCOUNT_PERCENT;
+  if (!pct) return 0;
+  const hasBag = items.some(function (i) { return i.kind === 'bag'; });
+  const acc = items.filter(function (i) { return i.kind === 'accessory'; }).reduce(function (n, i) { return n + i.price * i.qty; }, 0);
+  return hasBag && acc ? Math.round(acc * pct / 100) : 0;
 }
 
 /* ---------- reviews (Phase 4) ---------- */
@@ -288,6 +300,9 @@ function getOrdersSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(CONFIG.ORDERS_SHEET);
   if (!sheet) sheet = ss.insertSheet(CONFIG.ORDERS_SHEET);
+  if (sheet.getLastRow() > 0 && !sheet.getRange(1, HEADERS.length).getValue()) {
+    sheet.getRange(1, HEADERS.length).setValue('Discount'); // sheets created before the bag + accessory deal get the new last column
+  }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
@@ -307,7 +322,7 @@ function appendOrder_(o) {
     Utilities.formatDate(o.createdAt, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm'),
     o.name, "'" + o.phone, o.email, o.address, o.city, o.notes,
     itemsText_(o.items), o.subtotal, o.shipping, o.total,
-    PAYMENT_LABELS[o.paymentMethod], 'New', o.flags.join(' | '), JSON.stringify(o.items),
+    PAYMENT_LABELS[o.paymentMethod], 'New', o.flags.join(' | '), JSON.stringify(o.items), o.discount,
   ]);
 }
 
@@ -351,6 +366,7 @@ function notifyOwner_(o) {
     itemsText_(o.items),
     '',
     'Subtotal: Rs ' + fmt_(o.subtotal),
+    o.discount ? 'Bag + accessory deal: -Rs ' + fmt_(o.discount) : null,
     'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
     'TOTAL: Rs ' + fmt_(o.total) + '  (' + pay + ')',
     o.paymentMethod === 'bank' ? '\nBANK TRANSFER: wait for the payment screenshot before shipping.' : '\nCash on Delivery: confirm with the customer by call/WhatsApp before shipping.',
@@ -367,7 +383,7 @@ function notifyOwner_(o) {
     '<p><b>' + esc_(o.name) + '</b><br>' + esc_(o.phone) + ' · <a href="' + wa + '">WhatsApp</a>' + (o.email ? '<br>' + esc_(o.email) : '') +
     '<br>' + esc_(o.address) + ', ' + esc_(o.city) + (o.notes ? '<br><i>' + esc_(o.notes) + '</i>' : '') + '</p>' +
     '<table width="100%" cellpadding="4" style="border-top:1px solid #eee;border-bottom:1px solid #eee">' + rows + '</table>' +
-    '<p>Subtotal Rs ' + fmt_(o.subtotal) + '<br>Shipping ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') +
+    '<p>Subtotal Rs ' + fmt_(o.subtotal) + (o.discount ? '<br>Bag + accessory deal -Rs ' + fmt_(o.discount) : '') + '<br>Shipping ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') +
     '<br><b>Total Rs ' + fmt_(o.total) + '</b> · ' + esc_(pay) + '</p></div>';
 
   MailApp.sendEmail({ to: CONFIG.OWNER_EMAIL, subject: subject, body: lines.join('\n'), htmlBody: html, name: CONFIG.STORE_NAME + ' orders' });
@@ -384,6 +400,7 @@ function notifyCustomer_(o) {
     'Thank you for shopping with ' + CONFIG.STORE_NAME + '! We have received your order ' + o.orderId + '.',
     '',
     itemsText_(o.items),
+    o.discount ? 'Bag + accessory deal: -Rs ' + fmt_(o.discount) : null,
     'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
     'Total: Rs ' + fmt_(o.total) + ' (' + pay + ')',
     bankLine,
@@ -392,7 +409,7 @@ function notifyCustomer_(o) {
     'We will contact you on ' + o.phone + ' to confirm your order.',
     '',
     CONFIG.STORE_NAME,
-  ].join('\n');
+  ].filter(function (l) { return l !== null; }).join('\n');
   MailApp.sendEmail({ to: o.email, subject: 'Your ' + CONFIG.STORE_NAME + ' order ' + o.orderId, body: body, name: CONFIG.STORE_NAME, replyTo: CONFIG.OWNER_EMAIL });
 }
 
