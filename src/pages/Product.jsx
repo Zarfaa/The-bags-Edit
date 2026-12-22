@@ -8,7 +8,7 @@ import Accordion from '../components/Accordion'
 import PairWith from '../components/PairWith'
 import { BUNDLE_DISCOUNT } from '../config'
 import { kindOf } from '../lib/discount'
-import { benefitsFor, careFor, categoryLabel, deliveryWindow, faqsFor, intro, tagsFor } from '../lib/productContent'
+import { sizeRows, benefitsFor, careFor, categoryLabel, deliveryWindow, faqsFor, intro, tagsFor } from '../lib/productContent'
 import { Stars } from '../components/Stars'
 import { average, fetchReviews } from '../lib/reviews'
 import { getProduct, related } from '../lib/products'
@@ -113,7 +113,12 @@ export default function Product() {
           </ul>
 
           <div className="accs">
-            <Accordion title="Details & Features" open>
+            {sizeRows(product).length > 0 && (
+              <Accordion title="Size & Fit" open>
+                <table className="size-table"><tbody>{sizeRows(product).map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+              </Accordion>
+            )}
+            <Accordion title="Details & Features" open={sizeRows(product).length === 0}>
               <div className="desc" dangerouslySetInnerHTML={{ __html: product.description.replace(/<p>(\s|&nbsp;|<br\s*\/?>)*<\/p>/gi, '').trim() }} />
               {product.material && <p className="pill">{product.material}</p>}
             </Accordion>

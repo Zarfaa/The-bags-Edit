@@ -1,6 +1,7 @@
 // Copy and small calculations for the product page. Everything here comes from the store's real policies (config.js).
 import { DELIVERY, SHIPPING } from '../config'
 import { formatPrice } from './format'
+import specs from '../data/specs.json'
 
 const CATEGORY = [
   ['bundles', 'Bundle Deal'], ['handbags', 'Handbag'], ['tote-bags', 'Tote Bag'], ['shoulder-bags', 'Shoulder Bag'], ['accessories', 'Accessory'],
@@ -23,12 +24,28 @@ export function intro(p, max = 190) {
   return stop > 60 ? cut.slice(0, stop + 1) : cut.replace(/\s+\S*$/, '') + '…'
 }
 
+/** Real measurements and specs from the Shopify product fields (src/data/specs.json). Missing data stays missing, never guessed. */
+export const specsFor = (p) => specs[p.handle] || {}
+
+export function sizeRows(p) {
+  const s = specsFor(p), rows = []
+  if (s.height && s.width) {
+    rows.push(['Height', `${s.height}" (${Math.round(s.height * 2.54)} cm)`], ['Width', `${s.width}" (${Math.round(s.width * 2.54)} cm)`])
+  }
+  const laptop = (s.specs || []).find((x) => /laptop/i.test(x))
+  if (laptop) rows.push(['Laptop', laptop.replace(/^Fits up to an? /i, 'Up to a ').replace(/^Up to a (\d+)/i, 'Up to $1"').replace(/-inch laptop/i, ' laptop')])
+  if (s.material || p.material) rows.push(['Material', s.material || p.material])
+  return rows
+}
+
 export function benefitsFor(p) {
-  const rows = []
-  if (p.material) rows.push(p.material.replace(/^✓\s*/, ''))
-  rows.push('Cash on Delivery across Pakistan, or pay by bank transfer')
-  rows.push(`Delivered in ${DELIVERY.transitDays} business days`)
-  rows.push('7-day exchange if it arrives damaged')
+  const s = specsFor(p), rows = []
+  if (s.height && s.width) rows.push(`Size: ${s.height}" tall × ${s.width}" wide`)
+  ;(s.specs || []).forEach((x) => rows.push(x))
+  const mat = s.material || p.material
+  if (mat && rows.length < 3) rows.push(mat.replace(/^✓\s*/, ''))
+  rows.push(`Cash on Delivery, delivered in ${DELIVERY.transitDays} business days`)
+  if (rows.length < 4) rows.push('7-day exchange if it arrives damaged')
   return rows.slice(0, 4)
 }
 
