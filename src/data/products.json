@@ -1,7 +1,7 @@
 [
   {
-    "id": "duo-deal-windsor-nora",
-    "handle": "duo-deal-windsor-nora",
+    "id": "duo-deal-windsor-tote-nora-bag",
+    "handle": "duo-deal-windsor-tote-nora-bag",
     "title": "Duo Deal: Windsor Tote + Nora Bag",
     "description": "<p>Get two of our best sellers together: the <strong>Beige Windsor Leather Tote</strong> and the <strong>Brown Nora Bag</strong>, for one special price.</p><ul>\n<li>Save over Rs 1,199 compared to buying separately</li>\n<li>Cash on Delivery available across Pakistan</li>\n<li>Free delivery on orders above Rs 3,999</li>\n</ul>",
     "material": "",
@@ -106,8 +106,8 @@
     "liveOverride": false
   },
   {
-    "id": "bag-charms-bundle",
-    "handle": "bag-charms-bundle",
+    "id": "bag-charm-bundle",
+    "handle": "bag-charm-bundle",
     "title": "Bag Charm Bundle",
     "description": "<p>The Bag Charm Bundle consisting of 4 trendy bag charms</p>",
     "material": "",
@@ -123,23 +123,23 @@
     "colorName": null,
     "images": [
       {
-        "src": "/images/bag-charms-bundle/1.webp",
+        "src": "/images/bag-charm-bundle/1.webp",
         "alt": "Promotional graphic for 'The Charm Bundle' featuring four gold charm keychains: Cherry, Monogram pouch, Butterfly, and Heart lock, shown in a 2x2 grid on a beige background with text and a maroon circular badge."
       },
       {
-        "src": "/images/bag-charms-bundle/2.webp",
+        "src": "/images/bag-charm-bundle/2.webp",
         "alt": "A cherry keychain featuring two glossy red glass cherries attached to gold-tone metal stems, rings, and a lobster clasp, shown on a plain white background."
       },
       {
-        "src": "/images/bag-charms-bundle/3.webp",
+        "src": "/images/bag-charm-bundle/3.webp",
         "alt": "Bag Charm Bundle"
       },
       {
-        "src": "/images/bag-charms-bundle/4.webp",
+        "src": "/images/bag-charm-bundle/4.webp",
         "alt": "Bag Charm Bundle"
       },
       {
-        "src": "/images/bag-charms-bundle/5.webp",
+        "src": "/images/bag-charm-bundle/5.webp",
         "alt": "Bag Charm Bundle"
       }
     ],
@@ -1199,8 +1199,8 @@
     "liveOverride": false
   },
   {
-    "id": "bloom-shoulder-bag",
-    "handle": "bloom-shoulder-bag",
+    "id": "black-bloom-shoulder-bag",
+    "handle": "black-bloom-shoulder-bag",
     "title": "Black Bloom Shoulder Bag",
     "description": "<p><strong>Black Bloom Shoulder Bag</strong> is perfect for effortless style for every day. Lightweight, spacious and beautifully designed.</p>",
     "material": "✓ High Quality Grain Leather",
@@ -1222,23 +1222,23 @@
     "colorName": "black",
     "images": [
       {
-        "src": "/images/bloom-shoulder-bag/1.webp",
+        "src": "/images/black-bloom-shoulder-bag/1.webp",
         "alt": "Black Bloom Shoulder Bag"
       },
       {
-        "src": "/images/bloom-shoulder-bag/2.webp",
+        "src": "/images/black-bloom-shoulder-bag/2.webp",
         "alt": "Black Bloom Shoulder Bag"
       },
       {
-        "src": "/images/bloom-shoulder-bag/3.webp",
+        "src": "/images/black-bloom-shoulder-bag/3.webp",
         "alt": "Black Bloom Shoulder Bag"
       },
       {
-        "src": "/images/bloom-shoulder-bag/4.webp",
+        "src": "/images/black-bloom-shoulder-bag/4.webp",
         "alt": "Black Bloom Shoulder Bag"
       },
       {
-        "src": "/images/bloom-shoulder-bag/5.webp",
+        "src": "/images/black-bloom-shoulder-bag/5.webp",
         "alt": "Black Bloom Shoulder Bag"
       }
     ],
@@ -1258,8 +1258,8 @@
     "liveOverride": false
   },
   {
-    "id": "green-croc-leather-bag",
-    "handle": "green-croc-leather-bag",
+    "id": "green-croc-leather-handbag",
+    "handle": "green-croc-leather-handbag",
     "title": "Green Croc Leather Handbag",
     "description": "<p><strong>Green Croc Leather Handbag</strong> makes a statement with every step.</p>\n<p>Bold, structured and luxuriously textured. The perfect leather bag for women who aren't afraid to stand out.</p>",
     "material": "✓ High Quality Crocodile Leather",
@@ -1278,7 +1278,7 @@
     "colorName": "green",
     "images": [
       {
-        "src": "/images/green-croc-leather-bag/1.webp",
+        "src": "/images/green-croc-leather-handbag/1.webp",
         "alt": "An olive green handbag set with a crocodile-embossed texture, featuring dual top handles, a detachable shoulder strap, and a matching zippered wallet or card holder, shown on a light gray background."
       }
     ],

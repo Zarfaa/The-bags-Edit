@@ -6,7 +6,8 @@ const FILE = 'src/data/products.json'
 const products = JSON.parse(fs.readFileSync(FILE, 'utf8'))
 
 // URL slugs that should change: [old handle, new handle]
-const RENAMES = [['bloom-shoulder-bag-copy', 'tan-bloom-shoulder-bag']]
+import { RENAMED_HANDLES } from '../src/lib/renamedHandles.js'
+const RENAMES = Object.entries(RENAMED_HANDLES)
 
 // Literal text fixes applied to descriptions (HTML text)
 const TEXT_FIXES = [
@@ -64,6 +65,15 @@ for (const [from, to] of RENAMES) {
   for (const img of p.images) img.src = img.src.replace(`/images/${from}/`, `/images/${to}/`)
   if (fs.existsSync(`public/images/${from}`)) fs.renameSync(`public/images/${from}`, `public/images/${to}`)
   note(from, `renamed to ${to}`)
+}
+
+// the same renames in the other files that are keyed by handle
+for (const [file, fix] of [
+  ['src/data/specs.json', (o) => { for (const [from, to] of RENAMES) if (o[from] && !o[to]) { o[to] = o[from]; delete o[from] } }],
+  ['src/data/reviews.json', (a) => { for (const r of a) r.productId = RENAMED_HANDLES[r.productId] || r.productId }],
+]) {
+  if (!fs.existsSync(file)) continue
+  const data = JSON.parse(fs.readFileSync(file, 'utf8')); fix(data); fs.writeFileSync(file, JSON.stringify(data, null, file.endsWith('specs.json') ? 1 : 2) + '\n')
 }
 
 fs.writeFileSync(FILE, JSON.stringify(products, null, 2) + '\n')

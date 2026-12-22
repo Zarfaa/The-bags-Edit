@@ -1,6 +1,35 @@
 {
   "redirects": [
-    { "source": "/products/bloom-shoulder-bag-copy", "destination": "/products/tan-bloom-shoulder-bag", "permanent": true }
+    {
+      "source": "/products/bloom-shoulder-bag-copy",
+      "destination": "/products/tan-bloom-shoulder-bag",
+      "permanent": true
+    },
+    {
+      "source": "/products/bloom-shoulder-bag",
+      "destination": "/products/black-bloom-shoulder-bag",
+      "permanent": true
+    },
+    {
+      "source": "/products/green-croc-leather-bag",
+      "destination": "/products/green-croc-leather-handbag",
+      "permanent": true
+    },
+    {
+      "source": "/products/bag-charms-bundle",
+      "destination": "/products/bag-charm-bundle",
+      "permanent": true
+    },
+    {
+      "source": "/products/duo-deal-windsor-nora",
+      "destination": "/products/duo-deal-windsor-tote-nora-bag",
+      "permanent": true
+    }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

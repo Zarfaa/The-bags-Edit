@@ -8,7 +8,7 @@ import { parse } from 'csv-parse/sync'
 const [, , file] = process.argv
 if (!file) { console.error('Usage: node scripts/import-judgeme-csv.mjs <judgeme-export.csv>'); process.exit(1) }
 const products = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8'))
-const RENAMED = { 'bloom-shoulder-bag-copy': 'tan-bloom-shoulder-bag' }
+import { RENAMED_HANDLES as RENAMED } from '../src/lib/renamedHandles.js'
 const OUT = 'src/data/reviews.json'
 const existing = JSON.parse(fs.readFileSync(OUT, 'utf8'))
 const fp = (r) => `${r.productId}|${r.name}|${r.comment.slice(0, 40)}`

@@ -1,13 +1,14 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { getProduct } from '../lib/products'
 import { bundleDiscount, kindOf } from '../lib/discount'
+import { currentHandle } from '../lib/renamedHandles'
 
 const CartContext = createContext(null)
 const KEY = 'tbe-cart-v1'
 
 export function CartProvider({ children }) {
   const [lines, setLines] = useState(() => {
-    try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] }
+    try { return (JSON.parse(localStorage.getItem(KEY)) || []).map((l) => ({ ...l, handle: currentHandle(l.handle) })) } catch { return [] }
   })
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(lines)) }, [lines])
 

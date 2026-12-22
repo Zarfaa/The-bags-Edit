@@ -1,20 +1,4 @@
 {
- "green-croc-leather-bag": {
-  "material": "High Quality Crocodile Leather",
-  "height": "11",
-  "width": "18",
-  "specs": [
-   "Fits up to a 17-inch laptop"
-  ]
- },
- "bloom-shoulder-bag": {
-  "height": "9.5",
-  "width": "12",
-  "specs": [
-   "Perfect for Everyday"
-  ],
-  "material": "High Quality Grain Leather"
- },
  "brown-aira-tote-bag": {
   "height": "11",
   "width": "18",
@@ -190,5 +174,21 @@
    "Small inner pocket"
   ],
   "material": "Premium Textured Vegan Leather"
+ },
+ "black-bloom-shoulder-bag": {
+  "height": "9.5",
+  "width": "12",
+  "specs": [
+   "Perfect for Everyday"
+  ],
+  "material": "High Quality Grain Leather"
+ },
+ "green-croc-leather-handbag": {
+  "material": "High Quality Crocodile Leather",
+  "height": "11",
+  "width": "18",
+  "specs": [
+   "Fits up to a 17-inch laptop"
+  ]
  }
 }

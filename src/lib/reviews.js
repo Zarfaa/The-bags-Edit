@@ -1,3 +1,4 @@
+import { currentHandle } from './renamedHandles'
 // Two sources, merged and sorted newest first:
 //  1. src/data/reviews.json: reviews imported from Judge.me (always available, even offline)
 //  2. the Google Sheet "Reviews" tab (see apps-script/Code.gs): new reviews, only approved ones are returned
@@ -11,7 +12,7 @@ export function fetchReviews({ force = false } = {}) {
   if (cache && !force) return cache
   const merge = (live) => {
     const seen = new Set()
-    return [...live, ...imported].filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    return [...live.map((r) => ({ ...r, productId: currentHandle(r.productId) })), ...imported].filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
   }
   if (!URL) { cache = Promise.resolve(merge([])); return cache }
   cache = fetch(`${URL}?action=reviews`)

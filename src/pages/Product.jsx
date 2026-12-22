@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useParams, useNavigate } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import ReviewForm from '../components/ReviewForm'
 import ReviewCarousel from '../components/ReviewCarousel'
@@ -12,6 +12,7 @@ import { sizeRows, benefitsFor, careFor, categoryLabel, deliveryWindow, faqsFor,
 import { Stars } from '../components/Stars'
 import { average, fetchReviews } from '../lib/reviews'
 import { getProduct, related } from '../lib/products'
+import { RENAMED_HANDLES } from '../lib/renamedHandles'
 import { formatPrice, discountPercent } from '../lib/format'
 import { useCart } from '../context/CartContext'
 import { useSeo } from '../lib/useSeo'
@@ -49,6 +50,7 @@ export default function Product() {
   useSeo(product ? withReviewSchema(baseMeta, reviewsForSeo) : baseMeta)
   useEffect(() => { if (product) trackViewContent(product) }, [handle]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (!product && RENAMED_HANDLES[handle]) return <Navigate to={`/products/${RENAMED_HANDLES[handle]}`} replace />
   if (!product) return <section className="container section"><h1>Product not found</h1><Link to="/shop" className="btn btn-plum">Back to shop</Link></section>
 
   const reviews = allReviews.filter((r) => r.productId === product.handle)
