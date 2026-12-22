@@ -290,7 +290,6 @@ main:focus { outline: none; }
 .rcard-body { padding: 14px 16px 16px; display: grid; gap: 8px; align-content: start; } .rcard-text { margin: 0; font-size: 14.5px; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; } .rcard-by { margin: 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .rcar-arrow { display: none; position: absolute; top: 40%; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .2); color: var(--plum); font-size: 26px; cursor: pointer; z-index: 2; } .rcar-arrow.prev { left: -10px; } .rcar-arrow.next { right: -10px; }
 @media (hover: hover) and (min-width: 900px) { .rcar-arrow { display: block; } .rcard { flex-basis: 280px; } }
-#reviews + .section, .section + .help-band { margin-top: 0; }
 .pair-grid { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 14px; max-width: 900px; grid-template-columns: 1fr; }
 @media (min-width: 700px) { .pair-grid { grid-template-columns: repeat(3, 1fr); } }
 .pair-card { display: flex; gap: 14px; align-items: center; background: var(--cream); border: 1.5px solid var(--sand); border-radius: 16px; padding: 12px; } @media (min-width: 700px) { .pair-card { flex-direction: column; text-align: center; align-items: stretch; } }
