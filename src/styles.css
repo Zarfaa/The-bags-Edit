@@ -305,3 +305,17 @@ main:focus { outline: none; }
 .deal-sub { text-align: center; margin: calc(var(--title-gap) * -.6) 0 20px; color: #4a3c42; } .deal-sub strong { color: #1c7a43; }
 .pair-info .price span { color: var(--plum); font-weight: 600; }
 .size-table { width: 100%; border-collapse: collapse; margin: 0 0 8px; } .size-table th, .size-table td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--sand); font-size: 14.5px; } .size-table th { width: 38%; color: #6b5b60; font-weight: 500; } .size-table tr:last-child th, .size-table tr:last-child td { border-bottom: 0; }
+
+/* Reviews page */
+.reviews-page .lead { margin: -8px auto 28px; max-width: 520px; }
+.rfilters { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; margin: 0 0 24px; }
+.rfilters select { min-height: 44px; padding: 8px 40px 8px 16px; font: inherit; font-size: 15px; color: var(--plum); background: var(--cream); border: 1.5px solid var(--sand); border-radius: var(--radius-pill); max-width: 100%; }
+.chip { flex: none; background: var(--cream); border: 1.5px solid var(--sand); color: var(--plum); font: inherit; font-size: 15px; font-weight: 500; padding: 9px 18px; min-height: 44px; border-radius: var(--radius-pill); cursor: pointer; }
+.chip.on { background: var(--plum); border-color: var(--plum); color: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rgrid { list-style: none; margin: 0 0 28px; padding: 0; column-gap: 20px; columns: 1; } @media (min-width: 640px) { .rgrid { columns: 2; } } @media (min-width: 1000px) { .rgrid { columns: 3; } }
+.rgrid .rcard { display: block; break-inside: avoid; margin: 0 0 20px; }
+.rcard-text.full { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.rcard-photo { position: relative; width: 100%; } .rcard-more { position: absolute; right: 10px; bottom: 10px; background: rgba(0, 0, 0, .65); color: #fff; font-size: 13px; padding: 3px 10px; border-radius: var(--radius-pill); }
+.rcard-product { margin: 0; color: #6b5b60; } .rcard-product a { color: var(--plum); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 639px) { .rgrid .rcard-photo img { aspect-ratio: 1 / 1; } }

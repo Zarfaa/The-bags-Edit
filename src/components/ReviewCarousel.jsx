@@ -5,7 +5,7 @@ import Lightbox from './Lightbox'
 import { average, monthYear } from '../lib/reviews'
 import { thumb } from '../lib/photos'
 
-function Summary({ reviews }) {
+export function Summary({ reviews }) {
   const avg = average(reviews)
   const counts = [5, 4, 3, 2, 1].map((s) => reviews.filter((r) => r.rating === s).length)
   return (
