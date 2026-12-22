@@ -110,7 +110,7 @@
     "handle": "bag-charms-bundle",
     "title": "Bag Charm Bundle",
     "description": "<p>The Bag Charm Bundle consisting of 4 trendy bag charms</p>",
-    "material": "✓ Free Product Delivery",
+    "material": "",
     "price": 1399,
     "compareAtPrice": 2300,
     "collections": [
@@ -250,7 +250,7 @@
     "id": "cherry-keychain",
     "handle": "cherry-keychain",
     "title": "Cherry Keychain",
-    "description": "<p>Trending golden cherry keychain to add statement look to your bag</p>",
+    "description": "<p>Trending golden cherry keychain to add a statement look to your bag</p>",
     "material": "",
     "price": 395,
     "compareAtPrice": 700,
@@ -288,7 +288,7 @@
     "id": "heart-charm",
     "handle": "heart-charm",
     "title": "Heart Charm",
-    "description": "<p>A Solid black heart charm to add statement look to your bag</p>",
+    "description": "<p>A solid black heart charm to add a statement look to your bag</p>",
     "material": "",
     "price": 245,
     "compareAtPrice": 500,
@@ -363,7 +363,7 @@
     "id": "cyme-tote",
     "handle": "cyme-tote",
     "title": "Cyme Tote",
-    "description": "<p><strong><span>Cyme Tote Bag </span></strong>d<span>esigned for everyday use, this stylish tote bag is perfect for </span><strong><span>work, university, shopping, and casual outings</span></strong><span>.</span></p>",
+    "description": "<p><strong><span>Cyme Tote Bag </span></strong><span>designed for everyday use, this stylish tote bag is perfect for </span><strong><span>work, university, shopping, and casual outings</span></strong><span>.</span></p>",
     "material": "✓ High Quality Leather",
     "price": 3299,
     "compareAtPrice": 4499,
@@ -408,7 +408,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Cyme Tote Bag in Pakistan. Stylish everyday tote for work & university. Rs. 2,899. Cash on Delivery available, free shipping over Rs. 3,999.",
+    "seoDescription": "Cyme Tote Bag in Pakistan. Stylish everyday tote for work & university. Rs. 3,299. Cash on Delivery available, free shipping over Rs. 3,999.",
     "liveOverride": false
   },
   {
@@ -471,7 +471,7 @@
     "id": "yellow-tote-bag",
     "handle": "yellow-tote-bag",
     "title": "Yellow Tote Bag",
-    "description": "<p>B<b></b>right, cheerful pop of colour that turns heads wherever you go. For the bold, expressive woman who loves to stand out</p>",
+    "description": "<p>Bright, cheerful pop of colour that turns heads wherever you go. For the bold, expressive woman who loves to stand out</p>",
     "material": "✓ High Quality Leather",
     "price": 2599,
     "compareAtPrice": 3299,
@@ -515,8 +515,8 @@
     "liveOverride": false
   },
   {
-    "id": "bloom-shoulder-bag-copy",
-    "handle": "bloom-shoulder-bag-copy",
+    "id": "tan-bloom-shoulder-bag",
+    "handle": "tan-bloom-shoulder-bag",
     "title": "Tan Bloom Shoulder Bag",
     "description": "<p><strong>Tan Bloom Shoulder Bag</strong> gives warm, versatile and endlessly stylish looks. The perfect bag for a day out, college or casual outings.</p>",
     "material": "✓ High Quality Grain Leather",
@@ -538,15 +538,15 @@
     "colorName": "bronze",
     "images": [
       {
-        "src": "/images/bloom-shoulder-bag-copy/1.webp",
+        "src": "/images/tan-bloom-shoulder-bag/1.webp",
         "alt": "A structured brown leather handbag with dual top handles, gold-tone hardware, and a circular leather charm, photographed against a neutral light gray background."
       },
       {
-        "src": "/images/bloom-shoulder-bag-copy/2.webp",
+        "src": "/images/tan-bloom-shoulder-bag/2.webp",
         "alt": "A brown textured leather handbag with double top handles, a front zippered pocket, and gold-tone hardware, shown against a light gray background."
       },
       {
-        "src": "/images/bloom-shoulder-bag-copy/3.webp",
+        "src": "/images/tan-bloom-shoulder-bag/3.webp",
         "alt": "Tan Bloom Shoulder Bag"
       }
     ],
@@ -671,8 +671,8 @@
     "id": "brown-canvas-bag",
     "handle": "brown-canvas-bag",
     "title": "Brown Canvas Bag",
-    "description": "<p>A <strong></strong>warm, earthy everyday tote for students and working women who want style without the price tag of leather.</p>\n<p> </p>",
-    "material": "✓ High Quality Canvas Material",
+    "description": "<p>A <strong></strong>warm, earthy everyday tote for students and working women who want style without the price tag of leather.</p>",
+    "material": "✓ High Quality Canvas",
     "price": 2599,
     "compareAtPrice": 3499,
     "collections": [
@@ -711,7 +711,7 @@
     "id": "gray-shoulder-bag",
     "handle": "gray-shoulder-bag",
     "title": "Gray Shoulder Bag",
-    "description": "<p>A clean, minimal and understated. For the days you want your outfit to do the talking while your bag keeps everything organised.</p>",
+    "description": "<p>Clean, minimal and understated. For the days you want your outfit to do the talking while your bag keeps everything organised.</p>",
     "material": "",
     "price": 2599,
     "compareAtPrice": 3499,
@@ -909,7 +909,7 @@
     "handle": "beige-windsor-leather-tote",
     "title": "Beige Windsor Leather Tote",
     "description": "<p><strong>Windsor Leather Tote</strong> in beige is the bag you'll reach for every single day. Timeless, clean and effortlessly professional.</p>\n<ul></ul>",
-    "material": "✓ Genuine Leather Material",
+    "material": "✓ Genuine Leather",
     "price": 3299,
     "compareAtPrice": 4499,
     "collections": [
@@ -1008,7 +1008,7 @@
     "id": "black-croc-leather-bag",
     "handle": "black-croc-leather-bag",
     "title": "Black Croc Leather Bag",
-    "description": "<p>Bold, structured and effortlessly chic. The crocodile texture gives this bag a luxurious look at an affordable price.</p>\n<p> </p>",
+    "description": "<p>Bold, structured and effortlessly chic. The crocodile texture gives this bag a luxurious look at an affordable price.</p>",
     "material": "✓ High Quality Crocodile Leather",
     "price": 2899,
     "compareAtPrice": 4499,
@@ -1047,7 +1047,7 @@
     "id": "red-nora-crossbody-bag",
     "handle": "red-nora-crossbody-bag",
     "title": "Red Nora Crossbody Bag",
-    "description": "<p><strong>Red Nora Crossbody Bag</strong> a compact, hands-free bag with a bold pop of red for effortless everyday styling.</p>",
+    "description": "<p><strong>Red Nora Crossbody Bag</strong>, a compact, hands-free bag with a bold pop of red for effortless everyday styling.</p>",
     "material": "✓ High Quality Grain Leather",
     "price": 2899,
     "compareAtPrice": 4499,
@@ -1103,7 +1103,7 @@
     "handle": "brown-windsor-leather-tote",
     "title": "Brown Windsor Leather Tote",
     "description": "<p>A premium leather tote for the modern Pakistani woman. Sophisticated, structured and spacious enough for a full workday.</p>",
-    "material": "✓ Genuine Leather Material",
+    "material": "✓ Genuine Leather",
     "price": 3299,
     "compareAtPrice": 4499,
     "collections": [
@@ -1143,8 +1143,8 @@
     "id": "brown-aira-tote-bag",
     "handle": "brown-aira-tote-bag",
     "title": "Brown Aira Tote Bag",
-    "description": "<p>The Aira Tote Bag combines elegance with everyday practicality from the office to a family gathering.</p>\n<p> </p>",
-    "material": "✓ High Quality Leather Material",
+    "description": "<p>The Aira Tote Bag combines elegance with everyday practicality from the office to a family gathering.</p>",
+    "material": "✓ High Quality Leather",
     "price": 3199,
     "compareAtPrice": 4499,
     "collections": [
@@ -1261,7 +1261,7 @@
     "id": "green-croc-leather-bag",
     "handle": "green-croc-leather-bag",
     "title": "Green Croc Leather Handbag",
-    "description": "<p><strong>Green Croc Leather Handbag</strong> make a statement with every step.</p>\n<p>Bold, structured and luxuriously textured. The perfect leather bag for women who aren't afraid to stand out.</p>",
+    "description": "<p><strong>Green Croc Leather Handbag</strong> makes a statement with every step.</p>\n<p>Bold, structured and luxuriously textured. The perfect leather bag for women who aren't afraid to stand out.</p>",
     "material": "✓ High Quality Crocodile Leather",
     "price": 2899,
     "compareAtPrice": 4499,
@@ -1302,7 +1302,7 @@
     "handle": "beige-canvas-bag",
     "title": "Beige Canvas Bag",
     "description": "<p>Beige Canvas Bag is designed for students and working women who need style, space, and durability. </p>",
-    "material": "✓ Comes with long Adjustable Strap",
+    "material": "✓ Long adjustable strap included",
     "price": 2599,
     "compareAtPrice": 3499,
     "collections": [

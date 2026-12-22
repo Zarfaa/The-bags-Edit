@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "products": "node scripts/shopify-csv-to-json.mjs",
+    "products": "node scripts/shopify-csv-to-json.mjs && node scripts/clean-products.mjs",
     "images": "node scripts/download-images.mjs"
   },
   "dependencies": {

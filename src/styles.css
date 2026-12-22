@@ -228,3 +228,11 @@ button, input, select, textarea { font-family: inherit; }
 .desc:empty { display: none; }
 .section-title.left { margin-bottom: var(--title-gap); }
 .grid + .center, .grid + p.center { margin-top: 32px; }
+
+/* accessibility + WhatsApp chat button */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--plum); color: #fff; padding: 10px 16px; border-radius: var(--radius-pill); font-weight: 600; transition: top .15s; }
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+.wa-float { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 25; width: 54px; height: 54px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); transition: transform .15s; }
+.wa-float:hover { transform: scale(1.06); }
+@media (max-width: 899px) { .wa-float.above-bar { bottom: calc(88px + env(safe-area-inset-bottom)); } }

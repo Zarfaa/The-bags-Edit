@@ -15,7 +15,7 @@ npm run dev
 |---|---|
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build into `dist/` |
-| `npm run products` | Rebuild `src/data/products.json` from `scripts/input/products_export.csv` (a fresh Shopify export) |
+| `npm run products` | Rebuild `src/data/products.json` from `scripts/input/products_export.csv` (a fresh Shopify export)  Also runs `scripts/clean-products.mjs` (typo fixes) |
 | `node scripts/test-apps-script.mjs` | Test the order script (apps-script/Code.gs) against mocked Google services |
 | `npm run images` | Download product images from the Shopify CDN into `public/images/` and point `products.json` at them (run with network access to `cdn.shopify.com`) |
 

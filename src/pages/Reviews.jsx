@@ -16,7 +16,7 @@ export default function Reviews() {
 
   return (
     <section className="container section">
-      <h1 className="page-title">Customer Love</h1>
+      <h1 className="page-title">Customer Reviews</h1>
       {list.length > 0 && (
         <p className="rating-summary"><Stars value={average(list)} /> <strong>{average(list).toFixed(1)}</strong> from {list.length} review{list.length === 1 ? '' : 's'}</p>
       )}
