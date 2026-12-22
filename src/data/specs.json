@@ -65,7 +65,9 @@
  },
  "skin-shoulder-bag": {
   "specs": [
-   "Durable Copper Zipper"
+   "Durable Copper Zipper",
+   "Key chain holder",
+   "Small inner pocket"
   ],
   "material": "Premium Textured Faux Leather",
   "height": "6.5",
@@ -74,7 +76,9 @@
  },
  "olive-shoulder-bag": {
   "specs": [
-   "Durable Copper Zipper"
+   "Durable Copper Zipper",
+   "Key chain holder",
+   "Small inner pocket"
   ],
   "material": "Premium Textured Faux Leather",
   "height": "6.5",
@@ -168,11 +172,19 @@
  "gray-shoulder-bag": {
   "length": "9.3",
   "width": "6",
-  "height": "6.5"
+  "height": "6.5",
+  "specs": [
+   "Key chain holder",
+   "Small inner pocket"
+  ]
  },
  "red-shoulder-bag": {
   "length": "9.3",
   "width": "6",
-  "height": "6.5"
+  "height": "6.5",
+  "specs": [
+   "Key chain holder",
+   "Small inner pocket"
+  ]
  }
 }
