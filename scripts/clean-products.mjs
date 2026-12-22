@@ -45,7 +45,7 @@ for (const p of products) {
   if (p.material) {
     let m = p.material.replace(/^✓\s*/, '').trim()
     m = MATERIAL_FIXES.has(m) ? MATERIAL_FIXES.get(m) : m.replace(/\s+Material$/i, '')
-    const out = m ? `✓ ${m}` : ''
+    let out = m ? `✓ ${m}` : ''
     if (['skin-shoulder-bag', 'olive-shoulder-bag'].includes(p.handle)) out = out.replace('Faux Leather', 'Vegan Leather') // owner's wording
     if (out !== p.material) { p.material = out; note(p.handle, `material -> "${out}"`) }
   }
