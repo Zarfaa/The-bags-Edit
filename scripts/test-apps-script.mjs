@@ -122,7 +122,7 @@ test('unknown action and malformed body are handled', () => {
 })
 
 /* ---------- reviews ---------- */
-const photo = (id = 'abc') => `https://res.cloudinary.com/demo/image/upload/v1/${id}.jpg`
+const photo = (id = 'abc') => `https://res.cloudinary.com/gnzhexro/image/upload/v1/${id}.jpg`
 const review = (over = {}) => ({ action: 'review', website: '', productId: 'brown-aira-tote-bag', productTitle: 'Brown Aira Tote Bag', name: 'Ayesha Khan', rating: 5, comment: 'Love the quality and the stitching!', photos: [photo()], ...over })
 
 test('review is saved hidden (Approved=false) and owner is emailed with approval instructions', () => {
@@ -148,7 +148,7 @@ test('review validation: rating, short comment, no name, too many photos, non-Cl
   assert.equal(e.post(review({ photos: [photo('1'), photo('2'), photo('3'), photo('4')] })).ok, false)
   assert.equal(e.post(review({ photos: ['https://evil.example/x.jpg'] })).ok, false)
   assert.equal(e.post(review({ photos: ['javascript:alert(1)'] })).ok, false)
-  assert.equal(e.post(review({ photos: ['https://res.cloudinary.com/demo/image/upload/a.jpg"><script>'] })).ok, false)
+  assert.equal(e.post(review({ photos: ['https://res.cloudinary.com/gnzhexro/image/upload/a.jpg"><script>'] })).ok, false)
   assert.equal(e.reviewRows.length, 0)
 })
 test('review honeypot rejected; duplicate submit returns the same review', () => {

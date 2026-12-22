@@ -174,3 +174,16 @@ button, select, input { font: inherit; }
 .photo-thumb button { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; line-height: 1; }
 .photo-add { width: 84px; height: 84px; border: 1.5px dashed var(--plum); color: var(--plum); background: var(--blush-soft); border-radius: 8px; cursor: pointer; font-size: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; } .photo-add span { font-size: 11px; }
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.85); display: grid; place-items: center; padding: 16px; } .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; } .lightbox-close { position: absolute; top: 12px; right: 18px; background: none; border: 0; color: #fff; font-size: 38px; cursor: pointer; }
+
+/* content pages */
+.narrow { max-width: 760px; } .prose h2 { font-size: 30px; margin: 32px 0 10px; } .prose p, .prose li { color: #3d2f34; } .prose ul { padding-left: 20px; } .prose li { margin: 4px 0; } .prose a { color: var(--plum); text-decoration: underline; }
+.about-hero { padding: 64px 0; } .about-hero h1 { font-size: clamp(40px, 7vw, 64px); } .about-hero h1 em { color: var(--plum); }
+.about-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; } .about-pics a { display: block; } .about-pics > a > :first-child { aspect-ratio: 1 / 1.05; width: 100%; object-fit: cover; border-radius: var(--radius-card); background: #efefef; } .about-pics span { display: block; margin-top: 8px; font-weight: 500; text-decoration: none; }
+.contact-grid { display: grid; gap: 14px; } @media (min-width: 700px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+.contact-card { display: flex; flex-direction: column; gap: 2px; padding: 22px; border: 1.5px solid var(--sand); border-radius: 14px; background: var(--cream); transition: border-color .15s, transform .15s; } .contact-card:hover { border-color: var(--plum); transform: translateY(-2px); } .contact-card strong { font-family: var(--font-heading); font-size: 26px; color: var(--plum); font-weight: 600; } .contact-card small { color: #6b5b60; }
+.policy-nav { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--sand); }
+
+/* fixes: buttons inside prose, breathing room before the footer strip */
+.prose a.btn { color: #fff; text-decoration: none; }
+.prose .about-pics a { color: inherit; text-decoration: none; }
+main > .section:last-child { padding-bottom: var(--section-gap); }

@@ -4,11 +4,17 @@ export const STORE = {
   tagline: 'Carry beautifully. Stay organised.',
   currency: 'PKR',
   email: 'thebagsedit0@gmail.com',
-  whatsapp: '', // e.g. '923001234567' (country code, no +). Leave empty to hide WhatsApp buttons.
-  instagram: 'https://instagram.com/thebagsedit', // TODO: confirm handle
-  facebook: 'https://facebook.com/thebagsedit', // TODO: confirm page URL
-  instagramHandle: '@thebagsedit',
+  whatsapp: '923464174164', // country code, no '+'. Leave empty to hide WhatsApp buttons.
+  phoneDisplay: '+92 346 4174164',
+  instagram: 'https://www.instagram.com/thebagseditt/',
+  instagramHandle: '@thebagseditt',
+  facebook: '', // TODO (owner): paste your Facebook page URL; the Facebook links stay hidden while this is empty
+  hours: 'Monday to Saturday, 10am to 7pm (PKT)',
+  replyTime: 'We usually reply within 24 hours.',
 }
+
+// Delivery promise, taken from the store's shipping policy
+export const DELIVERY = { processingDays: '1-2', transitDays: '5-7' }
 
 export const SHIPPING = {
   flatRate: 199, // Rs per order

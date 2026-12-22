@@ -44,9 +44,14 @@ export default function Footer() {
             <Link to="/shop">Shop</Link>
             <Link to="/collections/bundles">Bundles</Link>
             <Link to="/reviews">Reviews</Link>
-            <a href={`mailto:${STORE.email}`}>Contact</a>
+            <Link to="/about">About</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/policies/shipping">Shipping</Link>
+            <Link to="/policies/returns">Returns</Link>
+            <Link to="/policies/privacy">Privacy</Link>
+            <Link to="/policies/terms">Terms</Link>
             <a href={STORE.instagram} target="_blank" rel="noreferrer">Instagram</a>
-            <a href={STORE.facebook} target="_blank" rel="noreferrer">Facebook</a>
+            {STORE.facebook && <a href={STORE.facebook} target="_blank" rel="noreferrer">Facebook</a>}
           </div>
         </div>
         <div className="container copyright">© {new Date().getFullYear()} {STORE.name}</div>

@@ -4,7 +4,7 @@ Reviews use two free services you already have from Phase 3 (Google Sheet + Apps
 
 ## 1. Cloudinary: an upload preset that anyone can upload to (safely)
 
-1. Sign in at <https://console.cloudinary.com>. Note your **Cloud name** (shown at the top of the Dashboard, and under the environment name at the top left).
+1. Sign in at <https://console.cloudinary.com>. Your **Cloud name** is `gnzhexro` (Settings > Product environments). Note that the environment's *display name* is a different thing from the upload preset in the next step.
 2. Go to **Settings (gear icon) > Product environment settings > Upload > Upload presets > Add upload preset**.
 3. Fill in:
    - **Preset name:** `tbe_reviews`
@@ -17,7 +17,7 @@ Reviews use two free services you already have from Phase 3 (Google Sheet + Apps
 ## 2. Update the Apps Script
 
 1. Open the Sheet > **Extensions > Apps Script** and replace the code with the latest `apps-script/Code.gs`, keeping your own settings (e.g. `OWNER_EMAIL`).
-2. Set `CLOUDINARY_CLOUD_NAME` to your cloud name. The server then only accepts photos that came from your Cloudinary account.
+2. `CLOUDINARY_CLOUD_NAME` is already set to `gnzhexro` in the script, so the server only accepts photos from your Cloudinary account.
 3. Choose **setup** in the function dropdown and **Run** (creates the **Reviews** tab).
 4. **Deploy > Manage deployments > pencil icon > Version: New version > Deploy.** The URL stays the same.
 
@@ -27,7 +27,7 @@ Add two more environment variables on Vercel (Project > Settings > Environment V
 
 | Name | Value |
 |---|---|
-| `VITE_CLOUDINARY_CLOUD_NAME` | your cloud name |
+| `VITE_CLOUDINARY_CLOUD_NAME` | `gnzhexro` |
 | `VITE_CLOUDINARY_PRESET` | `tbe_reviews` |
 
 (`VITE_ORDERS_API_URL` from Phase 3 is used for reviews too.) For local testing put the same values in `.env.local`.

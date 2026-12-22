@@ -2,7 +2,11 @@ import { useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { inCollection } from '../lib/products'
+import { noindexMeta } from '../lib/seo'
 import { COLLECTIONS } from '../config'
+import { useSeo } from '../lib/useSeo'
+import { collectionMeta } from '../lib/seo'
+import { SITE_URL } from '../lib/site'
 
 export default function Shop() {
   const { handle = 'all' } = useParams()
@@ -10,6 +14,8 @@ export default function Shop() {
   const q = (params.get('q') || '').trim().toLowerCase()
   const sort = params.get('sort') || 'featured'
   const col = COLLECTIONS.find((c) => c.handle === handle)
+  const meta = collectionMeta(handle, SITE_URL, inCollection(handle))
+  useSeo(q && meta ? { ...meta, noindex: true } : meta || { ...noindexMeta('Collection not found'), path: '/shop' })
 
   const list = useMemo(() => {
     let items = inCollection(handle).filter((p) => !q || `${p.title} ${p.tags.join(' ')}`.toLowerCase().includes(q))

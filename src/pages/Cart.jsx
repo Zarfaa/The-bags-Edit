@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { useSeo } from '../lib/useSeo'
+import { noindexMeta } from '../lib/seo'
 import { useCart } from '../context/CartContext'
 import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
@@ -6,6 +8,7 @@ import { amountToFreeShipping, shippingFor } from '../lib/shipping'
 
 export default function Cart() {
   const { items, subtotal, setQty, remove } = useCart()
+  useSeo({ ...noindexMeta('Your cart'), path: '/cart' })
   if (!items.length)
     return <section className="container section center"><h1 className="page-title">Your cart is empty</h1><Link to="/shop" className="btn btn-plum">Continue shopping</Link></section>
   return (

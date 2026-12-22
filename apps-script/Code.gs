@@ -29,7 +29,7 @@ const CONFIG = {
 
   // Reviews (Phase 4)
   REVIEWS_SHEET: 'Reviews',
-  CLOUDINARY_CLOUD_NAME: '', // your Cloudinary cloud name; when set, only photos from that account are accepted
+  CLOUDINARY_CLOUD_NAME: 'gnzhexro', // only photos uploaded to this Cloudinary account are accepted
   MAX_PHOTOS: 3,
   MAX_REVIEWS_PER_HOUR: 20, // across the whole site, a brake against spam floods
   REVIEWS_CACHE_SECONDS: 120, // approved reviews appear on the site up to this long after you tick Approved

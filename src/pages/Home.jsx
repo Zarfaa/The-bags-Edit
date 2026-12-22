@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchReviews } from '../lib/reviews'
 import { thumb } from '../lib/photos'
+import { useSeo } from '../lib/useSeo'
+import { homeMeta } from '../lib/seo'
+import { SITE_URL } from '../lib/site'
 import ProductCard from '../components/ProductCard'
 import ProductImage from '../components/ProductImage'
 import { bestSellers, getProduct, inCollection, products } from '../lib/products'
@@ -14,6 +17,7 @@ const REVIEWS = [
 ]
 
 export default function Home() {
+  useSeo(homeMeta(SITE_URL))
   const [live, setLive] = useState([])
   useEffect(() => { fetchReviews().then(setLive) }, [])
   const shown = live.length
@@ -101,7 +105,7 @@ export default function Home() {
         <p><em>carry style, everywhere</em></p>
         <div className="follow-links">
           <a href={STORE.instagram} target="_blank" rel="noreferrer" className="btn btn-light">Instagram {STORE.instagramHandle}</a>
-          <a href={STORE.facebook} target="_blank" rel="noreferrer" className="btn btn-ghost">Facebook</a>
+          {STORE.facebook && <a href={STORE.facebook} target="_blank" rel="noreferrer" className="btn btn-ghost">Facebook</a>}
         </div>
       </section>
     </>

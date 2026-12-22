@@ -4,10 +4,13 @@ import ReviewList from '../components/ReviewList'
 import { Stars } from '../components/Stars'
 import { average, fetchReviews } from '../lib/reviews'
 import { thumb } from '../lib/photos'
+import { useSeo } from '../lib/useSeo'
+import { staticMeta } from '../lib/seo'
 
 export default function Reviews() {
   const [reviews, setReviews] = useState(null)
-  useEffect(() => { document.title = 'Customer Reviews | The Bags Edit'; fetchReviews().then(setReviews) }, [])
+  useSeo(staticMeta('reviews'))
+  useEffect(() => { fetchReviews().then(setReviews) }, [])
   const list = reviews || []
   const withPhotos = list.filter((r) => r.photos.length)
 

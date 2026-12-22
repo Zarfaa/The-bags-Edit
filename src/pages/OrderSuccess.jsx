@@ -1,8 +1,11 @@
 import { Link, Navigate } from 'react-router-dom'
+import { useSeo } from '../lib/useSeo'
+import { noindexMeta } from '../lib/seo'
 import { BANK, PAYMENTS, STORE } from '../config'
 import { formatPrice } from '../lib/format'
 
 export default function OrderSuccess() {
+  useSeo({ ...noindexMeta('Order received'), path: '/order-success' })
   let order = null
   try { order = JSON.parse(sessionStorage.getItem('tbe-last-order')) } catch {}
   if (!order) return <Navigate to="/" replace />

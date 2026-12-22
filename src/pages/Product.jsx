@@ -9,7 +9,11 @@ import { average, fetchReviews } from '../lib/reviews'
 import { getProduct, related } from '../lib/products'
 import { formatPrice, discountPercent } from '../lib/format'
 import { useCart } from '../context/CartContext'
-import { SHIPPING, STORE } from '../config'
+import { useSeo } from '../lib/useSeo'
+import { noindexMeta, productMeta } from '../lib/seo'
+import { SITE_URL } from '../lib/site'
+import { trackAddToCart, trackViewContent } from '../lib/analytics'
+import { DELIVERY, SHIPPING, STORE } from '../config'
 
 export default function Product() {
   const { handle } = useParams()
@@ -23,13 +27,18 @@ export default function Product() {
   useEffect(() => { fetchReviews().then(setAllReviews) }, [])
 
   useEffect(() => { setActive(0); setQty(1); setAdded(false) }, [handle])
-  useEffect(() => { if (product) document.title = `${product.seoTitle || product.title} | ${STORE.name}` }, [product])
+  const baseMeta = product ? productMeta(product, SITE_URL) : noindexMeta('Product not found')
+  const reviewsForSeo = allReviews.filter((r) => product && r.productId === product.handle)
+  useSeo(product && reviewsForSeo.length
+    ? { ...baseMeta, jsonLd: [{ ...baseMeta.jsonLd[0], aggregateRating: { '@type': 'AggregateRating', ratingValue: average(reviewsForSeo).toFixed(1), reviewCount: reviewsForSeo.length }, review: reviewsForSeo.slice(0, 5).map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name }, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 }, reviewBody: r.comment, datePublished: r.date })) }, ...baseMeta.jsonLd.slice(1)] }
+    : baseMeta)
+  useEffect(() => { if (product) trackViewContent(product) }, [handle]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!product) return <section className="container section"><h1>Product not found</h1><Link to="/shop" className="btn btn-plum">Back to shop</Link></section>
 
   const reviews = allReviews.filter((r) => r.productId === product.handle)
   const off = discountPercent(product.price, product.compareAtPrice)
-  const addToCart = () => { add(product.handle, qty); setAdded(true) }
+  const addToCart = () => { add(product.handle, qty); trackAddToCart(product, qty); setAdded(true) }
   const waText = encodeURIComponent(`Hi! I'd like to order: ${product.title} (${formatPrice(product.price)})`)
 
   return (
@@ -76,7 +85,7 @@ export default function Product() {
           {added && (
             <p className="added">Added to cart. <Link to="/cart" className="link-arrow">View cart →</Link></p>
           )}
-          <button className="btn btn-outline full" disabled={!product.inStock} onClick={() => { add(product.handle, qty); nav('/cart') }}>Buy it now</button>
+          <button className="btn btn-outline full" disabled={!product.inStock} onClick={() => { add(product.handle, qty); trackAddToCart(product, qty); nav('/cart') }}>Buy it now</button>
           {STORE.whatsapp && (
             <a className="btn btn-outline full" href={`https://wa.me/${STORE.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer">Order via WhatsApp</a>
           )}
@@ -85,6 +94,7 @@ export default function Product() {
             <li>Cash on Delivery available</li>
             <li>Bank transfer accepted</li>
             <li>7-day exchange on damaged items</li>
+            <li>Delivery in {DELIVERY.transitDays} business days across Pakistan</li>
             <li>Flat {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}</li>
           </ul>
         </div>

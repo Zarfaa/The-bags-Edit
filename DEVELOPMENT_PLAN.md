@@ -114,7 +114,7 @@ The-bags-Edit/
 
 **Done when:** a test review with a photo appears only after approval.
 
-### Phase 5: Brand, trust and SEO (about 1 day)
+### Phase 5: Brand, trust and SEO (about 1 day) — DONE
 - [ ] About page and brand story; Contact page with WhatsApp, Instagram and email.
 - [ ] Policy pages (shipping, returns, privacy, terms).
 - [ ] Per-page titles, meta descriptions, Open Graph images (so shared links look good); `sitemap.xml` and `robots.txt`.

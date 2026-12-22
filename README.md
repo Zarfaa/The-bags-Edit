@@ -29,3 +29,5 @@ Shipping (flat Rs 199, free above Rs 3,999), payment methods, WhatsApp number an
 - [x] Phase 2: checkout (COD + bank transfer). Orders are simulated until Phase 3 connects the Google Sheet
 - [x] Phase 3: order intake and emails (code ready; follow `docs/PHASE3_SETUP.md` to deploy)
 - [x] Phase 4: photo reviews (code ready; follow `docs/PHASE4_SETUP.md` for Cloudinary)
+- [x] Phase 5: brand pages, policies, SEO, Meta Pixel and GA4 (see `docs/PHASE5_SETUP.md`)
+- [ ] Phase 6: launch on Vercel

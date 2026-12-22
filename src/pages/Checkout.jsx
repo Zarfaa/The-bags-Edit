@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import ProductImage from '../components/ProductImage'
@@ -6,7 +6,10 @@ import { formatPrice } from '../lib/format'
 import { shippingFor } from '../lib/shipping'
 import { CITIES, normalizePkPhone, validateCheckout } from '../lib/validate'
 import { newOrderId, submitOrder } from '../lib/api'
-import { PAYMENTS, SHIPPING } from '../config'
+import { PAYMENTS } from '../config'
+import { useSeo } from '../lib/useSeo'
+import { noindexMeta } from '../lib/seo'
+import { trackInitiateCheckout, trackPurchase } from '../lib/analytics'
 
 const empty = { name: '', phone: '', email: '', address: '', city: '', notes: '', website: '' }
 
@@ -29,6 +32,11 @@ export default function Checkout() {
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState('')
   const placed = useRef(false)
+  useSeo({ ...noindexMeta('Checkout'), path: '/checkout' })
+  const started = useRef(false)
+  useEffect(() => {
+    if (!started.current && items.length) { started.current = true; trackInitiateCheckout(items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty })), subtotal) }
+  }, [items.length]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!items.length && !placed.current) return <Navigate to="/cart" replace />
 
@@ -59,6 +67,7 @@ export default function Checkout() {
       const res = await submitOrder(order)
       sessionStorage.setItem('tbe-last-order', JSON.stringify({ ...order, orderId: res.orderId }))
       placed.current = true
+      trackPurchase({ ...order, orderId: res.orderId })
       nav('/order-success', { replace: true })
       clear()
     } catch (err) {
