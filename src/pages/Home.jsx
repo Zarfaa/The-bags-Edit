@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { fetchReviews } from '../lib/reviews'
+import { thumb } from '../lib/photos'
 import ProductCard from '../components/ProductCard'
 import ProductImage from '../components/ProductImage'
 import { bestSellers, getProduct, inCollection, products } from '../lib/products'
@@ -11,6 +14,11 @@ const REVIEWS = [
 ]
 
 export default function Home() {
+  const [live, setLive] = useState([])
+  useEffect(() => { fetchReviews().then(setLive) }, [])
+  const shown = live.length
+    ? [...live.filter((r) => r.photos.length), ...live.filter((r) => !r.photos.length)].slice(0, 3).map((r) => ({ key: r.id, name: r.name, city: 'Customer', product: r.product, text: r.comment, photo: r.photos[0], rating: r.rating }))
+    : REVIEWS.map((r) => ({ key: r.name + r.text, ...r, rating: 5 }))
   const hero = getProduct('beige-canvas-bag') || products[0]
   const bundles = inCollection('bundles').filter((p) => p.images.length).slice(0, 3)
   const best = bestSellers().slice(0, 8)
@@ -74,14 +82,16 @@ export default function Home() {
           <h2 className="section-title plum">Real Bags, Real People</h2>
           <p className="center muted">Verified purchases from customers across Pakistan</p>
           <div className="grid grid-3 review-grid">
-            {REVIEWS.map((r) => (
-              <figure key={r.name + r.text} className="review">
-                <div className="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            {shown.map((r) => (
+              <figure key={r.key} className="review">
+                {r.photo && <img className="review-photo" src={thumb(r.photo, 500)} alt={`Photo from ${r.name}`} loading="lazy" />}
+                <div className="stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</div>
                 <blockquote>“{r.text}”</blockquote>
                 <figcaption><strong>{r.name}</strong><span>{r.city} · {r.product}</span></figcaption>
               </figure>
             ))}
           </div>
+          <p className="center"><Link to="/reviews" className="btn btn-light">See all reviews</Link></p>
         </div>
       </section>
 

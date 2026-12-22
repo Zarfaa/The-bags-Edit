@@ -4,39 +4,47 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
 
-function makeEnv({ failMail = false } = {}) {
+function makeSheet() {
   const rows = []
-  const mails = []
-  const cacheStore = new Map()
-  const props = new Map()
-  const sheet = {
+  return {
+    rows,
     getLastRow: () => rows.length,
     appendRow: (r) => rows.push(r),
     setFrozenRows() {},
-    getRange: (r, c) => ({
-      setFontWeight() { return this }, setBackground() { return this }, setDataValidation() { return this },
-      getValues: () => rows.map((x) => [x[0]]),
+    getRange: (r, c, nr = 1) => ({
+      setFontWeight() { return this }, setBackground() { return this }, setDataValidation() { return this }, insertCheckboxes() { return this },
+      getValues: () => rows.slice(r - 1, r - 1 + nr).map((x) => x.slice(c - 1)),
       getValue: () => rows[r - 1][c - 1] ?? '',
       setValue: (v) => { rows[r - 1][c - 1] = v },
     }),
   }
+}
+
+function makeEnv({ failMail = false } = {}) {
+  const sheets = {}
+  const mails = []
+  const cacheStore = new Map()
+  const props = new Map()
+  const getSheet = (n) => (sheets[n] ??= makeSheet())
   const ctx = {
     console: { ...console, error() {} }, // the script logs expected failures; keep test output clean
     SpreadsheetApp: {
-      getActiveSpreadsheet: () => ({ getSheetByName: () => sheet, insertSheet: () => sheet }),
+      getActiveSpreadsheet: () => ({ getSheetByName: () => null, insertSheet: (n) => getSheet(n), getUrl: () => 'https://docs.google.com/spreadsheets/d/TEST' }),
       newDataValidation: () => ({ requireValueInList() { return this }, build() { return {} } }),
     },
     MailApp: { sendEmail: (m) => { if (failMail) throw new Error('quota'); mails.push(m) } },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ text: t, setMimeType() { return this } }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-    CacheService: { getScriptCache: () => ({ get: (k) => cacheStore.get(k) ?? null, put: (k, v) => cacheStore.set(k, v) }) },
+    CacheService: { getScriptCache: () => ({ get: (k) => cacheStore.get(k) ?? null, put: (k, v) => cacheStore.set(k, v), remove: (k) => cacheStore.delete(k) }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props.get(k) ?? null, setProperty: (k, v) => props.set(k, v) }) },
     Utilities: { formatDate: (d, tz, f) => (f === 'yyMMdd' ? '261222' : '2026-12-22 10:30') },
   }
   vm.createContext(ctx)
   vm.runInContext(fs.readFileSync('apps-script/Code.gs', 'utf8') + '\nthis.__t = { doPost, doGet };', ctx)
   const post = (payload) => JSON.parse(ctx.__t.doPost({ postData: { contents: JSON.stringify(payload) } }).text)
-  return { post, rows, mails, ctx }
+  const get = (parameter) => JSON.parse(ctx.__t.doGet({ parameter }).text)
+  const clearCache = () => cacheStore.clear()
+  return { post, get, mails, ctx, clearCache, get rows() { return getSheet('Orders').rows }, get reviewRows() { return getSheet('Reviews').rows } }
 }
 
 const order = (over = {}) => ({
@@ -112,4 +120,52 @@ test('unknown action and malformed body are handled', () => {
   const e = makeEnv(); assert.equal(e.post({ action: 'nope' }).ok, false)
   const bad = JSON.parse(e.ctx.__t.doPost({ postData: { contents: 'not json' } }).text); assert.equal(bad.ok, false)
 })
+
+/* ---------- reviews ---------- */
+const photo = (id = 'abc') => `https://res.cloudinary.com/demo/image/upload/v1/${id}.jpg`
+const review = (over = {}) => ({ action: 'review', website: '', productId: 'brown-aira-tote-bag', productTitle: 'Brown Aira Tote Bag', name: 'Ayesha Khan', rating: 5, comment: 'Love the quality and the stitching!', photos: [photo()], ...over })
+
+test('review is saved hidden (Approved=false) and owner is emailed with approval instructions', () => {
+  const e = makeEnv(); const r = e.post(review())
+  assert.equal(r.ok, true); assert.match(r.reviewId, /^RV-261222-/)
+  assert.equal(e.reviewRows.length, 2); assert.equal(e.reviewRows[1][8], false); assert.equal(e.reviewRows[1][7], photo())
+  assert.equal(e.mails.length, 1); assert.match(e.mails[0].subject, /Review to approve/); assert.match(e.mails[0].body, /tick the Approved box/)
+})
+test('unapproved reviews are never served; approved ones are, with shortened names and filtered photos', () => {
+  const e = makeEnv(); e.post(review()); e.post(review({ name: 'Sara Ali', comment: 'Beautiful colour, fast delivery.', photos: [] }))
+  assert.deepEqual(e.get({ action: 'reviews' }).reviews, [])
+  e.reviewRows[2][8] = true; e.clearCache() // owner ticks the checkbox on the second review
+  const got = e.get({ action: 'reviews' }).reviews
+  assert.equal(got.length, 1); assert.equal(got[0].name, 'Sara A.'); assert.equal(got[0].rating, 5); assert.equal(got[0].productId, 'brown-aira-tote-bag')
+  e.reviewRows[1][8] = true; e.reviewRows[1][7] = photo() + '\nhttps://evil.example/x.jpg'; e.clearCache()
+  const both = e.get({ action: 'reviews' }).reviews
+  assert.equal(both.length, 2); assert.equal(both[1].name, 'Ayesha K.'); assert.deepEqual(both[1].photos, [photo()])
+})
+test('review validation: rating, short comment, no name, too many photos, non-Cloudinary photo URL', () => {
+  const e = makeEnv()
+  assert.equal(e.post(review({ rating: 0 })).ok, false); assert.equal(e.post(review({ rating: 6 })).ok, false)
+  assert.equal(e.post(review({ comment: 'ok' })).ok, false); assert.equal(e.post(review({ name: '' })).ok, false)
+  assert.equal(e.post(review({ photos: [photo('1'), photo('2'), photo('3'), photo('4')] })).ok, false)
+  assert.equal(e.post(review({ photos: ['https://evil.example/x.jpg'] })).ok, false)
+  assert.equal(e.post(review({ photos: ['javascript:alert(1)'] })).ok, false)
+  assert.equal(e.post(review({ photos: ['https://res.cloudinary.com/demo/image/upload/a.jpg"><script>'] })).ok, false)
+  assert.equal(e.reviewRows.length, 0)
+})
+test('review honeypot rejected; duplicate submit returns the same review', () => {
+  const e = makeEnv(); assert.equal(e.post(review({ website: 'spam' })).ok, false)
+  const a = e.post(review()); const b = e.post(review()); assert.equal(b.reviewId, a.reviewId); assert.equal(b.duplicate, true); assert.equal(e.reviewRows.length, 2)
+})
+test('review without photos is fine; review HTML is escaped in the owner email', () => {
+  const e = makeEnv(); const r = e.post(review({ photos: [], name: '<b>Bob</b>', comment: '<img src=x onerror=alert(1)> great bag' }))
+  assert.equal(r.ok, true); assert.ok(!e.mails[0].htmlBody.includes('<img src=x')); assert.ok(e.mails[0].htmlBody.includes('&lt;img'))
+})
+test('review rate limit: 21st review within an hour is refused', () => {
+  const e = makeEnv(); let last
+  for (let i = 1; i <= 21; i++) last = e.post(review({ comment: 'Review number ' + i + ' is lovely' }))
+  assert.equal(last.ok, false); assert.equal(e.reviewRows.length, 21)
+})
+test('doGet without action is a health check', () => {
+  const e = makeEnv(); assert.equal(e.get({}).ok, true)
+})
+
 console.log(`\n${n} tests passed`)

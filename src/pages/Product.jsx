@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import ProductImage from '../components/ProductImage'
 import ProductCard from '../components/ProductCard'
+import ReviewForm from '../components/ReviewForm'
+import ReviewList from '../components/ReviewList'
+import { Stars } from '../components/Stars'
+import { average, fetchReviews } from '../lib/reviews'
 import { getProduct, related } from '../lib/products'
 import { formatPrice, discountPercent } from '../lib/format'
 import { useCart } from '../context/CartContext'
@@ -15,12 +19,15 @@ export default function Product() {
   const [active, setActive] = useState(0)
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
+  const [allReviews, setAllReviews] = useState([])
+  useEffect(() => { fetchReviews().then(setAllReviews) }, [])
 
   useEffect(() => { setActive(0); setQty(1); setAdded(false) }, [handle])
   useEffect(() => { if (product) document.title = `${product.seoTitle || product.title} | ${STORE.name}` }, [product])
 
   if (!product) return <section className="container section"><h1>Product not found</h1><Link to="/shop" className="btn btn-plum">Back to shop</Link></section>
 
+  const reviews = allReviews.filter((r) => r.productId === product.handle)
   const off = discountPercent(product.price, product.compareAtPrice)
   const addToCart = () => { add(product.handle, qty); setAdded(true) }
   const waText = encodeURIComponent(`Hi! I'd like to order: ${product.title} (${formatPrice(product.price)})`)
@@ -44,6 +51,9 @@ export default function Product() {
         <div className="pdp-info">
           {product.inStock ? <p className="stock ok">● In stock</p> : <p className="stock out">● Sold out</p>}
           <h1>{product.title}</h1>
+          {reviews.length > 0 && (
+            <a href="#reviews" className="rating-link"><Stars value={average(reviews)} /> <span>{reviews.length} review{reviews.length === 1 ? '' : 's'}</span></a>
+          )}
           <p className="price big">
             <span>{formatPrice(product.price)}</span>
             {product.compareAtPrice && <s>{formatPrice(product.compareAtPrice)}</s>}
@@ -77,6 +87,17 @@ export default function Product() {
             <li>7-day exchange on damaged items</li>
             <li>Flat {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}</li>
           </ul>
+        </div>
+      </section>
+
+      <section className="container section" id="reviews">
+        <h2 className="section-title left">Customer reviews</h2>
+        <div className="reviews-layout">
+          <div>
+            {reviews.length > 0 && <p className="rating-summary"><Stars value={average(reviews)} /> <strong>{average(reviews).toFixed(1)}</strong> from {reviews.length} review{reviews.length === 1 ? '' : 's'}</p>}
+            {reviews.length ? <ReviewList reviews={reviews} /> : <p className="muted">No reviews yet. Bought this bag? Be the first to share a photo.</p>}
+          </div>
+          <div className="box"><ReviewForm key={product.handle} product={product} /></div>
         </div>
       </section>
 

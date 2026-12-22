@@ -7,6 +7,7 @@ import Shop from './pages/Shop'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
+import Reviews from './pages/Reviews'
 import OrderSuccess from './pages/OrderSuccess'
 import NotFound from './pages/NotFound'
 
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/collections/:handle" element={<Shop />} />
           <Route path="/products/:handle" element={<Product />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/reviews" element={<Reviews />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-success" element={<OrderSuccess />} />
           <Route path="*" element={<NotFound />} />

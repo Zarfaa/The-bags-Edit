@@ -102,7 +102,7 @@ The-bags-Edit/
 
 **Done when:** placing a test order creates a Sheet row and an email arrives within a minute.
 
-### Phase 4: Photo reviews (about 1 day)
+### Phase 4: Photo reviews (about 1 day) — CODE DONE, owner connects Cloudinary
 - [ ] `ReviewForm`: name, star rating, comment, optional photos (up to 3).
 - [ ] Client-side image compression (about 1 MB max) before upload.
 - [ ] Direct upload to Cloudinary (unsigned preset), then submit the review with the returned URLs.

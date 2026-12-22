@@ -28,4 +28,4 @@ Shipping (flat Rs 199, free above Rs 3,999), payment methods, WhatsApp number an
 - [x] Phase 1: catalog, shop, product pages, cart state
 - [x] Phase 2: checkout (COD + bank transfer). Orders are simulated until Phase 3 connects the Google Sheet
 - [x] Phase 3: order intake and emails (code ready; follow `docs/PHASE3_SETUP.md` to deploy)
-- [ ] Phase 4: photo reviews
+- [x] Phase 4: photo reviews (code ready; follow `docs/PHASE4_SETUP.md` for Cloudinary)

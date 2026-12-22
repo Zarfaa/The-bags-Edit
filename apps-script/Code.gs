@@ -4,6 +4,8 @@
  * Paste this file into a Google Sheet's Apps Script editor (Extensions > Apps Script).
  * It receives orders from the website, saves them to the "Orders" tab, emails the owner,
  * and (optionally) emails the customer a confirmation.
+ * It also receives customer reviews (with Cloudinary photo links) into the "Reviews" tab. Reviews stay hidden
+ * until the owner ticks the Approved checkbox, and only approved reviews are served back to the website.
  * Setup steps: docs/PHASE3_SETUP.md
  */
 
@@ -24,12 +26,20 @@ const CONFIG = {
   MAX_ORDERS_PER_PHONE_PER_HOUR: 5,
   MAX_ITEMS: 30,
   MAX_QTY: 20,
+
+  // Reviews (Phase 4)
+  REVIEWS_SHEET: 'Reviews',
+  CLOUDINARY_CLOUD_NAME: '', // your Cloudinary cloud name; when set, only photos from that account are accepted
+  MAX_PHOTOS: 3,
+  MAX_REVIEWS_PER_HOUR: 20, // across the whole site, a brake against spam floods
+  REVIEWS_CACHE_SECONDS: 120, // approved reviews appear on the site up to this long after you tick Approved
 };
 
 const HEADERS = [
   'Order ID', 'Created (PKT)', 'Name', 'Phone', 'Email', 'Address', 'City', 'Notes',
   'Items', 'Subtotal', 'Shipping', 'Total', 'Payment', 'Status', 'Flags', 'Items JSON',
 ];
+const REVIEW_HEADERS = ['Review ID', 'Created (PKT)', 'Product ID', 'Product', 'Name', 'Rating', 'Comment', 'Photos', 'Approved'];
 const STATUSES = ['New', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
 const PAYMENT_LABELS = { cod: 'Cash on Delivery', bank: 'Bank Transfer' };
 
@@ -39,6 +49,7 @@ function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (body.action === 'order') return json_(handleOrder_(body));
+    if (body.action === 'review') return json_(handleReview_(body));
     return json_({ ok: false, error: 'Unknown action' });
   } catch (err) {
     console.error(err && err.stack ? err.stack : err);
@@ -46,13 +57,16 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return json_({ ok: true, service: CONFIG.STORE_NAME + ' orders', time: new Date().toISOString() });
+function doGet(e) {
+  const action = e && e.parameter && e.parameter.action;
+  if (action === 'reviews') return json_({ ok: true, reviews: getApprovedReviews_() });
+  return json_({ ok: true, service: CONFIG.STORE_NAME + ' orders and reviews', time: new Date().toISOString() });
 }
 
 /** Run once from the editor: creates the sheet, asks for permissions and sends a test email. */
 function setup() {
   getOrdersSheet_();
+  getReviewsSheet_();
   MailApp.sendEmail(CONFIG.OWNER_EMAIL, CONFIG.STORE_NAME + ': order alerts are set up', 'If you can read this, new-order emails will reach this inbox.');
   console.log('Setup complete. Now deploy as a web app (see docs/PHASE3_SETUP.md).');
 }
@@ -143,6 +157,129 @@ function validateOrder_(b) {
     items: items, itemsKey: items.map(function (i) { return i.handle + 'x' + i.qty; }).join(','),
     subtotal: subtotal, shipping: shipping, total: total, paymentMethod: paymentMethod, flags: flags,
   };
+}
+
+/* ---------- reviews (Phase 4) ---------- */
+
+function handleReview_(b) {
+  if (b.website) return { ok: false, error: 'Rejected' };
+
+  const productId = str_(b.productId, 100);
+  const product = str_(b.productTitle, 120);
+  const name = str_(b.name, 60);
+  const rating = Math.floor(Number(b.rating));
+  const comment = str_(b.comment, 1000);
+  const photos = Array.isArray(b.photos) ? b.photos.map(function (u) { return String(u || '').trim(); }).filter(String) : [];
+
+  if (!productId || !product) return { ok: false, error: 'Please choose a product.' };
+  if (name.length < 2) return { ok: false, error: 'Please enter your name.' };
+  if (!(rating >= 1 && rating <= 5)) return { ok: false, error: 'Please choose a star rating.' };
+  if (comment.length < 10) return { ok: false, error: 'Please write at least a sentence about the bag.' };
+  if (photos.length > CONFIG.MAX_PHOTOS) return { ok: false, error: 'You can add up to ' + CONFIG.MAX_PHOTOS + ' photos.' };
+  for (let i = 0; i < photos.length; i++) {
+    if (!isAllowedPhotoUrl_(photos[i])) return { ok: false, error: 'Photo upload was not recognised. Please try again.' };
+  }
+
+  const cache = CacheService.getScriptCache();
+  const dupeKey = 'rd_' + hash_(productId + '|' + name + '|' + comment);
+  const existing = cache.get(dupeKey);
+  if (existing) return { ok: true, reviewId: existing, duplicate: true };
+
+  const count = Number(cache.get('rv_rate') || 0);
+  if (count >= CONFIG.MAX_REVIEWS_PER_HOUR) return { ok: false, error: 'We are receiving a lot of reviews right now. Please try again later.' };
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  let reviewId;
+  try {
+    reviewId = 'RV-' + Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyMMdd') + '-' + String(getReviewsSheet_().getLastRow()).padStart(3, '0');
+    getReviewsSheet_().appendRow([
+      reviewId, Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm'),
+      productId, product, name, rating, comment, photos.join('\n'), false,
+    ]);
+  } finally {
+    lock.releaseLock();
+  }
+  cache.put(dupeKey, reviewId, 600);
+  cache.put('rv_rate', String(count + 1), 3600);
+
+  try {
+    notifyOwnerOfReview_({ reviewId: reviewId, product: product, name: name, rating: rating, comment: comment, photos: photos });
+  } catch (err) { console.error(err); }
+
+  return { ok: true, reviewId: reviewId };
+}
+
+function isAllowedPhotoUrl_(u) {
+  const m = /^https:\/\/res\.cloudinary\.com\/([A-Za-z0-9_-]+)\/image\/upload\/[^\s"'<>]+$/.exec(u);
+  if (!m || u.length > 400) return false;
+  return !CONFIG.CLOUDINARY_CLOUD_NAME || m[1] === CONFIG.CLOUDINARY_CLOUD_NAME;
+}
+
+function getReviewsSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(CONFIG.REVIEWS_SHEET);
+  if (!sheet) sheet = ss.insertSheet(CONFIG.REVIEWS_SHEET);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(REVIEW_HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, REVIEW_HEADERS.length).setFontWeight('bold').setBackground('#fddde8');
+    sheet.getRange(2, REVIEW_HEADERS.indexOf('Approved') + 1, 1000, 1).insertCheckboxes();
+  }
+  return sheet;
+}
+
+/** Only rows whose Approved checkbox is ticked. Names are shortened to "Ayesha K." for privacy. */
+function getApprovedReviews_() {
+  const cache = CacheService.getScriptCache();
+  const cached = cache.get('reviews_all');
+  if (cached) return JSON.parse(cached);
+
+  const sheet = getReviewsSheet_();
+  const last = sheet.getLastRow();
+  const out = [];
+  if (last >= 2) {
+    const rows = sheet.getRange(2, 1, last - 1, REVIEW_HEADERS.length).getValues();
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const r = rows[i];
+      const approved = r[8] === true || String(r[8]).toUpperCase() === 'TRUE';
+      if (!approved) continue;
+      out.push({
+        id: r[0], date: String(r[1]).slice(0, 10), productId: r[2], product: r[3], name: shortName_(r[4]),
+        rating: Number(r[5]), comment: r[6], photos: String(r[7] || '').split('\n').filter(isAllowedPhotoUrl_),
+      });
+      if (out.length >= 200) break;
+    }
+  }
+  cache.put('reviews_all', JSON.stringify(out), CONFIG.REVIEWS_CACHE_SECONDS);
+  return out;
+}
+
+function shortName_(full) {
+  const parts = String(full).trim().split(/\s+/);
+  return parts.length > 1 ? parts[0] + ' ' + parts[parts.length - 1].charAt(0).toUpperCase() + '.' : parts[0];
+}
+
+function notifyOwnerOfReview_(r) {
+  const stars = new Array(r.rating + 1).join('★');
+  const sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  const body = [
+    'New customer review, waiting for your approval',
+    '',
+    r.name + ' reviewed ' + r.product + ': ' + stars + ' (' + r.rating + '/5)',
+    '"' + r.comment + '"',
+    r.photos.length ? '\nPhotos:\n' + r.photos.join('\n') : '\n(no photos)',
+    '',
+    'To publish it: open the Reviews tab and tick the Approved box on this row (' + r.reviewId + '):',
+    sheetUrl,
+    'It appears on the website within a couple of minutes. Leave it unticked to keep it hidden.',
+  ].join('\n');
+  const photoHtml = r.photos.map(function (u) { return '<a href="' + esc_(u) + '"><img src="' + esc_(u.replace('/upload/', '/upload/c_fill,w_160,h_160,q_auto/')) + '" width="80" style="border-radius:6px;margin:2px"></a>'; }).join('');
+  const html = '<div style="font-family:Arial,sans-serif;max-width:520px"><h2 style="color:#7b1e3a;margin:0 0 8px">New review to approve</h2>' +
+    '<p><b>' + esc_(r.name) + '</b> on <b>' + esc_(r.product) + '</b><br><span style="color:#f5a623">' + stars + '</span></p>' +
+    '<p>' + esc_(r.comment) + '</p><p>' + photoHtml + '</p>' +
+    '<p>Open the <a href="' + esc_(sheetUrl) + '">Reviews tab</a> and tick <b>Approved</b> on row ' + esc_(r.reviewId) + ' to publish it.</p></div>';
+  MailApp.sendEmail({ to: CONFIG.OWNER_EMAIL, subject: 'Review to approve | ' + stars + ' | ' + r.product + ' | ' + r.name, body: body, htmlBody: html, name: CONFIG.STORE_NAME });
 }
 
 /* ---------- sheet ---------- */

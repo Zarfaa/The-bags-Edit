@@ -1,0 +1,34 @@
+// Reviews live in the Google Sheet "Reviews" tab (see apps-script/Code.gs). Only approved ones are returned.
+const URL = import.meta.env.VITE_ORDERS_API_URL
+export const reviewsEnabled = !!URL
+
+let cache = null
+export function fetchReviews({ force = false } = {}) {
+  if (!URL) return Promise.resolve([])
+  if (cache && !force) return cache
+  cache = fetch(`${URL}?action=reviews`)
+    .then((r) => r.json())
+    .then((d) => (d.ok ? d.reviews : []))
+    .catch(() => { cache = null; return [] })
+  return cache
+}
+
+export async function submitReview(review) {
+  if (!URL) {
+    await new Promise((r) => setTimeout(r, 600))
+    console.info('[reviews] VITE_ORDERS_API_URL not set, review was NOT sent:', review)
+    return { ok: true, simulated: true }
+  }
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 25000)
+  try {
+    const res = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'review', ...review }), signal: ctrl.signal })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || data.ok === false) throw new Error(data.error || 'Review could not be sent')
+    return data
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+export const average = (list) => (list.length ? list.reduce((n, r) => n + r.rating, 0) / list.length : 0)

@@ -37,6 +37,7 @@ export default function Header() {
             <NavLink to="/shop" onClick={close}>Shop</NavLink>
             <NavLink to="/collections/bundles" onClick={close}>Bundles</NavLink>
             <NavLink to="/collections/accessories" onClick={close}>Accessories</NavLink>
+            <NavLink to="/reviews" onClick={close}>Reviews</NavLink>
           </nav>
           <div className="header-actions">
             <button className="icon-btn" aria-label="Search" onClick={() => setSearching(!searching)}>

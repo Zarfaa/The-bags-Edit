@@ -43,6 +43,7 @@ export default function Footer() {
           <div className="footer-links">
             <Link to="/shop">Shop</Link>
             <Link to="/collections/bundles">Bundles</Link>
+            <Link to="/reviews">Reviews</Link>
             <a href={`mailto:${STORE.email}`}>Contact</a>
             <a href={STORE.instagram} target="_blank" rel="noreferrer">Instagram</a>
             <a href={STORE.facebook} target="_blank" rel="noreferrer">Facebook</a>
