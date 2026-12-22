@@ -70,13 +70,13 @@ test('valid COD order: saved, owner + customer emailed, phone normalised', () =>
 const bag = { handle: 'black-canvas-bag', title: 'Black Canvas Bag', price: 2599, qty: 1, kind: 'bag' }
 const acc = { handle: 'cherry-keychain', title: 'Cherry Keychain', price: 395, qty: 2, kind: 'accessory' }
 test('bag + accessory: accessories get 10% off, saved and shown in the email', () => {
-  const e = makeEnv(); const r = e.post(order({ items: [bag, acc], subtotal: 3389, discount: 79, shipping: 199, total: 3509 }))
-  assert.equal(r.ok, true); assert.equal(e.rows[1][11], 3509); assert.equal(e.rows[1][14], ''); assert.equal(e.rows[1][16], 79)
-  assert.match(e.mails[0].body, /Bag \+ accessory deal: -Rs 79/)
+  const e = makeEnv(); const r = e.post(order({ items: [bag, acc], subtotal: 3389, discount: 80, shipping: 199, total: 3508 }))
+  assert.equal(r.ok, true); assert.equal(e.rows[1][11], 3508); assert.equal(e.rows[1][14], ''); assert.equal(e.rows[1][16], 80)
+  assert.match(e.mails[0].body, /Bag \+ accessory deal: -Rs 80/)
 })
 test('discount is recalculated on the server: a site that forgot it gets flagged, server total wins', () => {
   const e = makeEnv(); e.post(order({ items: [bag, acc], subtotal: 3389, shipping: 199, total: 3588 }))
-  assert.equal(e.rows[1][11], 3509); assert.match(e.rows[1][14], /TOTAL MISMATCH/)
+  assert.equal(e.rows[1][11], 3508); assert.match(e.rows[1][14], /TOTAL MISMATCH/)
 })
 test('accessories alone, bundles, or a bag alone get no discount', () => {
   for (const items of [[acc], [bag], [bag, { ...acc, kind: 'bundle' }]]) {

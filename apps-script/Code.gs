@@ -167,8 +167,9 @@ function bundleDiscount_(items) {
   const pct = CONFIG.BUNDLE_DISCOUNT_PERCENT;
   if (!pct) return 0;
   const hasBag = items.some(function (i) { return i.kind === 'bag'; });
-  const acc = items.filter(function (i) { return i.kind === 'accessory'; }).reduce(function (n, i) { return n + i.price * i.qty; }, 0);
-  return hasBag && acc ? Math.round(acc * pct / 100) : 0;
+  // rounded per item, so the prices the shopper sees add up to the total
+  const off = items.filter(function (i) { return i.kind === 'accessory'; }).reduce(function (n, i) { return n + Math.round(i.price * pct / 100) * i.qty; }, 0);
+  return hasBag ? off : 0;
 }
 
 /* ---------- reviews (Phase 4) ---------- */

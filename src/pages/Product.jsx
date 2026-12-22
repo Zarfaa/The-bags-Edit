@@ -5,13 +5,13 @@ import ReviewForm from '../components/ReviewForm'
 import ReviewCarousel from '../components/ReviewCarousel'
 import ProductGallery from '../components/ProductGallery'
 import Accordion from '../components/Accordion'
-import PairWith from '../components/PairWith'
+import PairPicker from '../components/PairPicker'
 import { BUNDLE_DISCOUNT } from '../config'
-import { kindOf } from '../lib/discount'
+import { kindOf, bundleDiscount, pairItems } from '../lib/discount'
 import { sizeRows, benefitsFor, careFor, categoryLabel, deliveryWindow, faqsFor, intro, tagsFor } from '../lib/productContent'
 import { Stars } from '../components/Stars'
 import { average, fetchReviews } from '../lib/reviews'
-import { getProduct, related } from '../lib/products'
+import { getProduct, related, products } from '../lib/products'
 import { RENAMED_HANDLES } from '../lib/renamedHandles'
 import { formatPrice, discountPercent } from '../lib/format'
 import { useCart } from '../context/CartContext'
@@ -29,12 +29,13 @@ export default function Product() {
   const [eta, setEta] = useState('')
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
+  const [off_, setOff] = useState({}) // handles the shopper has unticked in the Complete the look box
   const [allReviews, setAllReviews] = useState([])
   const buyRef = useRef(null)
   const [barOn, setBarOn] = useState(false)
   useEffect(() => { fetchReviews().then(setAllReviews) }, [])
 
-  useEffect(() => { setQty(1); setAdded(false); setEta(deliveryWindow()) }, [handle])
+  useEffect(() => { setQty(1); setAdded(false); setOff({}); setEta(deliveryWindow()) }, [handle])
   // phone only: show a sticky "Add to cart" bar once the main buttons have scrolled out of view
   useEffect(() => {
     let raf = 0
@@ -55,7 +56,20 @@ export default function Product() {
 
   const reviews = allReviews.filter((r) => r.productId === product.handle)
   const off = discountPercent(product.price, product.compareAtPrice)
-  const addToCart = () => { add(product.handle, qty); trackAddToCart(product, qty); setAdded(true) }
+  const extras = pairItems(product, products)
+  const isOn = (h) => !off_[h]
+  const toggle = (h) => setOff((o) => ({ ...o, [h]: !o[h] }))
+  const bagOn = extras.length === 0 || isOn('__self')
+  const chosen = extras.filter((x) => isOn(x.handle))
+  const lines = [...(bagOn ? [{ kind: kindOf(product), price: product.price, qty }] : []), ...chosen.map((x) => ({ kind: 'accessory', price: x.price, qty: 1 }))]
+  const dealOff = bundleDiscount(lines)
+  const total = lines.reduce((n, l) => n + l.price * l.qty, 0) - dealOff
+  const nothing = lines.length === 0
+  const addSelected = () => {
+    if (bagOn) { add(product.handle, qty); trackAddToCart(product, qty) }
+    chosen.forEach((x) => { add(x.handle, 1); trackAddToCart(x, 1) })
+  }
+  const addToCart = () => { addSelected(); setAdded(true) }
   const waText = encodeURIComponent(`Hi! I'd like to order: ${product.title} (${formatPrice(product.price)})`)
 
   const save = product.compareAtPrice ? product.compareAtPrice - product.price : 0
@@ -89,20 +103,21 @@ export default function Product() {
             {benefitsFor(product).map((b) => <li key={b}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></svg><span>{b}</span></li>)}
           </ul>
 
+          {extras.length > 0 && <PairPicker product={product} qty={qty} items={extras} isOn={isOn} toggle={toggle} dealOn={bagOn} />}
           <div className="buy" ref={buyRef}>
             <div className="qty" aria-label="Quantity">
               <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease">−</button>
               <span>{qty}</span>
               <button onClick={() => setQty(qty + 1)} aria-label="Increase">+</button>
             </div>
-            <button className="btn btn-plum grow" disabled={!product.inStock} onClick={addToCart}>
-              {product.inStock ? `Add to cart · ${formatPrice(product.price * qty)}` : 'Sold out'}
+            <button className="btn btn-plum grow" disabled={!product.inStock || nothing} onClick={addToCart}>
+              {!product.inStock ? 'Sold out' : nothing ? 'Select an item' : `${lines.length > 1 ? `Add ${lines.length} items` : 'Add to cart'} · ${formatPrice(total)}`}
             </button>
           </div>
           {added && (
             <p className="added">Added to cart. <Link to="/cart" className="link-arrow">View cart →</Link></p>
           )}
-          <button className="btn btn-outline full" disabled={!product.inStock} onClick={() => { add(product.handle, qty); trackAddToCart(product, qty); nav('/cart') }}>Buy it now</button>
+          <button className="btn btn-outline full" disabled={!product.inStock || nothing} onClick={() => { addSelected(); nav('/cart') }}>Buy it now</button>
           {STORE.whatsapp && (
             <a className="btn btn-outline full" href={`https://wa.me/${STORE.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer">Order via WhatsApp</a>
           )}
@@ -149,8 +164,6 @@ export default function Product() {
         <ReviewCarousel reviews={reviews} />
       </section>
 
-      <PairWith product={product} />
-
       {STORE.whatsapp && (
         <section className="help-band" aria-labelledby="help-title">
           <div className="container">
@@ -172,8 +185,8 @@ export default function Product() {
 
       {product.inStock && (
         <div className={`sticky-buy ${barOn ? 'show' : ''}`} aria-hidden={!barOn}>
-          <div className="sticky-buy-info"><strong>{formatPrice(product.price)}</strong><span>{product.title}</span></div>
-          <button className="btn btn-ink" tabIndex={barOn ? 0 : -1} onClick={addToCart}>Add to cart</button>
+          <div className="sticky-buy-info"><strong>{formatPrice(total)}</strong><span>{lines.length > 1 ? `${lines.length} items` : product.title}</span></div>
+          <button className="btn btn-ink" tabIndex={barOn ? 0 : -1} disabled={nothing} onClick={addToCart}>Add to cart</button>
         </div>
       )}
       {product.inStock && <div className="sticky-spacer" />}
