@@ -122,7 +122,7 @@ The-bags-Edit/
 - [ ] Meta Pixel (`PageView`, `AddToCart`, `InitiateCheckout`, `Purchase`) and GA4.
 - [ ] Favicon and brand assets.
 
-### Phase 6: Launch (about 0.5 day)
+### Phase 6: Launch (about 0.5 day) — GUIDE READY, owner executes (`docs/PHASE6_LAUNCH.md`)
 - [ ] Set environment variables in Vercel; deploy to production.
 - [ ] Connect the custom domain (optional) and verify HTTPS.
 - [ ] Test on real phones (Android Chrome and iOS Safari) over a slow connection.
