@@ -1,6 +1,11 @@
 {
  "green-croc-leather-bag": {
-  "material": "High Quality Crocodile Leather"
+  "material": "High Quality Crocodile Leather",
+  "height": "11",
+  "width": "18",
+  "specs": [
+   "Fits up to a 17-inch laptop"
+  ]
  },
  "bloom-shoulder-bag": {
   "height": "9.5",
@@ -62,13 +67,17 @@
   "specs": [
    "Durable Copper Zipper"
   ],
-  "material": "Premium Textured Faux Leather"
+  "material": "Premium Textured Faux Leather",
+  "height": "6",
+  "width": "3"
  },
  "olive-shoulder-bag": {
   "specs": [
    "Durable Copper Zipper"
   ],
-  "material": "Premium Textured Faux Leather"
+  "material": "Premium Textured Faux Leather",
+  "height": "6",
+  "width": "3"
  },
  "brown-canvas-bag": {
   "height": "11",
@@ -145,5 +154,13 @@
    "Perfect for Everyday"
   ],
   "material": "High Quality Grain Leather"
+ },
+ "beige-canvas-bag": {
+  "height": "11",
+  "width": "18",
+  "specs": [
+   "Fits up to a 17-inch laptop"
+  ],
+  "material": "High Quality Leather"
  }
 }
