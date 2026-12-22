@@ -164,5 +164,15 @@
    "Fits up to a 17-inch laptop"
   ],
   "material": "High Quality Leather"
+ },
+ "gray-shoulder-bag": {
+  "length": "9.3",
+  "width": "6",
+  "height": "6.5"
+ },
+ "red-shoulder-bag": {
+  "length": "9.3",
+  "width": "6",
+  "height": "6.5"
  }
 }
