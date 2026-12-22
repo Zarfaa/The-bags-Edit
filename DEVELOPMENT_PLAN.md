@@ -83,7 +83,7 @@ The-bags-Edit/
 
 **Done when:** every product from Shopify is browsable on mobile and desktop.
 
-### Phase 2: Cart and checkout (about 1 day)
+### Phase 2: Cart and checkout (about 1 day) — DONE
 - [ ] `CartContext` with add, remove, quantity and persistence in `localStorage`.
 - [ ] Cart drawer and cart page with PKR totals.
 - [ ] Checkout form: name, phone (PK format validation), email (optional), full address, city, notes, payment method.

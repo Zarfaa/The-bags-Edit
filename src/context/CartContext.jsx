@@ -8,7 +8,7 @@ export function CartProvider({ children }) {
   const [lines, setLines] = useState(() => {
     try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] }
   })
-  useEffect(() => localStorage.setItem(KEY, JSON.stringify(lines)), [lines])
+  useEffect(() => { localStorage.setItem(KEY, JSON.stringify(lines)) }, [lines])
 
   const api = useMemo(() => {
     const items = lines

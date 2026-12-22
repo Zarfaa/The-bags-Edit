@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
+import { amountToFreeShipping, shippingFor } from '../lib/shipping'
 
-// Phase 1 placeholder: lists the cart. Checkout form arrives in Phase 2.
 export default function Cart() {
   const { items, subtotal, setQty, remove } = useCart()
   if (!items.length)
@@ -31,8 +31,12 @@ export default function Cart() {
           </li>
         ))}
       </ul>
-      <p className="cart-total">Subtotal <strong>{formatPrice(subtotal)}</strong></p>
-      <p className="muted right">Shipping and checkout are added in Phase 2.</p>
+      <div className="cart-foot">
+        {amountToFreeShipping(subtotal) > 0 && <p className="free-ship">Add {formatPrice(amountToFreeShipping(subtotal))} more for free shipping!</p>}
+        <p className="cart-total">Subtotal <strong>{formatPrice(subtotal)}</strong></p>
+        <p className="muted">Shipping: {shippingFor(subtotal) ? formatPrice(shippingFor(subtotal)) : 'Free'} · Total <strong>{formatPrice(subtotal + shippingFor(subtotal))}</strong></p>
+        <Link to="/checkout" className="btn btn-plum">Checkout</Link>
+      </div>
     </section>
   )
 }

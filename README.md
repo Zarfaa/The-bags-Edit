@@ -25,6 +25,6 @@ Shipping (flat Rs 199, free above Rs 3,999), payment methods, WhatsApp number an
 ## Status
 
 - [x] Phase 1: catalog, shop, product pages, cart state
-- [ ] Phase 2: checkout (COD + bank transfer)
+- [x] Phase 2: checkout (COD + bank transfer). Orders are simulated until Phase 3 connects the Google Sheet
 - [ ] Phase 3: order emails
 - [ ] Phase 4: photo reviews

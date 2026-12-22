@@ -17,9 +17,17 @@ export const SHIPPING = {
 
 // Payment methods offered at checkout (Phase 2)
 export const PAYMENTS = [
-  { id: 'cod', label: 'Cash on Delivery' },
-  { id: 'bank', label: 'Bank Transfer' }, // add account details in Phase 2
+  { id: 'cod', label: 'Cash on Delivery', hint: 'Pay in cash when your order arrives.' },
+  { id: 'bank', label: 'Bank Transfer', hint: 'Transfer now and send us the screenshot. We ship once payment is confirmed.' },
 ]
+
+// TODO (owner): fill these in. While empty, the order page tells customers the details will be sent on WhatsApp/email.
+export const BANK = {
+  bankName: '',
+  accountTitle: '',
+  accountNumber: '', // or IBAN
+  wallets: [], // e.g. [{ name: 'JazzCash', number: '03XX-XXXXXXX', title: 'Account title' }]
+}
 
 export const COLLECTIONS = [
   { handle: 'all', title: 'All Bags & Accessories' },
