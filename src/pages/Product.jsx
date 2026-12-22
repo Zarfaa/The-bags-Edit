@@ -112,13 +112,9 @@ export default function Product() {
 
       <section className="container section" id="reviews">
         <h2 className="section-title left">Customer reviews</h2>
-        <div className="reviews-layout">
-          <div>
-            {reviews.length > 0 && <p className="rating-summary"><Stars value={average(reviews)} /> <strong>{average(reviews).toFixed(1)}</strong> from {reviews.length} review{reviews.length === 1 ? '' : 's'}</p>}
-            {reviews.length ? <ReviewList reviews={reviews} /> : <p className="muted">No reviews yet. Bought this bag? Be the first to share a photo.</p>}
-          </div>
-          <div className="box"><ReviewForm key={product.handle} product={product} /></div>
-        </div>
+        {reviews.length > 0 && <p className="rating-summary"><Stars value={average(reviews)} /> <strong>{average(reviews).toFixed(1)}</strong> from {reviews.length} review{reviews.length === 1 ? '' : 's'}</p>}
+        {reviews.length ? <ReviewList reviews={reviews} /> : <p className="muted">No reviews yet. Bought this bag? Be the first to share a photo.</p>}
+        <div className="box review-box" id="write-review"><ReviewForm key={product.handle} product={product} /></div>
       </section>
 
       <section className="container section">
