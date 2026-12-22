@@ -1,3 +1,4 @@
+import { monthYear } from '../lib/reviews'
 import { useState } from 'react'
 import { Stars } from './Stars'
 import { thumb } from '../lib/photos'
@@ -15,7 +16,7 @@ export default function ReviewList({ reviews, showProduct = false }) {
               <Stars value={r.rating} />
               <strong>{r.name}</strong>
               <span className="verified">Customer review</span>
-              <span className="muted small">{r.date}</span>
+              <span className="muted small">{monthYear(r.date)}</span>
             </div>
             {showProduct && <p className="muted small">on {r.product}</p>}
             <p>{r.comment}</p>

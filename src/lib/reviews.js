@@ -41,3 +41,10 @@ export async function submitReview(review) {
 }
 
 export const average = (list) => (list.length ? list.reduce((n, r) => n + r.rating, 0) / list.length : 0)
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+/** "2026-09-18" -> "September 2026". Only the display is month + year; the stored date stays exact. */
+export function monthYear(date) {
+  const m = /^(\d{4})-(\d{2})/.exec(String(date || ''))
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : ''
+}

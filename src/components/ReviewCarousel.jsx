@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Stars } from './Stars'
 import Lightbox from './Lightbox'
-import { average } from '../lib/reviews'
+import { average, monthYear } from '../lib/reviews'
 import { thumb } from '../lib/photos'
 
 function Summary({ reviews }) {
@@ -45,7 +45,7 @@ export default function ReviewCarousel({ reviews }) {
               <div className="rcard-body">
                 <Stars value={r.rating} />
                 <p className="rcard-text">{r.comment}</p>
-                <p className="rcard-by"><strong>{r.name}</strong><span className="muted small">{r.date}</span></p>
+                <p className="rcard-by"><strong>{r.name}</strong><span className="muted small">{monthYear(r.date)}</span></p>
               </div>
             </li>
           ))}
