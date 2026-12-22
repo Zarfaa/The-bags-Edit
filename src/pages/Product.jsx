@@ -10,7 +10,7 @@ import { getProduct, related } from '../lib/products'
 import { formatPrice, discountPercent } from '../lib/format'
 import { useCart } from '../context/CartContext'
 import { useSeo } from '../lib/useSeo'
-import { noindexMeta, productMeta } from '../lib/seo'
+import { noindexMeta, productMeta, withReviewSchema } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
 import { trackAddToCart, trackViewContent } from '../lib/analytics'
 import { DELIVERY, SHIPPING, STORE } from '../config'
@@ -41,9 +41,7 @@ export default function Product() {
   }, [handle, product])
   const baseMeta = product ? productMeta(product, SITE_URL) : noindexMeta('Product not found')
   const reviewsForSeo = allReviews.filter((r) => product && r.productId === product.handle)
-  useSeo(product && reviewsForSeo.length
-    ? { ...baseMeta, jsonLd: [{ ...baseMeta.jsonLd[0], aggregateRating: { '@type': 'AggregateRating', ratingValue: average(reviewsForSeo).toFixed(1), reviewCount: reviewsForSeo.length }, review: reviewsForSeo.slice(0, 5).map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name }, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 }, reviewBody: r.comment, datePublished: r.date })) }, ...baseMeta.jsonLd.slice(1)] }
-    : baseMeta)
+  useSeo(product ? withReviewSchema(baseMeta, reviewsForSeo) : baseMeta)
   useEffect(() => { if (product) trackViewContent(product) }, [handle]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!product) return <section className="container section"><h1>Product not found</h1><Link to="/shop" className="btn btn-plum">Back to shop</Link></section>

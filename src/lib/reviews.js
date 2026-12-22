@@ -1,15 +1,23 @@
-// Reviews live in the Google Sheet "Reviews" tab (see apps-script/Code.gs). Only approved ones are returned.
+// Two sources, merged and sorted newest first:
+//  1. src/data/reviews.json: reviews imported from Judge.me (always available, even offline)
+//  2. the Google Sheet "Reviews" tab (see apps-script/Code.gs): new reviews, only approved ones are returned
+import imported from '../data/reviews.json'
+
 const URL = import.meta.env.VITE_ORDERS_API_URL
 export const reviewsEnabled = !!URL
 
 let cache = null
 export function fetchReviews({ force = false } = {}) {
-  if (!URL) return Promise.resolve([])
   if (cache && !force) return cache
+  const merge = (live) => {
+    const seen = new Set()
+    return [...live, ...imported].filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+  }
+  if (!URL) { cache = Promise.resolve(merge([])); return cache }
   cache = fetch(`${URL}?action=reviews`)
     .then((r) => r.json())
-    .then((d) => (d.ok ? d.reviews : []))
-    .catch(() => { cache = null; return [] })
+    .then((d) => merge(d.ok ? d.reviews : []))
+    .catch(() => merge([]))
   return cache
 }
 

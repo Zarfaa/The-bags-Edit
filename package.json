@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "products": "node scripts/shopify-csv-to-json.mjs && node scripts/clean-products.mjs",
-    "images": "node scripts/download-images.mjs"
+    "images": "node scripts/download-images.mjs",
+    "review-photos": "node scripts/download-review-photos.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

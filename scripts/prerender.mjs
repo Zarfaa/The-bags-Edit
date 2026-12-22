@@ -3,7 +3,7 @@
 // WhatsApp, Facebook, Instagram and some crawlers do not run JavaScript. Also writes sitemap.xml and robots.txt.
 import fs from 'node:fs'
 import path from 'node:path'
-import { collectionMeta, homeMeta, productMeta, renderHead, staticMeta, STATIC_PAGES } from '../src/lib/seo.js'
+import { collectionMeta, homeMeta, productMeta, renderHead, staticMeta, STATIC_PAGES, withReviewSchema } from '../src/lib/seo.js'
 import { COLLECTIONS } from '../src/config.js'
 
 const SITE = (process.env.VITE_SITE_URL || 'https://thebagsedit.shop').replace(/\/$/, '') // keep in sync with src/lib/site.js
@@ -13,7 +13,8 @@ const products = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8'))
 
 const pages = [homeMeta(SITE)]
 for (const c of COLLECTIONS) pages.push(collectionMeta(c.handle, SITE, c.handle === 'all' ? products : products.filter((p) => p.collections.includes(c.handle))))
-for (const p of products) pages.push(productMeta(p, SITE))
+const importedReviews = JSON.parse(fs.readFileSync('src/data/reviews.json', 'utf8'))
+for (const p of products) pages.push(withReviewSchema(productMeta(p, SITE), importedReviews.filter((r) => r.productId === p.handle)))
 for (const key of Object.keys(STATIC_PAGES)) pages.push(staticMeta(key))
 
 const write = (file, html) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html) }

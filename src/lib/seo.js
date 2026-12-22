@@ -108,3 +108,15 @@ export function renderHead(meta, site) {
   ]
   return tags.filter(Boolean).join('\n    ')
 }
+
+/** Adds star rating + review markup to a product's meta (used in the browser and at build time). */
+export function withReviewSchema(meta, reviews) {
+  if (!reviews.length) return meta
+  const avg = reviews.reduce((n, r) => n + r.rating, 0) / reviews.length
+  const product = {
+    ...meta.jsonLd[0],
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: avg.toFixed(1), reviewCount: reviews.length },
+    review: reviews.slice(0, 5).map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name }, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 }, reviewBody: r.comment, datePublished: r.date })),
+  }
+  return { ...meta, jsonLd: [product, ...meta.jsonLd.slice(1)] }
+}

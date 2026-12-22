@@ -20,9 +20,13 @@ export default function Home() {
   useSeo(homeMeta(SITE_URL))
   const [live, setLive] = useState([])
   useEffect(() => { fetchReviews().then(setLive) }, [])
-  const shown = live.length
-    ? [...live.filter((r) => r.photos.length), ...live.filter((r) => !r.photos.length)].slice(0, 3).map((r) => ({ key: r.id, name: r.name, city: 'Customer', product: r.product, text: r.comment, photo: r.photos[0], rating: r.rating }))
-    : REVIEWS.map((r) => ({ key: r.name + r.text, ...r, rating: 5 }))
+  // three reviews for the home page: photo reviews first, one per product, comments long enough to say something
+  const pickable = live.filter((r) => r.comment.length >= 40)
+  const byPhoto = [...pickable.filter((r) => r.photos.length), ...pickable.filter((r) => !r.photos.length)]
+  const seenProducts = new Set()
+  const shown = (byPhoto.length
+    ? byPhoto.filter((r) => !seenProducts.has(r.productId) && seenProducts.add(r.productId)).slice(0, 3).map((r) => ({ key: r.id, name: r.name, city: 'Customer', product: r.product, text: r.comment, photo: r.photos[0], rating: r.rating }))
+    : REVIEWS.map((r) => ({ key: r.name + r.text, ...r, rating: 5 })))
   const hero = getProduct('beige-canvas-bag') || products[0]
   const bundles = inCollection('bundles').filter((p) => p.images.length).slice(0, 3)
   const best = bestSellers().slice(0, 8)
@@ -84,7 +88,7 @@ export default function Home() {
       <section className="section reviews">
         <div className="container">
           <h2 className="section-title plum">Real Bags, Real People</h2>
-          <p className="center muted">Verified purchases from customers across Pakistan</p>
+          <p className="center muted">Real reviews from customers across Pakistan</p>
           <div className="grid grid-3 review-grid">
             {shown.map((r) => (
               <figure key={r.key} className="review">

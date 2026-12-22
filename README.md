@@ -31,3 +31,9 @@ Shipping (flat Rs 199, free above Rs 3,999), payment methods, WhatsApp number an
 - [x] Phase 4: photo reviews (code ready; follow `docs/PHASE4_SETUP.md` for Cloudinary)
 - [x] Phase 5: brand pages, policies, SEO, Meta Pixel and GA4 (see `docs/PHASE5_SETUP.md`)
 - [ ] Phase 6: launch on Vercel (follow `docs/PHASE6_LAUNCH.md`)
+
+## Reviews
+
+- **Imported from Judge.me:** `src/data/reviews.json` (24 reviews, photos copied to `public/images/reviews/`). They always show, even when the Google Sheet is unreachable.
+- **New reviews:** submitted on the site, stored in the Google Sheet, shown once you tick Approved.
+- **Import more later:** export CSV from Judge.me (Reviews > Export), run `node scripts/import-judgeme-csv.mjs file.csv && npm run review-photos`.
