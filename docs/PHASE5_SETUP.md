@@ -5,7 +5,7 @@ Everything below is optional but recommended before you run ads. Nothing here co
 ## 1. Meta Pixel (Facebook and Instagram ads)
 
 1. In **Meta Business Suite > Events Manager**, open your Pixel (or create one) and copy the **Pixel ID** (a long number).
-2. Add it on Vercel (Project > Settings > Environment Variables): `VITE_META_PIXEL_ID` = that number. Redeploy.
+2. (Already done: the site uses your Shopify store's Pixel, 1046501735014199, by default.) Only to use a different one, add it on Vercel (Project > Settings > Environment Variables): `VITE_META_PIXEL_ID` = that number. Redeploy.
 3. Check it with the **Meta Pixel Helper** Chrome extension: visit a product, add to cart, and place a test order. You should see `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout` and `Purchase`.
 
 The site sends only product ids, order value and order number. It never sends names, phone numbers or addresses.

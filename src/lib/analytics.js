@@ -1,6 +1,10 @@
 // Meta Pixel + Google Analytics 4. Both load only when their ID is set (VITE_META_PIXEL_ID, VITE_GA_ID).
 // No personal data (name, phone, address) is ever sent: only product ids, values and order ids.
-const PIXEL = import.meta.env.VITE_META_PIXEL_ID
+// Same Meta Pixel as the Shopify store (a Pixel ID is public: it is visible in any page's source).
+// Set VITE_META_PIXEL_ID to override it, or to the word off to turn the Pixel off.
+const DEFAULT_PIXEL = '1046501735014199'
+const PIXEL_ENV = import.meta.env.VITE_META_PIXEL_ID
+const PIXEL = PIXEL_ENV === 'off' ? '' : PIXEL_ENV || DEFAULT_PIXEL
 const GA = import.meta.env.VITE_GA_ID
 const CURRENCY = 'PKR'
 
