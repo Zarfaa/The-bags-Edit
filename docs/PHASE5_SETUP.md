@@ -43,7 +43,7 @@ Paste a product link into WhatsApp (to yourself) or Facebook's **Sharing Debugge
 - **Facebook page:** `STORE.facebook` in `src/config.js` is empty, so Facebook links are hidden. Paste your page URL there to show them.
 - **Policy pages:** Shipping and Returns copy your Shopify store's published policies. **Privacy** and **Terms** were written for this website (they mention Google Sheets, Cloudinary, Vercel, Meta Pixel and Google Analytics). Read them through and change anything that does not match how you work; consider having them checked by a legal professional.
 - **About page:** the text in `src/pages/About.jsx` is built only from facts already on your store. Add your own founder story there if you want one.
-- **Brand assets:** the favicon and app icons (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are made from your real logo (the "B" monogram from the Shopify store logo). `public/og-image.jpg`, the picture shown when you share a link, is still a simple placeholder (keep its size: 1200x630).
+- **Brand assets:** the favicon and app icons (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are made from your real logo (the "B" monogram from the Shopify store logo). `public/og-image.jpg`, the picture shown when you share a link on WhatsApp, Instagram or Facebook, is made from your logo on your plum brand colour (1200x630; keep that size if you replace it). Social apps cache the old picture, so a new one can take a while to show; Facebook's Sharing Debugger can refresh it.
 
 ## How the SEO works
 
