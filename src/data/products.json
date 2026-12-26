@@ -1,59 +1,12 @@
 [
   {
-    "id": "duo-deal-windsor-tote-nora-bag",
-    "handle": "duo-deal-windsor-tote-nora-bag",
-    "title": "Duo Deal: Windsor Tote + Nora Bag",
-    "description": "<p>Get two of our best sellers together: the <strong>Beige Windsor Leather Tote</strong> and the <strong>Brown Nora Bag</strong>, for one special price.</p><ul>\n<li>Save Rs 1,199 compared to buying separately</li>\n<li>Cash on Delivery available across Pakistan</li>\n<li>Free delivery on orders above Rs 3,999</li>\n</ul>",
-    "material": "",
-    "price": 4999,
-    "compareAtPrice": 6198,
-    "collections": [
-      "bundles"
-    ],
-    "bestseller": false,
-    "tags": [
-      "12.12",
-      "bundle",
-      "duo-deal"
-    ],
-    "colorName": null,
-    "images": [
-      {
-        "src": "/images/duo-deal-windsor-tote-nora-bag/1.webp",
-        "alt": "Beige Windsor Leather Tote and Brown Nora Crossbody Bag, sold together"
-      },
-      {
-        "src": "/images/beige-windsor-leather-tote/1.png",
-        "alt": "A structured tote handbag in off-white canvas with tan leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
-      },
-      {
-        "src": "/images/brown-nora-crossbody-bag/1.webp",
-        "alt": "A dark brown textured leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
-      }
-    ],
-    "variants": [
-      {
-        "sku": null,
-        "name": null,
-        "price": 4999,
-        "compareAtPrice": 6198,
-        "inStock": true,
-        "qty": null
-      }
-    ],
-    "inStock": true,
-    "seoTitle": "Duo Deal: Windsor Tote + Nora Bag | The Bags Edit",
-    "seoDescription": "Windsor Tote + Nora Bag duo for Rs. 4,999 in Pakistan. COD available, free shipping over Rs.3,999.",
-    "liveOverride": true
-  },
-  {
     "id": "office-to-weekend-bundle",
     "handle": "office-to-weekend-bundle",
     "title": "Office to Weekend Bundle",
-    "description": "<p><strong>One for the desk. One for the rest.</strong></p><p>The <strong>Beige Windsor Leather Tote</strong> carries your laptop, documents, and everything you need for a polished workday. The <strong>Beige Canvas Bag</strong> is light, casual, and perfect for weekends, errands, and market runs.</p><p>Get both for <strong>PKR 4,599</strong> — saving PKR 1,299 versus buying separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
+    "description": "<p><strong>One for the desk. One for the weekend.</strong></p><p>Get the <strong>Beige Windsor Leather Tote</strong> and the <strong>Beige Canvas Bag</strong> together for <strong>Rs 4,599</strong>, saving Rs 1,299 versus buying separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
     "material": "",
     "price": 4599,
-    "compareAtPrice": null,
+    "compareAtPrice": 5898,
     "collections": [
       "bundles"
     ],
@@ -85,24 +38,73 @@
         "sku": null,
         "name": null,
         "price": 4599,
-        "compareAtPrice": null,
+        "compareAtPrice": 5898,
         "inStock": true,
         "qty": null
       }
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Windsor Leather Tote + Beige Canvas Bag together for Rs. 4,599 in Pakistan. Save Rs. 1,299. Cash on Delivery available.",
+    "seoDescription": "Beige Windsor Leather Tote + Beige Canvas Bag for Rs. 4,599. Save Rs. 1,299. Cash on Delivery across Pakistan.",
+    "liveOverride": false
+  },
+  {
+    "id": "work-to-evening-bundle",
+    "handle": "work-to-evening-bundle",
+    "title": "Work to Evening Bundle",
+    "description": "<p><strong>A spacious work tote and a structured croc-textured bag.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Black Croc Leather Bag</strong> together for <strong>Rs 4,999</strong>, saving Rs 1,099 versus buying separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Black Croc Leather Bag</li>\n</ul>",
+    "material": "",
+    "price": 4999,
+    "compareAtPrice": 6098,
+    "collections": [
+      "bundles"
+    ],
+    "bestseller": true,
+    "tags": [
+      "bestseller",
+      "bundle",
+      "crossbody",
+      "deal",
+      "tote"
+    ],
+    "colorName": null,
+    "images": [
+      {
+        "src": "/images/work-to-evening-bundle/1.webp",
+        "alt": "Brown Aira Tote Bag and Black Croc Leather Bag, sold together"
+      },
+      {
+        "src": "/images/brown-aira-tote-bag/1.webp",
+        "alt": "A structured brown tote bag with tan leather handles, trim, and a central buckle strap detail, photographed against a neutral light gray background."
+      },
+      {
+        "src": "/images/black-croc-leather-bag/1.webp",
+        "alt": "Black crocodile-embossed tote bag with dual top handles, a detachable shoulder strap, a matching vertical wallet, and gold-tone hardware, shown on a light gray background."
+      }
+    ],
+    "variants": [
+      {
+        "sku": null,
+        "name": null,
+        "price": 4999,
+        "compareAtPrice": 6098,
+        "inStock": true,
+        "qty": null
+      }
+    ],
+    "inStock": true,
+    "seoTitle": "",
+    "seoDescription": "Brown Aira Tote Bag + Black Croc Leather Bag for Rs. 4,999. Save Rs. 1,099. Cash on Delivery across Pakistan.",
     "liveOverride": false
   },
   {
     "id": "day-night-bundle",
     "handle": "day-night-bundle",
     "title": "Day & Night Bundle",
-    "description": "<p><strong>Two bags. Two moods. One deal.</strong></p><p>The <strong>Beige Windsor Leather Tote</strong> is your structured, polished companion for work, university, and daytime outings. The <strong>Brown Nora Crossbody Bag</strong> is your hands-free go-to for evenings, dinners, and everything in between.</p><p>Get both for <strong>PKR 4,499</strong> — saving PKR 1,699 versus buying separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
+    "description": "<p><strong>A roomy tote for the day, a crossbody for the evening.</strong></p><p>Get the <strong>Cyme Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for <strong>Rs 4,999</strong>, saving Rs 1,199 versus buying separately.</p><ul>\n<li>✓ Cyme Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
-    "price": 4499,
-    "compareAtPrice": null,
+    "price": 4999,
+    "compareAtPrice": 6198,
     "collections": [
       "bundles"
     ],
@@ -118,11 +120,11 @@
     "images": [
       {
         "src": "/images/day-night-bundle/1.webp",
-        "alt": "Beige Windsor Leather Tote and Brown Nora Crossbody Bag, sold together"
+        "alt": "Cyme Tote and Brown Nora Crossbody Bag, sold together"
       },
       {
-        "src": "/images/beige-windsor-leather-tote/1.png",
-        "alt": "A structured tote handbag in off-white canvas with tan leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
+        "src": "/images/cyme-tote/1.webp",
+        "alt": "A brown pebbled faux-leather tote bag with two shoulder straps and a matching zippered pouch, displayed on a light gray background."
       },
       {
         "src": "/images/brown-nora-crossbody-bag/1.webp",
@@ -133,15 +135,15 @@
       {
         "sku": null,
         "name": null,
-        "price": 4499,
-        "compareAtPrice": null,
+        "price": 4999,
+        "compareAtPrice": 6198,
         "inStock": true,
         "qty": null
       }
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Windsor Leather Tote + Nora Crossbody Bag together for Rs. 4,499 in Pakistan. Save Rs. 1,699. Cash on Delivery available.",
+    "seoDescription": "Cyme Tote + Brown Nora Crossbody Bag for Rs. 4,999. Save Rs. 1,199. Cash on Delivery across Pakistan.",
     "liveOverride": false
   },
   {

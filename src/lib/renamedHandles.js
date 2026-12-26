@@ -6,6 +6,7 @@ export const RENAMED_HANDLES = {
   'bloom-shoulder-bag': 'black-bloom-shoulder-bag',
   'green-croc-leather-bag': 'green-croc-leather-handbag',
   'bag-charms-bundle': 'bag-charm-bundle',
-  'duo-deal-windsor-nora': 'duo-deal-windsor-tote-nora-bag',
+  'duo-deal-windsor-nora': 'day-night-bundle',
+  'duo-deal-windsor-tote-nora-bag': 'day-night-bundle',
 }
 export const currentHandle = (h) => RENAMED_HANDLES[h] || h

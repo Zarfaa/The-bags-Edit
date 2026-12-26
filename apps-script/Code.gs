@@ -12,9 +12,9 @@
 
 // Price check: [price, kind] for every product. Update when a price or product changes on the website.
 const PRICE_LIST = {
-  'duo-deal-windsor-tote-nora-bag': [4999, 'bundle'],
   'office-to-weekend-bundle': [4599, 'bundle'],
-  'day-night-bundle': [4499, 'bundle'],
+  'work-to-evening-bundle': [4999, 'bundle'],
+  'day-night-bundle': [4999, 'bundle'],
   'bag-charm-bundle': [1399, 'bundle'],
   'brown-sienna-shoulder-bag': [2599, 'bag'],
   'black-sienna-shoulder-bag': [2599, 'bag'],
