@@ -66,7 +66,7 @@ export default function Home() {
       {bundles.length > 0 && (
         <section className="section container">
           <h2 className="section-title">Bundle Offers</h2>
-          <div className="grid grid-3">{bundles.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+          <div className="grid bundle-row">{bundles.map((p) => <ProductCard key={p.id} product={p} />)}</div>
         </section>
       )}
 

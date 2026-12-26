@@ -75,7 +75,7 @@ button, select, input { font: inherit; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
 @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-.grid-3 { grid-template-columns: repeat(2, 1fr); } @media (max-width: 699px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+.grid-3 { grid-template-columns: repeat(2, 1fr); } @media (min-width: 700px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 .card-media { position: relative; aspect-ratio: 1 / 1.05; background: #efefef; border-radius: var(--radius-card); overflow: hidden; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; } .card:hover .card-media img { transform: scale(1.04); }
 .badge { position: absolute; top: 10px; left: 10px; background: #fff; font-size: 12px; padding: 3px 10px; border-radius: var(--radius-pill); } .badge-dark { background: var(--ink); color: #fff; }
@@ -345,3 +345,9 @@ main:focus { outline: none; }
 .offer-banner { padding: 14px 16px; }
 .offer-banner h2 { font-size: clamp(19px, 2.4vw, 26px); margin: 0 0 4px; }
 .offer-banner .offer-eyebrow { margin: 0; font-size: 11px; }
+
+/* home bundles: all three in one row, the same size as other product cards */
+.bundle-row, .bundle-row:has(> :only-child) { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.bundle-row > * { flex: 0 0 44%; min-width: 0; scroll-snap-align: start; }
+@media (min-width: 700px) { .bundle-row { gap: 20px; justify-content: center; } .bundle-row > * { flex: 0 1 calc((100% - 40px) / 3); } }
+@media (min-width: 1000px) { .bundle-row > * { flex-basis: calc((100% - 60px) / 4); } }
