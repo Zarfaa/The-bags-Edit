@@ -12,9 +12,9 @@
 
 // Price check: [normal price, kind, sale price] for every product. Update when a price or product changes on the website.
 const PRICE_LIST = {
-  'office-to-weekend-bundle': [5129, 'bundle', 4449],
-  'work-to-evening-bundle': [5419, 'bundle', 4699],
-  'day-night-bundle': [5749, 'bundle', 4979],
+  'office-to-weekend-bundle': [4799, 'bundle', 4399],
+  'work-to-evening-bundle': [4899, 'bundle', 4499],
+  'day-night-bundle': [4999, 'bundle', 4699],
   'bag-charm-bundle': [1399, 'bundle', 1399],
   'brown-sienna-shoulder-bag': [3069, 'bag', 2659],
   'black-sienna-shoulder-bag': [3069, 'bag', 2659],

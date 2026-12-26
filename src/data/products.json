@@ -5,7 +5,7 @@
     "title": "Office to Weekend Bundle",
     "description": "<p><strong>One for the desk. One for the weekend.</strong></p><p>Get the <strong>Beige Windsor Leather Tote</strong> and the <strong>Beige Canvas Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
     "material": "",
-    "price": 5129,
+    "price": 4799,
     "compareAtPrice": 6728,
     "collections": [
       "bundles"
@@ -37,7 +37,7 @@
       {
         "sku": null,
         "name": null,
-        "price": 5129,
+        "price": 4799,
         "compareAtPrice": 6728,
         "inStock": true,
         "qty": null
@@ -47,7 +47,7 @@
     "seoTitle": "",
     "seoDescription": "Beige Windsor Leather Tote + Beige Canvas Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4449
+    "salePrice": 4399
   },
   {
     "id": "work-to-evening-bundle",
@@ -55,7 +55,7 @@
     "title": "Work to Evening Bundle",
     "description": "<p><strong>A spacious work tote and a structured croc-textured bag.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Black Croc Leather Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Black Croc Leather Bag</li>\n</ul>",
     "material": "",
-    "price": 5419,
+    "price": 4899,
     "compareAtPrice": 7118,
     "collections": [
       "bundles"
@@ -87,7 +87,7 @@
       {
         "sku": null,
         "name": null,
-        "price": 5419,
+        "price": 4899,
         "compareAtPrice": 7118,
         "inStock": true,
         "qty": null
@@ -97,7 +97,7 @@
     "seoTitle": "",
     "seoDescription": "Brown Aira Tote Bag + Black Croc Leather Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4699
+    "salePrice": 4499
   },
   {
     "id": "day-night-bundle",
@@ -105,7 +105,7 @@
     "title": "Day & Night Bundle",
     "description": "<p><strong>A roomy tote for the day, a crossbody for the evening.</strong></p><p>Get the <strong>Cyme Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Cyme Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
-    "price": 5749,
+    "price": 4999,
     "compareAtPrice": 7548,
     "collections": [
       "bundles"
@@ -137,7 +137,7 @@
       {
         "sku": null,
         "name": null,
-        "price": 5749,
+        "price": 4999,
         "compareAtPrice": 7548,
         "inStock": true,
         "qty": null
@@ -147,7 +147,7 @@
     "seoTitle": "",
     "seoDescription": "Cyme Tote + Brown Nora Crossbody Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4979
+    "salePrice": 4699
   },
   {
     "id": "bag-charm-bundle",
