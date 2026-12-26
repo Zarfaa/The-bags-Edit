@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchReviews } from '../lib/reviews'
 import { thumb } from '../lib/photos'
+import ProductShot from '../components/ProductShot'
 import { useSeo } from '../lib/useSeo'
 import { homeMeta } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
@@ -26,7 +27,7 @@ export default function Home() {
   const byPhoto = [...pickable.filter((r) => r.photos.length), ...pickable.filter((r) => !r.photos.length)]
   const seenProducts = new Set()
   const shown = (byPhoto.length
-    ? byPhoto.filter((r) => !seenProducts.has(r.productId) && seenProducts.add(r.productId)).slice(0, 3).map((r) => ({ key: r.id, name: r.name, city: 'Customer', product: r.product, text: r.comment, photo: r.photos[0], rating: r.rating }))
+    ? byPhoto.filter((r) => !seenProducts.has(r.productId) && seenProducts.add(r.productId)).slice(0, 3).map((r) => ({ key: r.id, name: r.name, city: 'Customer', product: r.product, text: r.comment, photo: r.photos[0], handle: r.productId, rating: r.rating }))
     : REVIEWS.map((r) => ({ key: r.name + r.text, ...r, rating: 5 })))
   const hero = getProduct('beige-canvas-bag') || products[0]
   const bundles = inCollection('bundles').filter((p) => p.images.length).slice(0, 3)
@@ -102,6 +103,7 @@ export default function Home() {
           <div className="grid grid-3 review-grid">
             {shown.map((r) => (
               <figure key={r.key} className="review">
+                {!r.photo && <ProductShot handle={r.handle} className="review-shot" />}
                 {r.photo && <img className="review-photo" src={thumb(r.photo, 500)} alt={`Photo from ${r.name}`} loading="lazy" />}
                 <div className="stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</div>
                 <blockquote>“{r.text}”</blockquote>

@@ -331,3 +331,12 @@ main:focus { outline: none; }
 .offer-btn { background: #fff; color: var(--plum); }
 .offer-note { background: #fbeaf0; border: 1px dashed var(--plum); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
 .min-order { background: #fff6e5; border: 1px solid #e8c37a; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+
+/* reviews without a customer photo show the product's own picture, labelled */
+.product-shot { position: relative; background: #efefef; }
+.product-shot img { display: block; width: 100%; }
+.product-shot span { position: absolute; left: 10px; bottom: 10px; background: rgba(0, 0, 0, .65); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: var(--radius-pill); }
+.rcard-shot img { aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 639px) { .rgrid .rcard-shot img { aspect-ratio: 1 / 1; } }
+.review-shot { border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+.review-shot img { aspect-ratio: 4 / 3; object-fit: contain; }

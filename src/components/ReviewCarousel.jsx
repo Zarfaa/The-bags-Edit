@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Stars } from './Stars'
 import Lightbox from './Lightbox'
+import ProductShot from './ProductShot'
 import { average, monthYear } from '../lib/reviews'
 import { thumb } from '../lib/photos'
 
@@ -41,6 +42,7 @@ export default function ReviewCarousel({ reviews }) {
         <ul className="rcar-track" ref={track}>
           {reviews.map((r) => (
             <li key={r.id} className="rcard">
+              {!r.photos[0] && <ProductShot handle={r.productId} className="rcard-shot" />}
               {r.photos[0] && <button className="rcard-photo" onClick={() => setOpen(r.photos[0])} aria-label="View customer photo larger"><img src={thumb(r.photos[0], 520)} alt={`Photo from ${r.name}'s review of ${r.product}`} loading="lazy" /></button>}
               <div className="rcard-body">
                 <Stars value={r.rating} />
