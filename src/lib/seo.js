@@ -57,7 +57,7 @@ export function productMeta(p, site) {
   const freeShip = SHIPPING.freeShippingThreshold && p.price >= SHIPPING.freeShippingThreshold
   return {
     title: `${p.seoTitle || p.title} | ${STORE.name}`,
-    description: clip(p.seoDescription || `${p.title}${p.material ? '. ' + p.material : ''}${text ? '. ' + text : ''}. Cash on Delivery across Pakistan.`, 300),
+    description: clip(p.seoDescription || `${p.title}${p.material ? '. ' + p.material : ''}${text ? '. ' + text.replace(/\.+$/, '') : ''}. Cash on Delivery across Pakistan.`, 300),
     path: `/products/${p.handle}`, image: p.images[0]?.src || DEFAULT_IMAGE, type: 'product',
     ogExtra: { 'product:price:amount': String(p.price), 'product:price:currency': 'PKR', 'product:availability': p.inStock ? 'in stock' : 'out of stock' },
     jsonLd: [

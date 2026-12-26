@@ -10,6 +10,39 @@
  * Setup steps: docs/PHASE3_SETUP.md
  */
 
+// Price check: [price, kind] for every product. Update when a price or product changes on the website.
+const PRICE_LIST = {
+  'duo-deal-windsor-tote-nora-bag': [4999, 'bundle'],
+  'office-to-weekend-bundle': [4599, 'bundle'],
+  'day-night-bundle': [4499, 'bundle'],
+  'bag-charm-bundle': [1399, 'bundle'],
+  'brown-sienna-shoulder-bag': [2599, 'bag'],
+  'black-sienna-shoulder-bag': [2599, 'bag'],
+  'cherry-keychain': [395, 'accessory'],
+  'heart-charm': [245, 'accessory'],
+  'wallet': [495, 'accessory'],
+  'cyme-tote': [3299, 'bag'],
+  'brown-nora-crossbody-bag': [2899, 'bag'],
+  'yellow-tote-bag': [2599, 'bag'],
+  'tan-bloom-shoulder-bag': [2599, 'bag'],
+  'beige-aira-tote-bag': [3199, 'bag'],
+  'black-canvas-bag': [2599, 'bag'],
+  'brown-canvas-bag': [2599, 'bag'],
+  'gray-shoulder-bag': [2599, 'bag'],
+  'red-shoulder-bag': [2599, 'bag'],
+  'olive-shoulder-bag': [2599, 'bag'],
+  'skin-shoulder-bag': [2599, 'bag'],
+  'beige-windsor-leather-tote': [3299, 'bag'],
+  'brown-croc-leather-bag': [2899, 'bag'],
+  'black-croc-leather-bag': [2899, 'bag'],
+  'red-nora-crossbody-bag': [2899, 'bag'],
+  'brown-windsor-leather-tote': [3299, 'bag'],
+  'brown-aira-tote-bag': [3199, 'bag'],
+  'black-bloom-shoulder-bag': [2599, 'bag'],
+  'green-croc-leather-handbag': [2899, 'bag'],
+  'beige-canvas-bag': [2599, 'bag'],
+};
+
 const CONFIG = {
   OWNER_EMAIL: 'thebagsedit0@gmail.com', // new-order alerts go here
   STORE_NAME: 'The Bags Edit',
@@ -23,7 +56,8 @@ const CONFIG = {
 
   SITE_URL: 'https://the-bags-edit.vercel.app', // product photos and links in customer emails
   WHATSAPP: '923464174164', // same number as src/config.js, country code, no '+'
-  SEND_CUSTOMER_EMAIL: true, // only when the customer typed an email address
+  SEND_CUSTOMER_EMAIL: true,
+  MAX_CUSTOMER_EMAILS_PER_HOUR: 20, // stops the form being used to send mail to strangers in bulk // only when the customer typed an email address
   BANK_DETAILS: '', // plain text shown in bank-transfer confirmation emails, e.g. 'Meezan Bank, Title: ..., Acc: ...'
 
   DEDUPE_SECONDS: 60, // identical order within this window is treated as a double-click
@@ -120,7 +154,9 @@ function handleOrder_(body) {
 
   const emailProblems = [];
   try { notifyOwner_(order); } catch (err) { emailProblems.push('owner email failed: ' + err); console.error(err); }
-  if (CONFIG.SEND_CUSTOMER_EMAIL && order.email) {
+  const mailCount = Number(cache.get('mail_rate') || 0);
+  if (CONFIG.SEND_CUSTOMER_EMAIL && order.email && mailCount < CONFIG.MAX_CUSTOMER_EMAILS_PER_HOUR) {
+    cache.put('mail_rate', String(mailCount + 1), 3600);
     try { notifyCustomer_(order); } catch (err) { emailProblems.push('customer email failed: ' + err); console.error(err); }
   }
   if (emailProblems.length) flagOrder_(order.orderId, emailProblems.join('; '));
@@ -165,6 +201,11 @@ function validateOrder_(b) {
   const total = payable + shipping;
 
   const flags = [];
+  items.forEach(function (it) {
+    const known = PRICE_LIST[it.handle];
+    if (!known) flags.push('UNKNOWN PRODUCT: ' + it.title + '. Check before confirming.');
+    else if (known[0] !== it.price || (it.kind === 'accessory' && known[1] !== 'accessory')) flags.push('PRICE CHECK: ' + it.title + ' was sent as Rs ' + it.price + ', price list says Rs ' + known[0] + '.');
+  });
   if (Number(b.total) !== total) flags.push('TOTAL MISMATCH: website said Rs ' + Number(b.total) + ', server calculated Rs ' + total + '. Check prices before confirming.');
 
   return {

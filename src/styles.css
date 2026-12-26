@@ -322,3 +322,4 @@ main:focus { outline: none; }
 .pick-info { display: grid; gap: 2px; min-width: 0; } .pick-info strong { font-size: 14.5px; font-weight: 600; } .pick-info a { text-decoration: underline; text-underline-offset: 2px; width: fit-content; }
 .pick-price { text-align: right; display: grid; gap: 0; font-size: 14.5px; } .pick-price b { color: var(--plum); font-weight: 600; } .pick-price s { color: #8a7b80; font-size: 12.5px; }
 .pick:not(.on) .pick-img, .pick:not(.on) .pick-info strong { opacity: .5; }
+.pdp-info .eta strong { text-transform: none; }

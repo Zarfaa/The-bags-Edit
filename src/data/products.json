@@ -3,7 +3,7 @@
     "id": "duo-deal-windsor-tote-nora-bag",
     "handle": "duo-deal-windsor-tote-nora-bag",
     "title": "Duo Deal: Windsor Tote + Nora Bag",
-    "description": "<p>Get two of our best sellers together: the <strong>Beige Windsor Leather Tote</strong> and the <strong>Brown Nora Bag</strong>, for one special price.</p><ul>\n<li>Save over Rs 1,199 compared to buying separately</li>\n<li>Cash on Delivery available across Pakistan</li>\n<li>Free delivery on orders above Rs 3,999</li>\n</ul>",
+    "description": "<p>Get two of our best sellers together: the <strong>Beige Windsor Leather Tote</strong> and the <strong>Brown Nora Bag</strong>, for one special price.</p><ul>\n<li>Save Rs 1,199 compared to buying separately</li>\n<li>Cash on Delivery available across Pakistan</li>\n<li>Free delivery on orders above Rs 3,999</li>\n</ul>",
     "material": "",
     "price": 4999,
     "compareAtPrice": 6198,
@@ -50,7 +50,7 @@
     "id": "office-to-weekend-bundle",
     "handle": "office-to-weekend-bundle",
     "title": "Office to Weekend Bundle",
-    "description": "<p><strong>One for the desk. One for the rest.</strong></p><p>The <strong>Beige Windsor Leather Tote</strong> carries your laptop, documents, and everything you need for a polished workday. The <strong>Beige Canvas Bag</strong> is light, casual, and perfect for weekends, errands, and market runs.</p><p>Get both for <strong>PKR 4,599</strong> — saving PKR 599 versus buying separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
+    "description": "<p><strong>One for the desk. One for the rest.</strong></p><p>The <strong>Beige Windsor Leather Tote</strong> carries your laptop, documents, and everything you need for a polished workday. The <strong>Beige Canvas Bag</strong> is light, casual, and perfect for weekends, errands, and market runs.</p><p>Get both for <strong>PKR 4,599</strong> — saving PKR 1,299 versus buying separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
     "material": "",
     "price": 4599,
     "compareAtPrice": null,
@@ -92,14 +92,14 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "",
+    "seoDescription": "Windsor Leather Tote + Beige Canvas Bag together for Rs. 4,599 in Pakistan. Save Rs. 1,299. Cash on Delivery available.",
     "liveOverride": false
   },
   {
     "id": "day-night-bundle",
     "handle": "day-night-bundle",
     "title": "Day & Night Bundle",
-    "description": "<p><strong>Two bags. Two moods. One deal.</strong></p><p>The <strong>Beige Windsor Leather Tote</strong> is your structured, polished companion for work, university, and daytime outings. The <strong>Brown Nora Crossbody Bag</strong> is your hands-free go-to for evenings, dinners, and everything in between.</p><p>Get both for <strong>PKR 4,499</strong> — saving PKR 699 versus buying separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
+    "description": "<p><strong>Two bags. Two moods. One deal.</strong></p><p>The <strong>Beige Windsor Leather Tote</strong> is your structured, polished companion for work, university, and daytime outings. The <strong>Brown Nora Crossbody Bag</strong> is your hands-free go-to for evenings, dinners, and everything in between.</p><p>Get both for <strong>PKR 4,499</strong> — saving PKR 1,699 versus buying separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
     "price": 4499,
     "compareAtPrice": null,
@@ -141,7 +141,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "",
+    "seoDescription": "Windsor Leather Tote + Nora Crossbody Bag together for Rs. 4,499 in Pakistan. Save Rs. 1,699. Cash on Delivery available.",
     "liveOverride": false
   },
   {
@@ -574,7 +574,7 @@
       "women bag",
       "women bag Pakistan"
     ],
-    "colorName": "bronze",
+    "colorName": "tan",
     "images": [
       {
         "src": "/images/tan-bloom-shoulder-bag/1.webp",
@@ -1001,7 +1001,7 @@
     "handle": "brown-croc-leather-bag",
     "title": "Brown Croc Leather Bag",
     "description": "<p><strong>Brown Croc Leather Bag</strong> gives warm tones, luxurious texture, everyday elegance. The perfect blend of sophistication and practicality.</p>",
-    "material": "✓ High Quality Crocodile Leather",
+    "material": "✓ High Quality Croc-Textured Leather",
     "price": 2899,
     "compareAtPrice": 4499,
     "collections": [
@@ -1048,7 +1048,7 @@
     "handle": "black-croc-leather-bag",
     "title": "Black Croc Leather Bag",
     "description": "<p>Bold, structured and effortlessly chic. The crocodile texture gives this bag a luxurious look at an affordable price.</p>",
-    "material": "✓ High Quality Crocodile Leather",
+    "material": "✓ High Quality Croc-Textured Leather",
     "price": 2899,
     "compareAtPrice": 4499,
     "collections": [
@@ -1156,7 +1156,7 @@
       "women bag Pakistan",
       "women leather bag Pakistan"
     ],
-    "colorName": "bronze",
+    "colorName": "tan",
     "images": [
       {
         "src": "/images/brown-windsor-leather-tote/1.webp",
@@ -1301,7 +1301,7 @@
     "handle": "green-croc-leather-handbag",
     "title": "Green Croc Leather Handbag",
     "description": "<p><strong>Green Croc Leather Handbag</strong> makes a statement with every step.</p>\n<p>Bold, structured and luxuriously textured. The perfect leather bag for women who aren't afraid to stand out.</p>",
-    "material": "✓ High Quality Crocodile Leather",
+    "material": "✓ High Quality Croc-Textured Leather",
     "price": 2899,
     "compareAtPrice": 4499,
     "collections": [
@@ -1341,7 +1341,7 @@
     "handle": "beige-canvas-bag",
     "title": "Beige Canvas Bag",
     "description": "<p>Beige Canvas Bag is designed for students and working women who need style, space, and durability. </p>",
-    "material": "✓ Long adjustable strap included",
+    "material": "High Quality Canvas",
     "price": 2599,
     "compareAtPrice": 3499,
     "collections": [
@@ -1387,7 +1387,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Spacious beige canvas tote for work, college & daily essentials. Fits a 11-inch laptop. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Beige canvas tote for work, college & daily essentials, with a long adjustable strap. COD available, free shipping over Rs.3,999.",
     "liveOverride": false
   }
 ]

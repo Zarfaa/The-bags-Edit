@@ -75,6 +75,10 @@ test('customer email has a designed version with escaped details and product pho
   assert.match(m.htmlBody, /Thank you, Ayesha!/); assert.match(m.htmlBody, /images\/black-canvas-bag\/email\.jpg/); assert.match(m.htmlBody, /Rs 2,798/)
   assert.ok(!m.htmlBody.includes('<script>')); assert.match(m.body, /Total: Rs 2,798/)
 })
+test('a tampered price is flagged for the owner', () => {
+  const e = makeEnv(); e.post(order({ items: [{ handle: 'black-canvas-bag', title: 'Black Canvas Bag', price: 1, qty: 1 }], subtotal: 1, total: 200 }))
+  assert.match(e.rows[1][14], /PRICE CHECK/); assert.match(e.mails[0].body, /WARNING/)
+})
 const bag = { handle: 'black-canvas-bag', title: 'Black Canvas Bag', price: 2599, qty: 1, kind: 'bag' }
 const acc = { handle: 'cherry-keychain', title: 'Cherry Keychain', price: 395, qty: 2, kind: 'accessory' }
 test('bag + accessory: accessories get 10% off, saved and shown in the email', () => {
@@ -100,7 +104,7 @@ test('free shipping is judged after the discount', () => {
   const big = { handle: 'x', title: 'Bag', price: 3700, qty: 1, kind: 'bag' }, a = { ...acc, price: 400, qty: 1 }
   const e = makeEnv(); e.post(order({ items: [big, a], subtotal: 4100, discount: 40, shipping: 0, total: 4060 })); assert.equal(e.rows[1][10], 0)
   const e2 = makeEnv(); e2.post(order({ items: [{ ...big, price: 3650 }, { ...a, price: 400 }], subtotal: 4050, discount: 40, shipping: 0, total: 4010 })); assert.equal(e2.rows[1][11], 4010)
-  const e3 = makeEnv(); e3.post(order({ items: [{ ...big, price: 3620 }, { ...a, price: 400 }], subtotal: 4020, discount: 40, shipping: 199, total: 4179 })); assert.equal(e3.rows[1][10], 199); assert.equal(e3.rows[1][14], '')
+  const e3 = makeEnv(); e3.post(order({ items: [{ ...big, price: 3620 }, { ...a, price: 400 }], subtotal: 4020, discount: 40, shipping: 199, total: 4179 })); assert.equal(e3.rows[1][10], 199); assert.doesNotMatch(e3.rows[1][14], /TOTAL MISMATCH/)
 })
 test('no customer email: only owner is emailed', () => {
   const e = makeEnv(); e.post(order({ customer: { ...order().customer, email: '' } })); assert.equal(e.mails.length, 1)
