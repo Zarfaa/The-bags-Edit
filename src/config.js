@@ -16,6 +16,11 @@ export const STORE = {
 // Delivery promise, taken from the store's shipping policy
 export const DELIVERY = { processingDays: '1-2', transitDays: '5-7' }
 
+// SALE SWITCH. false = normal prices (35% margin). true = sale prices (25% margin) and "Sale" labels.
+// The crossed-out price (45% margin) stays the same either way. Prices live in src/data/products.json:
+// price = normal, salePrice = sale, compareAtPrice = crossed out.
+export const SALE = { live: false }
+
 export const SHIPPING = {
   flatRate: 199, // Rs per order
   freeShippingThreshold: 3999, // free shipping at or above this subtotal; set to null to disable

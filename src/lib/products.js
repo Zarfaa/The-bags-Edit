@@ -1,6 +1,8 @@
 import raw from '../data/products.json'
+import { SALE } from '../config'
+import { priced } from './pricing'
 
-export const products = raw
+export const products = priced(raw, SALE.live)
 export const getProduct = (handle) => products.find((p) => p.handle === handle)
 export const inCollection = (handle) =>
   handle === 'all' ? products : products.filter((p) => p.collections.includes(handle))

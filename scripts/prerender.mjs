@@ -4,12 +4,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { collectionMeta, homeMeta, productMeta, renderHead, staticMeta, STATIC_PAGES, withReviewSchema } from '../src/lib/seo.js'
-import { COLLECTIONS } from '../src/config.js'
+import { COLLECTIONS, SALE } from '../src/config.js'
+import { priced } from '../src/lib/pricing.js'
 
 const SITE = (process.env.VITE_SITE_URL || 'https://thebagsedit.shop').replace(/\/$/, '') // keep in sync with src/lib/site.js
 const DIST = 'dist'
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
-const products = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8'))
+const products = priced(JSON.parse(fs.readFileSync('src/data/products.json', 'utf8')), SALE.live)
 
 const pages = [homeMeta(SITE)]
 for (const c of COLLECTIONS) pages.push(collectionMeta(c.handle, SITE, c.handle === 'all' ? products : products.filter((p) => p.collections.includes(c.handle))))

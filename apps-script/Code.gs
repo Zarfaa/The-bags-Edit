@@ -10,37 +10,37 @@
  * Setup steps: docs/PHASE3_SETUP.md
  */
 
-// Price check: [price, kind] for every product. Update when a price or product changes on the website.
+// Price check: [normal price, kind, sale price] for every product. Update when a price or product changes on the website.
 const PRICE_LIST = {
-  'office-to-weekend-bundle': [4449, 'bundle'],
-  'work-to-evening-bundle': [4699, 'bundle'],
-  'day-night-bundle': [4979, 'bundle'],
-  'bag-charm-bundle': [1399, 'bundle'],
-  'brown-sienna-shoulder-bag': [2659, 'bag'],
-  'black-sienna-shoulder-bag': [2659, 'bag'],
-  'cherry-keychain': [379, 'accessory'],
-  'heart-charm': [245, 'accessory'],
-  'wallet': [339, 'accessory'],
-  'cyme-tote': [3099, 'bag'],
-  'brown-nora-crossbody-bag': [2429, 'bag'],
-  'yellow-tote-bag': [2499, 'bag'],
-  'tan-bloom-shoulder-bag': [2429, 'bag'],
-  'beige-aira-tote-bag': [2649, 'bag'],
-  'black-canvas-bag': [2359, 'bag'],
-  'brown-canvas-bag': [2359, 'bag'],
-  'gray-shoulder-bag': [2219, 'bag'],
-  'red-shoulder-bag': [2219, 'bag'],
-  'olive-shoulder-bag': [2219, 'bag'],
-  'skin-shoulder-bag': [2219, 'bag'],
-  'beige-windsor-leather-tote': [2579, 'bag'],
-  'brown-croc-leather-bag': [2569, 'bag'],
-  'black-croc-leather-bag': [2569, 'bag'],
-  'red-nora-crossbody-bag': [2429, 'bag'],
-  'brown-windsor-leather-tote': [2579, 'bag'],
-  'brown-aira-tote-bag': [2649, 'bag'],
-  'black-bloom-shoulder-bag': [2429, 'bag'],
-  'green-croc-leather-handbag': [2569, 'bag'],
-  'beige-canvas-bag': [2359, 'bag'],
+  'office-to-weekend-bundle': [5129, 'bundle', 4449],
+  'work-to-evening-bundle': [5419, 'bundle', 4699],
+  'day-night-bundle': [5749, 'bundle', 4979],
+  'bag-charm-bundle': [1399, 'bundle', 1399],
+  'brown-sienna-shoulder-bag': [3069, 'bag', 2659],
+  'black-sienna-shoulder-bag': [3069, 'bag', 2659],
+  'cherry-keychain': [439, 'accessory', 379],
+  'heart-charm': [245, 'accessory', 245],
+  'wallet': [389, 'accessory', 339],
+  'cyme-tote': [3579, 'bag', 3099],
+  'brown-nora-crossbody-bag': [2809, 'bag', 2429],
+  'yellow-tote-bag': [2879, 'bag', 2499],
+  'tan-bloom-shoulder-bag': [2799, 'bag', 2429],
+  'beige-aira-tote-bag': [3059, 'bag', 2649],
+  'black-canvas-bag': [2729, 'bag', 2359],
+  'brown-canvas-bag': [2729, 'bag', 2359],
+  'gray-shoulder-bag': [2559, 'bag', 2219],
+  'red-shoulder-bag': [2559, 'bag', 2219],
+  'olive-shoulder-bag': [2559, 'bag', 2219],
+  'skin-shoulder-bag': [2559, 'bag', 2219],
+  'beige-windsor-leather-tote': [2969, 'bag', 2579],
+  'brown-croc-leather-bag': [2959, 'bag', 2569],
+  'black-croc-leather-bag': [2959, 'bag', 2569],
+  'red-nora-crossbody-bag': [2809, 'bag', 2429],
+  'brown-windsor-leather-tote': [2969, 'bag', 2579],
+  'brown-aira-tote-bag': [3059, 'bag', 2649],
+  'black-bloom-shoulder-bag': [2799, 'bag', 2429],
+  'green-croc-leather-handbag': [2959, 'bag', 2569],
+  'beige-canvas-bag': [2729, 'bag', 2359],
 };
 
 const CONFIG = {
@@ -204,6 +204,7 @@ function validateOrder_(b) {
   items.forEach(function (it) {
     const known = PRICE_LIST[it.handle];
     if (!known) flags.push('UNKNOWN PRODUCT: ' + it.title + '. Check before confirming.');
+    else if (known[2] === it.price && known[0] !== it.price && !(it.kind === 'accessory' && known[1] !== 'accessory')) flags.push('SALE PRICE: ' + it.title + ' at Rs ' + it.price + '. Fine if your sale is live.');
     else if (known[0] !== it.price || (it.kind === 'accessory' && known[1] !== 'accessory')) flags.push('PRICE CHECK: ' + it.title + ' was sent as Rs ' + it.price + ', price list says Rs ' + known[0] + '.');
   });
   if (Number(b.total) !== total) flags.push('TOTAL MISMATCH: website said Rs ' + Number(b.total) + ', server calculated Rs ' + total + '. Check prices before confirming.');
