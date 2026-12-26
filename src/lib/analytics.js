@@ -2,6 +2,8 @@
 // No personal data (name, phone, address) is ever sent: only product ids, values and order ids.
 // Same Meta Pixel as the Shopify store (a Pixel ID is public: it is visible in any page's source).
 // Set VITE_META_PIXEL_ID to override it, or to the word off to turn the Pixel off.
+import { excluded } from './track'
+
 const DEFAULT_PIXEL = '1046501735014199'
 const PIXEL_ENV = import.meta.env.VITE_META_PIXEL_ID
 const PIXEL = PIXEL_ENV === 'off' ? '' : PIXEL_ENV || DEFAULT_PIXEL
@@ -12,6 +14,7 @@ let started = false
 export function initAnalytics() {
   if (started || typeof window === 'undefined') return
   started = true
+  if (excluded()) return // the owner's own test visits and orders must not count
   if (PIXEL) {
     /* eslint-disable */
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');

@@ -5,8 +5,8 @@ import { BUNDLE_DISCOUNT } from '../config'
 import { unitDiscount } from '../lib/discount'
 
 /**
- * "Complete the look" box above Add to cart. The bag and its accessories start ticked;
- * untick anything you don't want. The parent owns the selection and the maths.
+ * "Complete the look" box above Add to cart. Only the bag starts ticked;
+ * tick any accessory you want to add. The parent owns the selection and the maths.
  */
 export default function PairPicker({ product, qty, items, isOn, toggle, dealOn }) {
   const pct = BUNDLE_DISCOUNT.percent

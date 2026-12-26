@@ -69,6 +69,12 @@ test('valid COD order: saved, owner + customer emailed, phone normalised', () =>
   assert.match(e.mails[0].subject, /New order TBE-261222-001 \| Ayesha Khan \| Rs 2,798 \(Cash on Delivery\)/)
   assert.equal(e.mails[0].to, 'thebagsedit0@gmail.com'); assert.equal(e.mails[1].to, 'ayesha@example.com')
 })
+test('customer email has a designed version with escaped details and product photos', () => {
+  const e = makeEnv(); e.post(order({ customer: { ...order().customer, address: 'House 1 <script>alert(1)</script> Street 2' } }))
+  const m = e.mails[1]
+  assert.match(m.htmlBody, /Thank you, Ayesha!/); assert.match(m.htmlBody, /images\/black-canvas-bag\/email\.jpg/); assert.match(m.htmlBody, /Rs 2,798/)
+  assert.ok(!m.htmlBody.includes('<script>')); assert.match(m.body, /Total: Rs 2,798/)
+})
 const bag = { handle: 'black-canvas-bag', title: 'Black Canvas Bag', price: 2599, qty: 1, kind: 'bag' }
 const acc = { handle: 'cherry-keychain', title: 'Cherry Keychain', price: 395, qty: 2, kind: 'accessory' }
 test('bag + accessory: accessories get 10% off, saved and shown in the email', () => {

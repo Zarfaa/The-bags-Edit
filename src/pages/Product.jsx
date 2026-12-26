@@ -29,13 +29,13 @@ export default function Product() {
   const [eta, setEta] = useState('')
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
-  const [off_, setOff] = useState({}) // handles the shopper has unticked in the Complete the look box
+  const [toggled, setToggled] = useState({}) // boxes the shopper has clicked in Complete the look
   const [allReviews, setAllReviews] = useState([])
   const buyRef = useRef(null)
   const [barOn, setBarOn] = useState(false)
   useEffect(() => { fetchReviews().then(setAllReviews) }, [])
 
-  useEffect(() => { setQty(1); setAdded(false); setOff({}); setEta(deliveryWindow()) }, [handle])
+  useEffect(() => { setQty(1); setAdded(false); setToggled({}); setEta(deliveryWindow()) }, [handle])
   // phone only: show a sticky "Add to cart" bar once the main buttons have scrolled out of view
   useEffect(() => {
     let raf = 0
@@ -57,8 +57,9 @@ export default function Product() {
   const reviews = allReviews.filter((r) => r.productId === product.handle)
   const off = discountPercent(product.price, product.compareAtPrice)
   const extras = pairItems(product, products)
-  const isOn = (h) => !off_[h]
-  const toggle = (h) => setOff((o) => ({ ...o, [h]: !o[h] }))
+  // the bag starts ticked, accessories start unticked
+  const isOn = (h) => (h === '__self' ? !toggled[h] : !!toggled[h])
+  const toggle = (h) => setToggled((t) => ({ ...t, [h]: !t[h] }))
   const bagOn = extras.length === 0 || isOn('__self')
   const chosen = extras.filter((x) => isOn(x.handle))
   const lines = [...(bagOn ? [{ kind: kindOf(product), price: product.price, qty }] : []), ...chosen.map((x) => ({ kind: 'accessory', price: x.price, qty: 1 }))]

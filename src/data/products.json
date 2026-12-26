@@ -17,7 +17,20 @@
       "duo-deal"
     ],
     "colorName": null,
-    "images": [],
+    "images": [
+      {
+        "src": "/images/duo-deal-windsor-tote-nora-bag/1.webp",
+        "alt": "Beige Windsor Leather Tote and Brown Nora Crossbody Bag, sold together"
+      },
+      {
+        "src": "/images/beige-windsor-leather-tote/1.png",
+        "alt": "A structured tote handbag in off-white canvas with tan leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
+      },
+      {
+        "src": "/images/brown-nora-crossbody-bag/1.webp",
+        "alt": "A dark brown textured leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
+      }
+    ],
     "variants": [
       {
         "sku": null,
@@ -53,7 +66,20 @@
       "tote"
     ],
     "colorName": null,
-    "images": [],
+    "images": [
+      {
+        "src": "/images/office-to-weekend-bundle/1.webp",
+        "alt": "Beige Windsor Leather Tote and Beige Canvas Bag, sold together"
+      },
+      {
+        "src": "/images/beige-windsor-leather-tote/1.png",
+        "alt": "A structured tote handbag in off-white canvas with tan leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
+      },
+      {
+        "src": "/images/beige-canvas-bag/1.webp",
+        "alt": "A structured beige handbag with a textured woven body, smooth beige leather trim, dual top handles, and small gold-tone hardware, shown on a clean light gray background."
+      }
+    ],
     "variants": [
       {
         "sku": null,
@@ -89,7 +115,20 @@
       "tote"
     ],
     "colorName": null,
-    "images": [],
+    "images": [
+      {
+        "src": "/images/day-night-bundle/1.webp",
+        "alt": "Beige Windsor Leather Tote and Brown Nora Crossbody Bag, sold together"
+      },
+      {
+        "src": "/images/beige-windsor-leather-tote/1.png",
+        "alt": "A structured tote handbag in off-white canvas with tan leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
+      },
+      {
+        "src": "/images/brown-nora-crossbody-bag/1.webp",
+        "alt": "A dark brown textured leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
+      }
+    ],
     "variants": [
       {
         "sku": null,

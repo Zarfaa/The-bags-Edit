@@ -21,6 +21,8 @@ const CONFIG = {
   FREE_SHIPPING_ABOVE: 3999, // set to null to disable free shipping, applied after the bag + accessory discount
   BUNDLE_DISCOUNT_PERCENT: 10, // bag + accessory deal, keep in sync with BUNDLE_DISCOUNT in src/config.js (0 = off)
 
+  SITE_URL: 'https://the-bags-edit.vercel.app', // product photos and links in customer emails
+  WHATSAPP: '923464174164', // same number as src/config.js, country code, no '+'
   SEND_CUSTOMER_EMAIL: true, // only when the customer typed an email address
   BANK_DETAILS: '', // plain text shown in bank-transfer confirmation emails, e.g. 'Meezan Bank, Title: ..., Acc: ...'
 
@@ -629,7 +631,48 @@ function notifyCustomer_(o) {
     '',
     CONFIG.STORE_NAME,
   ].filter(function (l) { return l !== null; }).join('\n');
-  MailApp.sendEmail({ to: o.email, subject: 'Your ' + CONFIG.STORE_NAME + ' order ' + o.orderId, body: body, name: CONFIG.STORE_NAME, replyTo: CONFIG.OWNER_EMAIL });
+  MailApp.sendEmail({ to: o.email, subject: 'Your ' + CONFIG.STORE_NAME + ' order ' + o.orderId, body: body, htmlBody: customerHtml_(o), name: CONFIG.STORE_NAME, replyTo: CONFIG.OWNER_EMAIL });
+}
+
+/** The designed version of the confirmation email. Tables and inline styles, because email apps ignore most CSS. */
+function customerHtml_(o) {
+  const bank = o.paymentMethod === 'bank';
+  const rs = function (n) { return 'Rs ' + fmt_(n); };
+  const rows = o.items.map(function (i) {
+    const photo = /^[a-z0-9-]+$/.test(i.handle)
+      ? '<img src="' + CONFIG.SITE_URL + '/images/' + i.handle + '/email.jpg" width="56" height="56" alt="" style="display:block;border-radius:8px;object-fit:cover;background:#f3f3f3">'
+      : '';
+    return '<tr><td width="68" style="padding:10px 0;border-bottom:1px solid #f1e4e9">' + photo + '</td>' +
+      '<td style="padding:10px 8px;border-bottom:1px solid #f1e4e9;font-size:14px"><b>' + esc_(i.title) + '</b><br><span style="color:#777">Qty ' + i.qty + '</span></td>' +
+      '<td align="right" style="padding:10px 0;border-bottom:1px solid #f1e4e9;font-size:14px;white-space:nowrap">' + rs(i.price * i.qty) + '</td></tr>';
+  }).join('');
+  const sum = function (label, value, style) {
+    return '<tr><td style="padding:3px 0;' + (style || 'color:#555') + '">' + label + '</td><td align="right" style="padding:3px 0;' + (style || 'color:#555') + '">' + value + '</td></tr>';
+  };
+  const payNote = bank
+    ? '<b>Please transfer ' + rs(o.total) + '</b><br>' + (CONFIG.BANK_DETAILS ? esc_(CONFIG.BANK_DETAILS).replace(/\n/g, '<br>') : 'We will send our bank details shortly.') + '<br>Then reply with the payment screenshot and your order number.'
+    : '<b>Cash on Delivery</b><br>You will pay ' + rs(o.total) + ' in cash when your order arrives.';
+  const wa = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hi! I have a question about my order ' + o.orderId);
+
+  return '<div style="background:#fff0f6;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden">' +
+    '<tr><td align="center" style="background:#7b1e3a;padding:22px;color:#ffffff;font-family:Georgia,serif;font-size:26px">' + esc_(CONFIG.STORE_NAME) + '</td></tr>' +
+    '<tr><td style="padding:28px 24px 8px">' +
+    '<h1 style="margin:0 0 8px;font-family:Georgia,serif;font-size:22px;color:#7b1e3a">Thank you, ' + esc_(o.name.split(' ')[0]) + '!</h1>' +
+    '<p style="margin:0;font-size:15px;line-height:1.5">We have received your order <b>' + esc_(o.orderId) + '</b>. We will contact you on <b>' + esc_(o.phone) + '</b> to confirm it.</p>' +
+    '</td></tr>' +
+    '<tr><td style="padding:12px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows + '</table>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;font-size:14px">' +
+    sum('Subtotal', rs(o.subtotal)) +
+    (o.discount ? sum('Bag + accessory deal', '-' + rs(o.discount), 'color:#1b7f3b') : '') +
+    sum('Shipping', o.shipping ? rs(o.shipping) : 'Free') +
+    sum('Total', rs(o.total), 'font-weight:bold;font-size:18px;color:#1a1a1a;border-top:2px solid #7b1e3a;padding-top:10px') +
+    '</table></td></tr>' +
+    '<tr><td style="padding:8px 24px"><div style="background:#fff0f6;border-radius:10px;padding:14px;font-size:14px;line-height:1.5">' + payNote + '</div></td></tr>' +
+    '<tr><td style="padding:12px 24px;font-size:14px;line-height:1.5"><span style="color:#777">Delivery to</span><br>' + esc_(o.name) + '<br>' + esc_(o.address) + ', ' + esc_(o.city) + '</td></tr>' +
+    '<tr><td align="center" style="padding:12px 24px 28px"><a href="' + wa + '" style="display:inline-block;background:#7b1e3a;color:#ffffff;text-decoration:none;border-radius:30px;padding:13px 28px;font-size:15px;font-weight:bold">Chat with us on WhatsApp</a></td></tr>' +
+    '<tr><td align="center" style="background:#faf7f8;padding:16px 24px;font-size:12px;color:#777">You can also reply to this email.<br><a href="' + CONFIG.SITE_URL + '" style="color:#7b1e3a">Visit the shop</a></td></tr>' +
+    '</table></div>';
 }
 
 /* ---------- helpers ---------- */

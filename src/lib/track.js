@@ -15,11 +15,17 @@ export function visitorId() {
   return id
 }
 
-function enabled() {
-  if (!URL || typeof window === 'undefined') return false
+/** True on the owner's own devices (opened once with ?notrack=1). Also switches off the Meta Pixel and Google Analytics. */
+export function excluded() {
+  if (typeof window === 'undefined') return false
   const q = new URLSearchParams(window.location.search)
   if (q.has('notrack')) write('tbe-notrack', q.get('notrack') === '0' ? '' : '1')
-  return LIVE_HOSTS.includes(window.location.hostname) && !read('tbe-notrack') && !navigator.webdriver
+  return !!read('tbe-notrack')
+}
+
+function enabled() {
+  if (!URL || typeof window === 'undefined') return false
+  return !excluded() && LIVE_HOSTS.includes(window.location.hostname) && !navigator.webdriver
 }
 
 // Where this visit came from, remembered for the browser session
