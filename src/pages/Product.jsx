@@ -127,7 +127,7 @@ export default function Product() {
           <ul className="trust-icons">
             <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg><span><strong>{SHIPPING.freeShippingThreshold ? `Free above ${formatPrice(SHIPPING.freeShippingThreshold)}` : 'Fast delivery'}</strong>Flat {formatPrice(SHIPPING.flatRate)} otherwise</span></li>
             <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></svg><span><strong>Cash on Delivery</strong>Pay when it arrives</span></li>
-            <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5" /></svg><span><strong>Easy exchange</strong>7 days if damaged</span></li>
+            <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5" /></svg><span><strong>Exchange</strong>Damaged, wrong or missing only</span></li>
           </ul>
 
           <div className="accs">
@@ -150,8 +150,8 @@ export default function Product() {
               <p><Link to="/policies/shipping" className="link-arrow">Read the full shipping policy →</Link></p>
             </Accordion>
             <Accordion title="Returns & Exchange">
-              <p>If your bag arrives damaged, send us photos on WhatsApp or email within 7 days and we will arrange a free exchange. Items must be unused and in their original packaging.</p>
-              <p><Link to="/policies/returns" className="link-arrow">Read the full returns policy →</Link></p>
+              <p>Returns and exchanges are only possible if your product arrives damaged, something is missing, or we sent the wrong product. No returns or exchanges if you simply do not like it or its quality. Send us photos on WhatsApp or email within 7 days, and choose the same product or a voucher of the same price.</p>
+              <p><Link to="/policies/returns" className="link-arrow">Read the full policy →</Link></p>
             </Accordion>
             <Accordion title="FAQs">
               <dl className="faq">{faqsFor(product).map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>

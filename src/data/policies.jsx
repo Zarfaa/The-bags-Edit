@@ -30,28 +30,25 @@ export const POLICIES = {
     ),
   },
   returns: {
-    title: 'Returns and Refund Policy',
-    updated: 'December 22, 2026',
+    title: 'Returns and Exchange Policy',
+    updated: 'December 26, 2026',
     body: (
       <>
-        <p>We want you to love your bag. If you are not completely satisfied, we accept returns within <strong>7 days</strong> of delivery.</p>
-        <h2>Conditions for return</h2>
+        <p>Returns and exchanges are possible <strong>only</strong> if:</p>
         <ul>
-          <li>The item must be unused and in its original condition</li>
-          <li>Original packaging must be intact</li>
-          <li>Proof of purchase is required</li>
+          <li>the product arrives damaged,</li>
+          <li>something is missing from your order, or</li>
+          <li>we sent you the wrong product.</li>
         </ul>
-        <p>To start a return, contact us at {email} within 7 days of receiving your order.</p>
-        <h2>Refunds</h2>
-        <p>Once we receive and inspect your returned item, we will tell you whether it is approved within 2 to 3 business days. Approved refunds are processed through the original payment method, or as store credit, your choice.</p>
-        <h2>Non-refundable situations</h2>
+        <p><strong>We do not accept returns or exchanges if you simply do not like the product, its colour, style or quality, or if you change your mind.</strong> We do not offer cash refunds for returns.</p>
+        <h2>What you get</h2>
+        <p>If your case is one of the three above, you choose one of these:</p>
         <ul>
-          <li>Items returned after 7 days</li>
-          <li>Used, damaged or altered items</li>
-          <li>Items without original packaging</li>
+          <li>the same product again (or the missing item), or</li>
+          <li>a voucher of the same price.</li>
         </ul>
-        <h2>Damaged on arrival</h2>
-        <p>If your bag arrives damaged, send us photos on WhatsApp or email within 7 days and we will arrange a free exchange.</p>
+        <h2>How to request it</h2>
+        <p>Within <strong>7 days</strong> of delivery, send us your order number and photos of what you received on WhatsApp or at {email}. The product must be unused and in its original packaging.</p>
       </>
     ),
   },
@@ -116,7 +113,7 @@ export const POLICIES = {
         <h2>Delivery</h2>
         <p>Delivery is described in our <Link to="/policies/shipping">Shipping Policy</Link>. Delivery times are estimates, not guarantees.</p>
         <h2>Returns and exchanges</h2>
-        <p>Returns, exchanges and refunds are covered by our <Link to="/policies/returns">Returns and Refund Policy</Link>.</p>
+        <p>Returns and exchanges are only possible for a damaged, wrong or incomplete order, as set out in our <Link to="/policies/returns">Returns and Exchange Policy</Link>.</p>
         <h2>Product information</h2>
         <p>We try to show our bags as accurately as possible. Colours can look slightly different on different screens, and sizes may vary a little because items are made by hand or in batches.</p>
         <h2>Customer reviews and photos</h2>

@@ -17,8 +17,8 @@ export function Badges() {
         </div>
         <div>
           <Icon d={<><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>} />
-          <h4>Free Exchange</h4>
-          <p>7-day exchange on damaged items</p>
+          <h4>Exchange</h4>
+          <p>Only for damaged, wrong or missing items, within 7 days</p>
         </div>
         <div>
           <Icon d={<path d="M4 5h16v11H9l-5 4V5Z" />} />

@@ -29,7 +29,7 @@ export default function About() {
           {b && <Link to={`/products/${b.handle}`}><ProductImage product={b} /><span>{b.title}</span></Link>}
         </div>
         <h2>Made for everyday life in Pakistan</h2>
-        <p>We know how shopping online works here, so we keep it simple. You can pay with <strong>Cash on Delivery</strong> or bank transfer. We deliver across Pakistan in {DELIVERY.transitDays} business days, with flat {formatPrice(SHIPPING.flatRate)} shipping and free shipping on orders above {formatPrice(SHIPPING.freeShippingThreshold)}. If something is not right, our <Link to="/policies/returns">7-day returns policy</Link> has you covered.</p>
+        <p>We know how shopping online works here, so we keep it simple. You can pay with <strong>Cash on Delivery</strong> or bank transfer. We deliver across Pakistan in {DELIVERY.transitDays} business days, with flat {formatPrice(SHIPPING.flatRate)} shipping and free shipping on orders above {formatPrice(SHIPPING.freeShippingThreshold)}. If your order arrives damaged, incomplete or wrong, our <Link to="/policies/returns">returns and exchange policy</Link> has you covered.</p>
         <h2>Real bags, real people</h2>
         <p>Our customers are the best part of the brand. Their photos and reviews are on our <Link to="/reviews">reviews page</Link>, and we would love to see yours too.</p>
         <p className="center"><Link to="/shop" className="btn btn-plum">Shop the collection</Link></p>

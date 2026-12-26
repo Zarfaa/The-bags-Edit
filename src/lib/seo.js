@@ -15,7 +15,7 @@ export const STATIC_PAGES = {
   contact: { path: '/contact', title: `Contact ${STORE.name}`, description: `Message ${STORE.name} on WhatsApp, Instagram or email. ${STORE.hours}.` },
   reviews: { path: '/reviews', title: 'Customer Reviews and Photos', description: `Real photos and reviews from women across Pakistan who bought from ${STORE.name}.` },
   'policies/shipping': { path: '/policies/shipping', title: 'Shipping Policy', description: `Delivery across Pakistan in ${DELIVERY.transitDays} business days. Flat Rs ${SHIPPING.flatRate} shipping, free above Rs ${SHIPPING.freeShippingThreshold}. Cash on Delivery available.` },
-  'policies/returns': { path: '/policies/returns', title: 'Returns and Refund Policy', description: `Returns accepted within 7 days of delivery for unused items in original packaging. ${STORE.name} refund policy explained.` },
+  'policies/returns': { path: '/policies/returns', title: 'Returns and Exchange Policy', description: `${STORE.name} accepts returns or exchanges only for damaged, wrong or incomplete orders, reported within 7 days of delivery.` },
   'policies/privacy': { path: '/policies/privacy', title: 'Privacy Policy', description: `How ${STORE.name} collects, uses and protects your personal information.` },
   'policies/terms': { path: '/policies/terms', title: 'Terms of Service', description: `Terms for shopping at ${STORE.name}: orders, payment, delivery, returns and reviews.` },
 }
@@ -29,7 +29,7 @@ const baseOrg = (site) => ({
 export function homeMeta(site) {
   return {
     title: `${STORE.name} | Stylish Women's Bags in Pakistan`,
-    description: `Tote, shoulder and hand bags for university girls and working women in Pakistan. Cash on Delivery, free shipping above Rs ${SHIPPING.freeShippingThreshold}, 7-day returns.`,
+    description: `Tote, shoulder and hand bags for university girls and working women in Pakistan. Cash on Delivery, free shipping above Rs ${SHIPPING.freeShippingThreshold}, exchange for damaged or wrong items.`,
     path: '/', image: DEFAULT_IMAGE, type: 'website',
     jsonLd: [{ '@context': 'https://schema.org', '@graph': [baseOrg(site), { '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: STORE.name, publisher: { '@id': orgId(site) }, potentialAction: { '@type': 'SearchAction', target: `${site}/shop?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }] }],
   }

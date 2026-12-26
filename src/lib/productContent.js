@@ -48,7 +48,7 @@ export function benefitsFor(p) {
   const mat = s.material || p.material
   if (mat && rows.length < 3) rows.push(mat.replace(/^✓\s*/, ''))
   rows.push(`Cash on Delivery, delivered in ${DELIVERY.transitDays} business days`)
-  if (rows.length < 4) rows.push('7-day exchange if it arrives damaged')
+  if (rows.length < 4) rows.push('Exchange only if damaged, wrong or missing')
   return rows.slice(0, 4)
 }
 
@@ -78,6 +78,6 @@ export function faqsFor(p) {
     ['How long will delivery take?', `We process orders in ${DELIVERY.processingDays} business days and delivery takes ${DELIVERY.transitDays} business days after that.`],
     ['How much is shipping?', `A flat ${formatPrice(SHIPPING.flatRate)}${SHIPPING.freeShippingThreshold ? `, and free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.`],
     ['Will it look exactly like the photos?', 'We show our bags as accurately as we can. Colours can look slightly different on different screens.'],
-    ['What if my bag arrives damaged?', 'Send us photos on WhatsApp or email within 7 days and we will arrange a free exchange.'],
+    ['Can I return or exchange my order?', 'Only if it arrives damaged, something is missing or we sent the wrong product, not if you simply do not like it or its quality. Send us photos on WhatsApp or email within 7 days, then choose the same product or a voucher of the same price.'],
   ]
 }
