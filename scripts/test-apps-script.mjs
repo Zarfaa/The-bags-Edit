@@ -42,7 +42,9 @@ function makeEnv({ failMail = false } = {}) {
     Utilities: { formatDate: (d, tz, f) => ({ yyMMdd: '261222', 'yyyy-MM-dd': '2026-12-22', 'HH:mm': '10:30' })[f] ?? '2026-12-22 10:30' },
   }
   vm.createContext(ctx)
-  vm.runInContext(fs.readFileSync('apps-script/Code.gs', 'utf8') + '\nthis.__t = { doPost, doGet };', ctx)
+  // fixed test prices, so changing real prices never breaks these tests
+  const source = fs.readFileSync('apps-script/Code.gs', 'utf8').replace(/const PRICE_LIST = \{[\s\S]*?\n\};/, "const PRICE_LIST = { 'black-canvas-bag': [2599, 'bag'], 'cherry-keychain': [395, 'accessory'] };")
+  vm.runInContext(source + '\nthis.__t = { doPost, doGet };', ctx)
   const post = (payload) => JSON.parse(ctx.__t.doPost({ postData: { contents: JSON.stringify(payload) } }).text)
   const get = (parameter) => JSON.parse(ctx.__t.doGet({ parameter }).text)
   const clearCache = () => cacheStore.clear()
