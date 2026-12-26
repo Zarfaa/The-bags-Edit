@@ -54,6 +54,12 @@ const CONFIG = {
   FREE_SHIPPING_ABOVE: 3999, // set to null to disable free shipping, applied after the bag + accessory discount
   BUNDLE_DISCOUNT_PERCENT: 10, // bag + accessory deal, keep in sync with BUNDLE_DISCOUNT in src/config.js (0 = off)
 
+  // Year End Offer, keep in sync with OFFER and SALE in src/config.js
+  OFFER_NAME: 'Year End Offer',
+  OFFER_ENDS: '2027-01-05T23:59:59+05:00',
+  OFFER_TWO_PERCENT: 10,
+  OFFER_THREE_PERCENT: 15,
+
   SITE_URL: 'https://the-bags-edit.vercel.app', // product photos and links in customer emails
   WHATSAPP: '923464174164', // same number as src/config.js, country code, no '+'
   SEND_CUSTOMER_EMAIL: true,
@@ -218,6 +224,26 @@ function validateOrder_(b) {
 
 /** Bag + accessory deal: with at least one bag in the order, every accessory is CONFIG.BUNDLE_DISCOUNT_PERCENT % off. Same rule as src/lib/discount.js. */
 function bundleDiscount_(items) {
+  return offerDiscount_(items) + accessoryDiscount_(items);
+}
+
+/** 2 bags: 10% off the bags, 3 or more: 15%. Off after OFFER_ENDS, and for orders at sale prices. */
+function offerDiscount_(items) {
+  // only products the price list knows as bags count, whatever kind the request claims
+  const bags = items.filter(function (i) { const k = PRICE_LIST[i.handle]; return i.kind === 'bag' && k && k[1] === 'bag'; });
+  const count = bags.reduce(function (n, i) { return n + i.qty; }, 0);
+  const onSale = bags.some(function (i) { const k = PRICE_LIST[i.handle]; return k && k[2] === i.price && k[0] !== i.price; });
+  if (count < 2 || onSale || Date.now() > Date.parse(CONFIG.OFFER_ENDS)) return 0;
+  const pct = count >= 3 ? CONFIG.OFFER_THREE_PERCENT : CONFIG.OFFER_TWO_PERCENT;
+  return bags.reduce(function (n, i) { return n + Math.round(i.price * pct / 100) * i.qty; }, 0);
+}
+
+function dealLabel_(items) {
+  if (!offerDiscount_(items)) return 'Bag + accessory deal';
+  return accessoryDiscount_(items) ? CONFIG.OFFER_NAME + ' + accessory deal' : CONFIG.OFFER_NAME;
+}
+
+function accessoryDiscount_(items) {
   const pct = CONFIG.BUNDLE_DISCOUNT_PERCENT;
   if (!pct) return 0;
   const hasBag = items.some(function (i) { return i.kind === 'bag'; });
@@ -629,7 +655,7 @@ function notifyOwner_(o) {
     itemsText_(o.items),
     '',
     'Subtotal: Rs ' + fmt_(o.subtotal),
-    o.discount ? 'Bag + accessory deal: -Rs ' + fmt_(o.discount) : null,
+    o.discount ? dealLabel_(o.items) + ': -Rs ' + fmt_(o.discount) : null,
     'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
     'TOTAL: Rs ' + fmt_(o.total) + '  (' + pay + ')',
     o.paymentMethod === 'bank' ? '\nBANK TRANSFER: wait for the payment screenshot before shipping.' : '\nCash on Delivery: confirm with the customer by call/WhatsApp before shipping.',
@@ -646,7 +672,7 @@ function notifyOwner_(o) {
     '<p><b>' + esc_(o.name) + '</b><br>' + esc_(o.phone) + ' · <a href="' + wa + '">WhatsApp</a>' + (o.email ? '<br>' + esc_(o.email) : '') +
     '<br>' + esc_(o.address) + ', ' + esc_(o.city) + (o.notes ? '<br><i>' + esc_(o.notes) + '</i>' : '') + '</p>' +
     '<table width="100%" cellpadding="4" style="border-top:1px solid #eee;border-bottom:1px solid #eee">' + rows + '</table>' +
-    '<p>Subtotal Rs ' + fmt_(o.subtotal) + (o.discount ? '<br>Bag + accessory deal -Rs ' + fmt_(o.discount) : '') + '<br>Shipping ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') +
+    '<p>Subtotal Rs ' + fmt_(o.subtotal) + (o.discount ? '<br>' + dealLabel_(o.items) + ' -Rs ' + fmt_(o.discount) : '') + '<br>Shipping ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') +
     '<br><b>Total Rs ' + fmt_(o.total) + '</b> · ' + esc_(pay) + '</p></div>';
 
   MailApp.sendEmail({ to: CONFIG.OWNER_EMAIL, subject: subject, body: lines.join('\n'), htmlBody: html, name: CONFIG.STORE_NAME + ' orders' });
@@ -663,7 +689,7 @@ function notifyCustomer_(o) {
     'Thank you for shopping with ' + CONFIG.STORE_NAME + '! We have received your order ' + o.orderId + '.',
     '',
     itemsText_(o.items),
-    o.discount ? 'Bag + accessory deal: -Rs ' + fmt_(o.discount) : null,
+    o.discount ? dealLabel_(o.items) + ': -Rs ' + fmt_(o.discount) : null,
     'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
     'Total: Rs ' + fmt_(o.total) + ' (' + pay + ')',
     bankLine,
@@ -706,7 +732,7 @@ function customerHtml_(o) {
     '<tr><td style="padding:12px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows + '</table>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;font-size:14px">' +
     sum('Subtotal', rs(o.subtotal)) +
-    (o.discount ? sum('Bag + accessory deal', '-' + rs(o.discount), 'color:#1b7f3b') : '') +
+    (o.discount ? sum(dealLabel_(o.items), '-' + rs(o.discount), 'color:#1b7f3b') : '') +
     sum('Shipping', o.shipping ? rs(o.shipping) : 'Free') +
     sum('Total', rs(o.total), 'font-weight:bold;font-size:18px;color:#1a1a1a;border-top:2px solid #7b1e3a;padding-top:10px') +
     '</table></td></tr>' +

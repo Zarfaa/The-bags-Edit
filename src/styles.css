@@ -323,3 +323,10 @@ main:focus { outline: none; }
 .pick-price { text-align: right; display: grid; gap: 0; font-size: 14.5px; } .pick-price b { color: var(--plum); font-weight: 600; } .pick-price s { color: #8a7b80; font-size: 12.5px; }
 .pick:not(.on) .pick-img, .pick:not(.on) .pick-info strong { opacity: .5; }
 .pdp-info .eta strong { text-transform: none; }
+
+.offer-banner { background: var(--plum); color: #fff; text-align: center; padding: 28px 20px; }
+.offer-banner h2 { font-size: clamp(22px, 4vw, 34px); margin: 6px 0 10px; color: #fff; }
+.offer-banner p { margin: 0 auto 14px; max-width: 620px; }
+.offer-eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.offer-btn { background: #fff; color: var(--plum); }
+.offer-note { background: #fbeaf0; border: 1px dashed var(--plum); border-radius: 10px; padding: 10px 14px; font-size: 14px; }

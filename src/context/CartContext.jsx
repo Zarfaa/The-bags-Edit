@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getProduct } from '../lib/products'
-import { bundleDiscount, kindOf } from '../lib/discount'
+import { bundleDiscount, dealLabel, kindOf } from '../lib/discount'
 import { currentHandle } from '../lib/renamedHandles'
 import { track } from '../lib/track'
 
@@ -31,12 +31,14 @@ export function CartProvider({ children }) {
       .map((l) => ({ ...l, product: getProduct(l.handle) }))
       .filter((l) => l.product)
     const subtotal = items.reduce((n, l) => n + l.qty * l.product.price, 0)
-    const discount = bundleDiscount(items.map((l) => ({ kind: kindOf(l.product), price: l.product.price, qty: l.qty })))
+    const priced = items.map((l) => ({ kind: kindOf(l.product), price: l.product.price, qty: l.qty }))
+    const discount = bundleDiscount(priced)
     return {
       items,
       count: items.reduce((n, l) => n + l.qty, 0),
       subtotal, // before discount
       discount,
+      discountLabel: dealLabel(priced),
       payable: subtotal - discount, // what shipping rules and the total use
       add: (handle, qty = 1) =>
         setLines((cur) => {

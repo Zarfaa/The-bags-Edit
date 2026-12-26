@@ -22,7 +22,7 @@ function makeSheet() {
   }
 }
 
-function makeEnv({ failMail = false } = {}) {
+function makeEnv({ failMail = false, offerEnds = '2999-01-01T00:00:00Z' } = {}) {
   const sheets = {}
   const mails = []
   const cacheStore = new Map()
@@ -44,6 +44,7 @@ function makeEnv({ failMail = false } = {}) {
   vm.createContext(ctx)
   // fixed test prices, so changing real prices never breaks these tests
   const source = fs.readFileSync('apps-script/Code.gs', 'utf8').replace(/const PRICE_LIST = \{[\s\S]*?\n\};/, "const PRICE_LIST = { 'black-canvas-bag': [2599, 'bag'], 'cherry-keychain': [395, 'accessory'] };")
+    .replace(/OFFER_ENDS: '[^']*'/, `OFFER_ENDS: '${offerEnds}'`)
   vm.runInContext(source + '\nthis.__t = { doPost, doGet };', ctx)
   const post = (payload) => JSON.parse(ctx.__t.doPost({ postData: { contents: JSON.stringify(payload) } }).text)
   const get = (parameter) => JSON.parse(ctx.__t.doGet({ parameter }).text)
@@ -107,6 +108,17 @@ test('free shipping is judged after the discount', () => {
   const e = makeEnv(); e.post(order({ items: [big, a], subtotal: 4100, discount: 40, shipping: 0, total: 4060 })); assert.equal(e.rows[1][10], 0)
   const e2 = makeEnv(); e2.post(order({ items: [{ ...big, price: 3650 }, { ...a, price: 400 }], subtotal: 4050, discount: 40, shipping: 0, total: 4010 })); assert.equal(e2.rows[1][11], 4010)
   const e3 = makeEnv(); e3.post(order({ items: [{ ...big, price: 3620 }, { ...a, price: 400 }], subtotal: 4020, discount: 40, shipping: 199, total: 4179 })); assert.equal(e3.rows[1][10], 199); assert.doesNotMatch(e3.rows[1][14], /TOTAL MISMATCH/)
+})
+test('year end offer: 2 bags get 10% off, 3 get 15%, and it stops after the end date', () => {
+  for (const [qty, off] of [[1, 0], [2, 520], [3, 1170]]) {
+    const e = makeEnv(); const sub = 2599 * qty, ship = sub - off >= 3999 ? 0 : 199
+    e.post(order({ items: [{ ...bag, qty }], subtotal: sub, discount: off, shipping: ship, total: sub - off + ship }))
+    assert.equal(e.rows[1][16], off); assert.equal(e.rows[1][14], '')
+    if (off) assert.match(e.mails[0].body, /Year End Offer: -Rs/)
+  }
+  const e = makeEnv({ offerEnds: '2000-01-01T00:00:00Z' })
+  e.post(order({ items: [{ ...bag, qty: 2 }], subtotal: 5198, shipping: 0, total: 5198 }))
+  assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][14], '')
 })
 test('no customer email: only owner is emailed', () => {
   const e = makeEnv(); e.post(order({ customer: { ...order().customer, email: '' } })); assert.equal(e.mails.length, 1)

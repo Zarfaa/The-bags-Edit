@@ -8,7 +8,8 @@ import { SITE_URL } from '../lib/site'
 import ProductCard from '../components/ProductCard'
 import ProductImage from '../components/ProductImage'
 import { bestSellers, getProduct, inCollection, products } from '../lib/products'
-import { COLLECTIONS, STORE } from '../config'
+import { COLLECTIONS, OFFER, STORE } from '../config'
+import { offerOn } from '../lib/discount'
 
 const REVIEWS = [
   { name: 'Sidra Naeem', city: 'Islamabad', product: 'Black Croc Leather Bag', text: 'I loved the colour and the quality of the bag.' },
@@ -34,6 +35,15 @@ export default function Home() {
 
   return (
     <>
+      {offerOn() && (
+        <section className="offer-banner" aria-label={OFFER.name}>
+          <p className="offer-eyebrow">{OFFER.name} · Ends {OFFER.endsLabel}</p>
+          <h2>Buy 2 bags, get {OFFER.two}% off. Buy 3, get {OFFER.three}% off.</h2>
+          <p>Free delivery on 2 or more bags. Mix any bags; the discount applies automatically in your cart. Bundles not included.</p>
+          <Link to="/shop" className="btn offer-btn">Shop the offer</Link>
+        </section>
+      )}
+
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">

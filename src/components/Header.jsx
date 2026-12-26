@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { SHIPPING, STORE } from '../config'
+import { OFFER, SHIPPING, STORE } from '../config'
+import { offerOn } from '../lib/discount'
 import { formatPrice } from '../lib/format'
 
 export default function Header() {
@@ -22,9 +23,11 @@ export default function Header() {
   return (
     <>
       <div className="announce">
-        {SHIPPING.freeShippingThreshold
-          ? `Free shipping on orders above ${formatPrice(SHIPPING.freeShippingThreshold)} · Cash on Delivery available`
-          : `Cash on Delivery available · Flat ${formatPrice(SHIPPING.flatRate)} shipping`}
+        {offerOn()
+          ? `${OFFER.name}: 2 bags ${OFFER.two}% off · 3 bags ${OFFER.three}% off · Free delivery on 2+ bags · Ends ${OFFER.endsLabel}`
+          : SHIPPING.freeShippingThreshold
+            ? `Free shipping on orders above ${formatPrice(SHIPPING.freeShippingThreshold)} · Cash on Delivery available`
+            : `Cash on Delivery available · Flat ${formatPrice(SHIPPING.flatRate)} shipping`}
       </div>
       <header className="header">
         <div className="container header-row">

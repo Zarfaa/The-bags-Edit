@@ -7,7 +7,7 @@ import ProductGallery from '../components/ProductGallery'
 import Accordion from '../components/Accordion'
 import PairPicker from '../components/PairPicker'
 import { BUNDLE_DISCOUNT } from '../config'
-import { kindOf, bundleDiscount, pairItems } from '../lib/discount'
+import { kindOf, bundleDiscount, pairItems, offerOn } from '../lib/discount'
 import { sizeRows, benefitsFor, careFor, categoryLabel, deliveryWindow, faqsFor, intro, tagsFor } from '../lib/productContent'
 import { Stars } from '../components/Stars'
 import { average, fetchReviews } from '../lib/reviews'
@@ -19,7 +19,7 @@ import { useSeo } from '../lib/useSeo'
 import { noindexMeta, productMeta, withReviewSchema } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
 import { trackAddToCart, trackViewContent } from '../lib/analytics'
-import { DELIVERY, SHIPPING, STORE } from '../config'
+import { DELIVERY, SHIPPING, STORE, OFFER } from '../config'
 
 export default function Product() {
   const { handle } = useParams()
@@ -98,6 +98,7 @@ export default function Product() {
             {off > 0 && <span className="off">{off}% off</span>}
           </p>
           {save > 0 && <p className="save">You save {formatPrice(save)}</p>}
+          {offerOn() && kindOf(product) === 'bag' && <p className="offer-note"><strong>{OFFER.name}:</strong> buy 2 bags, get {OFFER.two}% off. Buy 3, get {OFFER.three}% off. Ends {OFFER.endsLabel}.</p>}
           {product.colorName && <p className="muted colour">Colour: <strong>{product.colorName}</strong></p>}
           <p className="intro">{intro(product)}</p>
           <ul className="benefits">

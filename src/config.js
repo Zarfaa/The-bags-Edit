@@ -21,6 +21,16 @@ export const DELIVERY = { processingDays: '1-2', transitDays: '5-7' }
 // price = normal, salePrice = sale, compareAtPrice = crossed out.
 export const SALE = { live: false }
 
+// Year End Offer: 2 bags get 10% off, 3 or more get 15% off (bags only, bundles excluded).
+// Switches itself off after endsAt, and while SALE.live is true. Keep in sync with apps-script/Code.gs.
+export const OFFER = {
+  name: 'Year End Offer',
+  endsAt: '2027-01-05T23:59:59+05:00',
+  endsLabel: '5 January',
+  two: 10,
+  three: 15,
+}
+
 export const SHIPPING = {
   flatRate: 199, // Rs per order
   freeShippingThreshold: 3999, // free shipping at or above this subtotal; set to null to disable

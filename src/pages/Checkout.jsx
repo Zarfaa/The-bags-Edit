@@ -26,7 +26,7 @@ function Field({ id, label, hint, error, children }) {
 }
 
 export default function Checkout() {
-  const { items, subtotal, discount, payable, clear } = useCart()
+  const { items, subtotal, discount, discountLabel, payable, clear } = useCart()
   const nav = useNavigate()
   const [f, setF] = useState(empty)
   const [payment, setPayment] = useState('cod')
@@ -72,7 +72,7 @@ export default function Checkout() {
       createdAt: new Date().toISOString(),
       customer: { name: f.name.trim(), phone: normalizePkPhone(f.phone), email: f.email.trim(), address: f.address.trim(), city: f.city.trim(), notes: f.notes.trim() },
       items: items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty, kind: kindOf(l.product) })),
-      subtotal, discount, shipping, total, paymentMethod: payment,
+      subtotal, discount, discountLabel, shipping, total, paymentMethod: payment,
       website: f.website,
       visitorId: visitorId(),
     }
@@ -136,7 +136,7 @@ export default function Checkout() {
           </ul>
           <dl>
             <div><dt>Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
-            {discount > 0 && <div className="deal"><dt>Bag + accessory deal</dt><dd>−{formatPrice(discount)}</dd></div>}
+            {discount > 0 && <div className="deal"><dt>{discountLabel}</dt><dd>−{formatPrice(discount)}</dd></div>}
             <div><dt>Shipping</dt><dd>{shipping ? formatPrice(shipping) : 'Free'}</dd></div>
             <div className="total"><dt>Total</dt><dd>{formatPrice(total)}</dd></div>
           </dl>
