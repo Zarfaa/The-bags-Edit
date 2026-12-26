@@ -38,10 +38,8 @@ export default function Home() {
     <>
       {offerOn() && (
         <section className="offer-banner" aria-label={OFFER.name}>
-          <p className="offer-eyebrow">{OFFER.name} · Ends {OFFER.endsLabel}</p>
           <h2>Buy 2 bags, get {OFFER.two}% off. Buy 3, get {OFFER.three}% off.</h2>
-          <p>Free delivery on 2 or more bags. Mix any bags; the discount applies automatically in your cart. Bundles not included.</p>
-          <Link to="/shop" className="btn offer-btn">Shop the offer</Link>
+          <p className="offer-eyebrow">{OFFER.name} · Ends {OFFER.endsLabel} · Bundles not included</p>
         </section>
       )}
 
