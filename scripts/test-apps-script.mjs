@@ -16,7 +16,9 @@ function makeSheet() {
       getValues: () => rows.slice(r - 1, r - 1 + nr).map((x) => x.slice(c - 1)),
       getValue: () => rows[r - 1][c - 1] ?? '',
       setValue: (v) => { rows[r - 1][c - 1] = v },
+      setValues: (vals) => vals.forEach((x, i) => { rows[r - 1 + i] = [...x] }),
     }),
+    clear() { rows.length = 0 },
   }
 }
 
@@ -29,7 +31,7 @@ function makeEnv({ failMail = false } = {}) {
   const ctx = {
     console: { ...console, error() {} }, // the script logs expected failures; keep test output clean
     SpreadsheetApp: {
-      getActiveSpreadsheet: () => ({ getSheetByName: () => null, insertSheet: (n) => getSheet(n), getUrl: () => 'https://docs.google.com/spreadsheets/d/TEST' }),
+      getActiveSpreadsheet: () => ({ getSheetByName: (n) => sheets[n] ?? null, getSpreadsheetTimeZone: () => 'Asia/Karachi', insertSheet: (n) => getSheet(n), getUrl: () => 'https://docs.google.com/spreadsheets/d/TEST' }),
       newDataValidation: () => ({ requireValueInList() { return this }, build() { return {} } }),
     },
     MailApp: { sendEmail: (m) => { if (failMail) throw new Error('quota'); mails.push(m) } },
@@ -37,14 +39,14 @@ function makeEnv({ failMail = false } = {}) {
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     CacheService: { getScriptCache: () => ({ get: (k) => cacheStore.get(k) ?? null, put: (k, v) => cacheStore.set(k, v), remove: (k) => cacheStore.delete(k) }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props.get(k) ?? null, setProperty: (k, v) => props.set(k, v) }) },
-    Utilities: { formatDate: (d, tz, f) => (f === 'yyMMdd' ? '261222' : '2026-12-22 10:30') },
+    Utilities: { formatDate: (d, tz, f) => ({ yyMMdd: '261222', 'yyyy-MM-dd': '2026-12-22', 'HH:mm': '10:30' })[f] ?? '2026-12-22 10:30' },
   }
   vm.createContext(ctx)
   vm.runInContext(fs.readFileSync('apps-script/Code.gs', 'utf8') + '\nthis.__t = { doPost, doGet };', ctx)
   const post = (payload) => JSON.parse(ctx.__t.doPost({ postData: { contents: JSON.stringify(payload) } }).text)
   const get = (parameter) => JSON.parse(ctx.__t.doGet({ parameter }).text)
   const clearCache = () => cacheStore.clear()
-  return { post, get, mails, ctx, clearCache, get rows() { return getSheet('Orders').rows }, get reviewRows() { return getSheet('Reviews').rows } }
+  return { post, get, mails, ctx, clearCache, sheets, get rows() { return getSheet('Orders').rows }, get reviewRows() { return getSheet('Reviews').rows } }
 }
 
 const order = (over = {}) => ({
@@ -193,6 +195,42 @@ test('review rate limit: 21st review within an hour is refused', () => {
 })
 test('doGet without action is a health check', () => {
   const e = makeEnv(); assert.equal(e.get({}).ok, true)
+})
+
+/* ---------- visitors and abandoned carts ---------- */
+
+const visit = (over = {}) => ({ action: 'track', event: 'page', visitorId: 'abc12345-visitor', source: 'instagram', device: 'Mobile', page: '/', ...over })
+const cartEvent = (over = {}) => visit({ event: 'cart', items: [bag, acc], ...over })
+const dash = (e) => Object.fromEntries(e.sheets.Dashboard.rows.filter((r) => r[0]).map((r) => [r[0], r[1]]))
+const age = (e) => { e.sheets.Carts.rows[1][4] -= 31 * 60000; e.ctx.refreshDashboard() }
+
+test('page views count one visitor per day', () => {
+  const e = makeEnv(); e.post(visit()); e.post(visit({ page: '/shop' })); e.post(visit({ visitorId: 'zzz99999-other', product: 'cyme-tote' }))
+  e.ctx.refreshDashboard()
+  assert.equal(dash(e)['Visitors today'], 2); assert.equal(dash(e)['Page views today'], 3)
+})
+test('cart becomes abandoned after 30 minutes, keeps typed details and discounted value', () => {
+  const e = makeEnv(); e.post(cartEvent())
+  e.post(visit({ event: 'contact', stage: 'checkout', items: [bag, acc], contact: { name: 'Sara', phone: '0300 1234567', email: '' } }))
+  e.post(visit({ event: 'contact', stage: 'checkout', items: [bag, acc], contact: { city: 'Lahore' } }))
+  e.ctx.refreshDashboard(); assert.equal(dash(e)['Abandoned carts today'], 0); assert.equal(dash(e)['Carts active right now'], 1)
+  age(e)
+  assert.equal(e.sheets.Carts.rows.length, 2); assert.equal(dash(e)['Abandoned carts today'], 1); assert.equal(dash(e)['Abandoned value today (Rs)'], 3309)
+  const line = e.sheets.Dashboard.rows.find((r) => r[1] === 'Sara')
+  assert.equal(line[3], 'https://wa.me/923001234567'); assert.equal(line[5], 'Lahore'); assert.equal(line[8], 'Checkout')
+})
+test('ordering closes the cart so it is not counted as abandoned', () => {
+  const e = makeEnv(); e.post(cartEvent()); const r = e.post(order({ visitorId: 'abc12345-visitor' }))
+  assert.equal(e.sheets.Carts.rows[1][5], 'Ordered'); assert.equal(e.sheets.Carts.rows[1][15], r.orderId)
+  age(e); assert.equal(dash(e)['Abandoned carts today'], 0); assert.equal(dash(e)['Orders today'], 1)
+})
+test('emptied cart is not abandoned', () => {
+  const e = makeEnv(); e.post(cartEvent()); e.post(cartEvent({ items: [] })); age(e); assert.equal(dash(e)['Abandoned carts today'], 0)
+})
+test('formulas typed by a visitor are stored as text, and bad visitor ids are refused', () => {
+  const e = makeEnv(); e.post(cartEvent()); e.post(visit({ event: 'contact', items: [bag], contact: { name: '=IMPORTXML("x")' } }))
+  assert.equal(e.sheets.Carts.rows[1][9], '\'=IMPORTXML("x")')
+  assert.equal(e.post(visit({ visitorId: '=bad' })).ok, false)
 })
 
 console.log(`\n${n} tests passed`)

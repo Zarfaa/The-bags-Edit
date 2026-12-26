@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getProduct } from '../lib/products'
 import { bundleDiscount, kindOf } from '../lib/discount'
 import { currentHandle } from '../lib/renamedHandles'
+import { track } from '../lib/track'
 
 const CartContext = createContext(null)
 const KEY = 'tbe-cart-v1'
@@ -11,6 +12,19 @@ export function CartProvider({ children }) {
     try { return (JSON.parse(localStorage.getItem(KEY)) || []).map((l) => ({ ...l, handle: currentHandle(l.handle) })) } catch { return [] }
   })
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(lines)) }, [lines])
+
+  // Save the cart for the abandoned-cart list, only when it actually changes (not on every page load)
+  const saved = useRef(JSON.stringify(lines))
+  useEffect(() => {
+    const now = JSON.stringify(lines)
+    if (now === saved.current) return
+    const t = setTimeout(() => {
+      saved.current = now
+      const items = lines.map((l) => ({ ...l, product: getProduct(l.handle) })).filter((l) => l.product)
+      track('cart', { items: items.map((l) => ({ title: l.product.title, price: l.product.price, qty: l.qty, kind: kindOf(l.product) })) })
+    }, 800)
+    return () => clearTimeout(t)
+  }, [lines])
 
   const api = useMemo(() => {
     const items = lines

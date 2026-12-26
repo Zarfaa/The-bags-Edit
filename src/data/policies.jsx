@@ -57,13 +57,14 @@ export const POLICIES = {
   },
   privacy: {
     title: 'Privacy Policy',
-    updated: 'December 22, 2026',
+    updated: 'December 26, 2026',
     body: (
       <>
         <p>This policy explains what personal information {STORE.name} collects when you use this website, how we use it, and the choices you have.</p>
         <h2>What we collect</h2>
         <ul>
           <li><strong>When you place an order:</strong> your name, mobile number, email (optional), delivery address, city, order notes, the items you ordered and your chosen payment method.</li>
+          <li><strong>If you start checkout but do not finish:</strong> the details you have typed and the items in your cart, so we can contact you to help complete the order. Ask us and we will delete them.</li>
           <li><strong>When you write a review:</strong> your name, rating, comment and any photos you upload.</li>
           <li><strong>When you browse:</strong> pages viewed, products viewed or added to cart, and basic device and browser information, through analytics and advertising tools (see below).</li>
           <li><strong>When you contact us:</strong> whatever you send us by WhatsApp, email or Instagram.</li>

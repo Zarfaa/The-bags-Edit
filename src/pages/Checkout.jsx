@@ -11,6 +11,7 @@ import { PAYMENTS } from '../config'
 import { useSeo } from '../lib/useSeo'
 import { noindexMeta } from '../lib/seo'
 import { trackInitiateCheckout, trackPurchase } from '../lib/analytics'
+import { track, visitorId } from '../lib/track'
 
 const empty = { name: '', phone: '', email: '', address: '', city: '', notes: '', website: '' }
 
@@ -39,6 +40,17 @@ export default function Checkout() {
     if (!started.current && items.length) { started.current = true; trackInitiateCheckout(items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty })), payable) }
   }, [items.length]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Save what has been typed so an unfinished checkout can be followed up
+  const contactTimer = useRef(null)
+  useEffect(() => {
+    if (!items.length || placed.current || sending) return
+    const contact = { name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), address: f.address.trim(), city: f.city.trim() }
+    contactTimer.current = setTimeout(() => {
+      track('contact', { stage: 'checkout', contact, items: items.map((l) => ({ title: l.product.title, price: l.product.price, qty: l.qty, kind: kindOf(l.product) })) })
+    }, 2000)
+    return () => clearTimeout(contactTimer.current)
+  }, [f.name, f.phone, f.email, f.address, f.city, items.length, sending]) // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!items.length && !placed.current) return <Navigate to="/cart" replace />
 
   const shipping = shippingFor(payable)
@@ -62,7 +74,9 @@ export default function Checkout() {
       items: items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty, kind: kindOf(l.product) })),
       subtotal, discount, shipping, total, paymentMethod: payment,
       website: f.website,
+      visitorId: visitorId(),
     }
+    clearTimeout(contactTimer.current)
     setSending(true); setFailed('')
     try {
       const res = await submitOrder(order)
@@ -95,6 +109,8 @@ export default function Checkout() {
           </Field>
           <Field id="notes" label="Order notes (optional)"><textarea id="notes" rows="2" value={f.notes} onChange={set('notes')} /></Field>
           <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label></div>
+
+          <p className="hint">We save the details you type here so we can help you finish your order. <Link to="/policies/privacy">Privacy Policy</Link></p>
 
           <h2>Payment</h2>
           <div className="pay-options" role="radiogroup" aria-label="Payment method">

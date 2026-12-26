@@ -6,6 +6,7 @@
  * and (optionally) emails the customer a confirmation.
  * It also receives customer reviews (with Cloudinary photo links) into the "Reviews" tab. Reviews stay hidden
  * until the owner ticks the Approved checkbox, and only approved reviews are served back to the website.
+ * It also records visitors and abandoned carts (Visitors, Carts and Dashboard tabs).
  * Setup steps: docs/PHASE3_SETUP.md
  */
 
@@ -34,6 +35,13 @@ const CONFIG = {
   MAX_PHOTOS: 3,
   MAX_REVIEWS_PER_HOUR: 20, // across the whole site, a brake against spam floods
   REVIEWS_CACHE_SECONDS: 120, // approved reviews appear on the site up to this long after you tick Approved
+
+  // Visitors and abandoned carts
+  VISITORS_SHEET: 'Visitors',
+  CARTS_SHEET: 'Carts',
+  DASHBOARD_SHEET: 'Dashboard',
+  ABANDONED_AFTER_MINUTES: 30, // a cart with no order and no activity for this long counts as abandoned
+  MAX_EVENTS_PER_VISITOR_PER_HOUR: 300,
 };
 
 const HEADERS = [
@@ -51,6 +59,7 @@ function doPost(e) {
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (body.action === 'order') return json_(handleOrder_(body));
     if (body.action === 'review') return json_(handleReview_(body));
+    if (body.action === 'track') return json_(handleTrack_(body));
     return json_({ ok: false, error: 'Unknown action' });
   } catch (err) {
     console.error(err && err.stack ? err.stack : err);
@@ -99,6 +108,7 @@ function handleOrder_(body) {
   try {
     order = Object.assign({}, clean, { orderId: nextOrderId_(), createdAt: new Date() });
     appendOrder_(order);
+    try { closeCart_(visitorId_(body.visitorId), order.orderId); } catch (err) { console.error(err); } // tracking must never block an order
   } finally {
     lock.releaseLock();
   }
@@ -208,7 +218,7 @@ function handleReview_(b) {
     reviewId = 'RV-' + Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyMMdd') + '-' + String(getReviewsSheet_().getLastRow()).padStart(3, '0');
     getReviewsSheet_().appendRow([
       reviewId, Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm'),
-      productId, product, name, rating, comment, photos.join('\n'), false,
+      safe_(productId), safe_(product), safe_(name), rating, safe_(comment), photos.join('\n'), false,
     ]);
   } finally {
     lock.releaseLock();
@@ -295,6 +305,214 @@ function notifyOwnerOfReview_(r) {
   MailApp.sendEmail({ to: CONFIG.OWNER_EMAIL, subject: 'Review to approve | ' + stars + ' | ' + r.product + ' | ' + r.name, body: body, htmlBody: html, name: CONFIG.STORE_NAME });
 }
 
+/* ---------- visitors and abandoned carts ---------- */
+
+const VISITOR_HEADERS = ['Date', 'Visitor ID', 'First seen', 'Last seen', 'Page views', 'Source', 'Device', 'Landing page', 'Products viewed', 'Added to cart', 'Reached checkout', 'WhatsApp clicks'];
+const CART_HEADERS = ['Cart ID', 'Visitor ID', 'Created (PKT)', 'Last activity (PKT)', 'Last activity ms', 'Status', 'Stage', 'Items', 'Cart value', 'Name', 'Phone', 'Email', 'Address', 'City', 'Source', 'Order ID'];
+
+/** Runs when you open the spreadsheet: adds the menu and rebuilds the Dashboard. */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Store dashboard').addItem('Refresh now', 'refreshDashboard').addToUi();
+  refreshDashboard();
+}
+
+function handleTrack_(b) {
+  const visitor = visitorId_(b.visitorId);
+  if (!visitor) return { ok: false, error: 'Rejected' };
+
+  const cache = CacheService.getScriptCache();
+  const rlKey = 'tr_' + visitor;
+  const count = Number(cache.get(rlKey) || 0);
+  if (count >= CONFIG.MAX_EVENTS_PER_VISITOR_PER_HOUR) return { ok: false, error: 'Too many events' };
+  cache.put(rlKey, String(count + 1), 3600);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    recordVisit_(visitor, b);
+    if (b.event === 'cart' || b.event === 'contact') recordCart_(visitor, b);
+    if (!cache.get('dash')) {
+      refreshDashboard();
+      cache.put('dash', '1', 60);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+function recordVisit_(visitor, b) {
+  const sheet = tab_(CONFIG.VISITORS_SHEET, VISITOR_HEADERS);
+  const today = now_('yyyy-MM-dd');
+  const row = findRow_(sheet, VISITOR_HEADERS.length, function (r) { return day_(r[0]) === today && r[1] === visitor; });
+  const v = row ? row.values : ["'" + today, visitor, "'" + now_('HH:mm'), '', 0, safe_(str_(b.source, 80) || 'Direct'), b.device === 'Mobile' ? 'Mobile' : 'Desktop', safe_(str_(b.page, 120)), '', '', '', 0];
+  v[3] = "'" + now_('HH:mm');
+  if (b.event === 'page') v[4] = Number(v[4] || 0) + 1;
+  const viewed = str_(b.product, 80);
+  if (viewed) {
+    const list = String(v[8] || '').split(', ').filter(String);
+    if (list.indexOf(viewed) < 0 && list.length < 40) list.push(viewed);
+    v[8] = safe_(list.join(', '));
+  }
+  if (b.event === 'cart' && Array.isArray(b.items) && b.items.length) v[9] = 'Yes';
+  if (b.stage === 'checkout') v[10] = 'Yes';
+  if (b.event === 'whatsapp') v[11] = Number(v[11] || 0) + 1;
+  if (row) sheet.getRange(row.index, 1, 1, v.length).setValues([v]);
+  else sheet.appendRow(v);
+}
+
+function cartItems_(raw) {
+  return (Array.isArray(raw) ? raw : []).slice(0, CONFIG.MAX_ITEMS).map(function (it) {
+    return {
+      title: str_(it.title, 120),
+      price: Math.max(0, Math.min(1000000, Math.round(Number(it.price) || 0))),
+      qty: Math.max(1, Math.min(CONFIG.MAX_QTY, Math.floor(Number(it.qty) || 1))),
+      kind: ['accessory', 'bundle'].indexOf(it.kind) >= 0 ? it.kind : 'bag',
+    };
+  });
+}
+
+/** One open row per visitor. It is updated as the cart or checkout form changes, and closed when they order. */
+function recordCart_(visitor, b) {
+  const sheet = tab_(CONFIG.CARTS_SHEET, CART_HEADERS);
+  const items = cartItems_(b.items);
+  const row = findRow_(sheet, CART_HEADERS.length, function (r) { return r[1] === visitor && (r[5] === 'Open' || r[5] === 'Emptied'); });
+  if (!row && !items.length) return;
+
+  const stamp = "'" + now_('yyyy-MM-dd HH:mm');
+  const v = row ? row.values : ['C-' + now_('yyMMdd') + '-' + String(sheet.getLastRow()).padStart(4, '0'), visitor, stamp, '', 0, 'Open', 'Cart', '', 0, '', '', '', '', '', safe_(str_(b.source, 80) || 'Direct'), ''];
+  v[3] = stamp;
+  v[4] = Date.now();
+  if (items.length) {
+    v[5] = 'Open';
+    v[7] = safe_(items.map(function (i) { return i.qty + ' × ' + i.title; }).join(', '));
+    v[8] = items.reduce(function (n, i) { return n + i.price * i.qty; }, 0) - bundleDiscount_(items);
+  } else {
+    v[5] = 'Emptied';
+  }
+  if (b.stage === 'checkout') v[6] = 'Checkout';
+
+  const c = b.contact || {};
+  // only overwrite a saved detail when a new one was typed
+  [[9, c.name, 80], [10, c.phone, 20], [11, c.email, 120], [12, c.address, 300], [13, c.city, 60]].forEach(function (f) {
+    const value = str_(f[1], f[2]);
+    if (value) v[f[0]] = f[0] === 10 ? "'" + value : safe_(value);
+    else if (f[0] === 10 && v[10]) v[10] = "'" + String(v[10]).replace(/^'/, '');
+  });
+  v[2] = "'" + stamp_(v[2]);
+
+  if (row) sheet.getRange(row.index, 1, 1, v.length).setValues([v]);
+  else sheet.appendRow(v);
+}
+
+function closeCart_(visitor, orderId) {
+  if (!visitor) return;
+  const sheet = tab_(CONFIG.CARTS_SHEET, CART_HEADERS);
+  const row = findRow_(sheet, CART_HEADERS.length, function (r) { return r[1] === visitor && r[5] === 'Open'; });
+  if (!row) return;
+  sheet.getRange(row.index, CART_HEADERS.indexOf('Status') + 1).setValue('Ordered');
+  sheet.getRange(row.index, CART_HEADERS.indexOf('Order ID') + 1).setValue(orderId);
+}
+
+/** Today's numbers (Pakistan time) on one tab. */
+function refreshDashboard() {
+  const today = now_('yyyy-MM-dd');
+  const visitors = rows_(tab_(CONFIG.VISITORS_SHEET, VISITOR_HEADERS), VISITOR_HEADERS.length).filter(function (r) { return day_(r[0]) === today; });
+  const carts = rows_(tab_(CONFIG.CARTS_SHEET, CART_HEADERS), CART_HEADERS.length);
+  const orders = rows_(getOrdersSheet_(), HEADERS.length).filter(function (r) { return day_(r[1]) === today && r[13] !== 'Cancelled'; });
+
+  const cutoff = Date.now() - CONFIG.ABANDONED_AFTER_MINUTES * 60000;
+  const open = carts.filter(function (r) { return r[5] === 'Open'; });
+  const abandoned = open.filter(function (r) { return Number(r[4]) <= cutoff; });
+  const abandonedToday = abandoned.filter(function (r) { return day_(r[3]) === today; });
+  const activeNow = open.length - abandoned.length;
+  const sum = function (list, i) { return list.reduce(function (n, r) { return n + Number(r[i] || 0); }, 0); };
+  const yes = function (i) { return visitors.filter(function (r) { return r[i] === 'Yes'; }).length; };
+  const hasContact = function (r) { return !!(r[10] || r[11]); };
+
+  const out = [];
+  const bold = [];
+  const add = function (cells, isHeading) {
+    const line = cells.slice();
+    while (line.length < 9) line.push('');
+    out.push(line);
+    if (isHeading) bold.push(out.length);
+  };
+
+  add(['The Bags Edit: today, ' + today + ' (updated ' + now_('HH:mm') + ' PKT)'], true);
+  add([]);
+  add(['Visitors today', visitors.length]);
+  add(['Page views today', sum(visitors, 4)]);
+  add(['Added to cart', yes(9)]);
+  add(['Reached checkout', yes(10)]);
+  add(['WhatsApp button clicks', sum(visitors, 11)]);
+  add(['Orders today', orders.length]);
+  add(['Order value today (Rs)', sum(orders, 11)]);
+  add(['Abandoned carts today', abandonedToday.length]);
+  add(['Abandoned value today (Rs)', sum(abandonedToday, 8)]);
+  add(['…with a phone or email', abandonedToday.filter(hasContact).length]);
+  add(['Carts active right now', activeNow]);
+  add(['Visitors on mobile', visitors.filter(function (r) { return r[6] === 'Mobile'; }).length]);
+
+  add([]);
+  add(['Abandoned carts, latest 50 (all days)'], true);
+  add(['Last activity', 'Name', 'Phone', 'WhatsApp link', 'Email', 'City', 'Items', 'Value (Rs)', 'Left at'], true);
+  abandoned.slice().sort(function (a, b) { return Number(b[4]) - Number(a[4]); }).slice(0, 50).forEach(function (r) {
+    const phone = String(r[10] || '').replace(/^'/, '');
+    const local = normalizePhone_(phone);
+    add([stamp_(r[3]), safe_(r[9]), phone ? "'" + phone : '', local ? 'https://wa.me/' + toIntlPhone_(local) : '', safe_(r[11]), safe_(r[13]), safe_(r[7]), r[8], r[6]]);
+  });
+
+  const tally = function (values) {
+    const m = {};
+    values.forEach(function (k) { if (k) m[k] = (m[k] || 0) + 1; });
+    return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10);
+  };
+  add([]);
+  add(['Where visitors came from', 'Visitors'], true);
+  tally(visitors.map(function (r) { return r[5]; })).forEach(function (t) { add([safe_(t[0]), t[1]]); });
+  add([]);
+  add(['Most viewed products', 'Visitors'], true);
+  tally(visitors.reduce(function (all, r) { return all.concat(String(r[8] || '').split(', ')); }, [])).forEach(function (t) { add([safe_(t[0]), t[1]]); });
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(CONFIG.DASHBOARD_SHEET) || ss.insertSheet(CONFIG.DASHBOARD_SHEET);
+  sheet.clear();
+  sheet.getRange(1, 1, out.length, 9).setValues(out);
+  bold.forEach(function (r) { sheet.getRange(r, 1, 1, 9).setFontWeight('bold'); });
+}
+
+function tab_(name, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(headers);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#fddde8');
+  }
+  return sheet;
+}
+function rows_(sheet, width) {
+  const last = sheet.getLastRow();
+  return last < 2 ? [] : sheet.getRange(2, 1, last - 1, width).getValues();
+}
+/** Newest matching row, as { index, values }. */
+function findRow_(sheet, width, match) {
+  const rows = rows_(sheet, width);
+  for (let i = rows.length - 1; i >= 0; i--) if (match(rows[i])) return { index: i + 2, values: rows[i].slice() };
+  return null;
+}
+function now_(format) { return Utilities.formatDate(new Date(), CONFIG.TIMEZONE, format); }
+/** Cell text as 'yyyy-MM-dd HH:mm'. Sheets may have turned a typed date into a Date value. */
+function stamp_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm');
+  return String(v == null ? '' : v).replace(/^'/, '');
+}
+function day_(v) { return stamp_(v).slice(0, 10); }
+function visitorId_(v) { return /^[a-z0-9-]{8,40}$/.test(String(v || '')) ? String(v) : ''; }
+/** Stops text typed by a visitor from running as a spreadsheet formula. */
+function safe_(v) { const s = String(v == null ? '' : v); return /^[=+\-@]/.test(s) ? "'" + s : s; }
+
 /* ---------- sheet ---------- */
 
 function getOrdersSheet_() {
@@ -321,7 +539,7 @@ function appendOrder_(o) {
   sheet.appendRow([
     o.orderId,
     Utilities.formatDate(o.createdAt, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm'),
-    o.name, "'" + o.phone, o.email, o.address, o.city, o.notes,
+    safe_(o.name), "'" + o.phone, safe_(o.email), safe_(o.address), safe_(o.city), safe_(o.notes),
     itemsText_(o.items), o.subtotal, o.shipping, o.total,
     PAYMENT_LABELS[o.paymentMethod], 'New', o.flags.join(' | '), JSON.stringify(o.items), o.discount,
   ]);
