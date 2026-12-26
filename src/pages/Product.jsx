@@ -167,6 +167,11 @@ export default function Product() {
         <ReviewCarousel reviews={reviews} />
       </section>
 
+      <section className="container section">
+        <h2 className="section-title">You may also like</h2>
+        <div className="grid">{related(product).map((p) => <ProductCard key={p.id} product={p} />)}</div>
+      </section>
+
       {STORE.whatsapp && (
         <section className="help-band" aria-labelledby="help-title">
           <div className="container">
@@ -176,11 +181,6 @@ export default function Product() {
           </div>
         </section>
       )}
-
-      <section className="container section">
-        <h2 className="section-title">You may also like</h2>
-        <div className="grid">{related(product).map((p) => <ProductCard key={p.id} product={p} />)}</div>
-      </section>
 
       <section className="container section" aria-label="Write a review">
         <div className="box review-box" id="write-review"><ReviewForm key={product.handle} product={product} /></div>
