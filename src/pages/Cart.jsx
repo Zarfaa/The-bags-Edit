@@ -4,7 +4,8 @@ import { noindexMeta } from '../lib/seo'
 import { useCart } from '../context/CartContext'
 import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
-import { amountToFreeShipping, shippingFor } from '../lib/shipping'
+import { MIN_ORDER } from '../config'
+import { amountToFreeShipping, amountToMinimum, shippingFor } from '../lib/shipping'
 import { discountHint, kindOf } from '../lib/discount'
 
 export default function Cart() {
@@ -37,11 +38,14 @@ export default function Cart() {
       </ul>
       <div className="cart-foot">
         {(() => { const h = discountHint(items.map((l) => ({ kind: kindOf(l.product), price: l.product.price, qty: l.qty }))); return h && <p className="deal-hint">🎁 {h.text} <Link to={h.missing === 'bag' ? '/shop' : '/collections/accessories'} className="link-arrow">Browse {h.missing === 'bag' ? 'bags' : 'accessories'} →</Link></p> })()}
-        {amountToFreeShipping(payable) > 0 && <p className="free-ship">Add {formatPrice(amountToFreeShipping(payable))} more for free shipping!</p>}
+        {amountToMinimum(payable) > 0 && <p className="min-order" role="status">Minimum order is {formatPrice(MIN_ORDER)}. Add {formatPrice(amountToMinimum(payable))} more to check out. <Link to="/shop" className="link-arrow">Browse bags →</Link> <Link to="/collections/accessories" className="link-arrow">Accessories →</Link></p>}
+        {amountToMinimum(payable) === 0 && amountToFreeShipping(payable) > 0 && <p className="free-ship">Add {formatPrice(amountToFreeShipping(payable))} more for free shipping!</p>}
         <p className="cart-total">Subtotal <strong>{formatPrice(subtotal)}</strong></p>
         {discount > 0 && <p className="cart-total deal">{discountLabel} <strong>−{formatPrice(discount)}</strong></p>}
         <p className="muted">Shipping: {shippingFor(payable) ? formatPrice(shippingFor(payable)) : 'Free'} · Total <strong>{formatPrice(payable + shippingFor(payable))}</strong></p>
-        <Link to="/checkout" className="btn btn-plum">Checkout</Link>
+        {amountToMinimum(payable) > 0
+          ? <button className="btn btn-plum" disabled>Checkout</button>
+          : <Link to="/checkout" className="btn btn-plum">Checkout</Link>}
       </div>
     </section>
   )

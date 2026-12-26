@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { DELIVERY, SHIPPING, STORE } from '../config'
+import { DELIVERY, SHIPPING, STORE, MIN_ORDER } from '../config'
 import { formatPrice } from '../lib/format'
 
 const email = <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
@@ -17,6 +17,7 @@ export const POLICIES = {
         <p>Orders are processed within {DELIVERY.processingDays} business days. Delivery across Pakistan typically takes <strong>{DELIVERY.transitDays} business days</strong>.</p>
         <h2>Shipping charges</h2>
         <p>Shipping is a flat <strong>{formatPrice(SHIPPING.flatRate)}</strong> per order. Orders of <strong>{formatPrice(SHIPPING.freeShippingThreshold)} or more</strong> ship free.</p>
+        <p>The minimum order is <strong>{formatPrice(MIN_ORDER)}</strong>, not counting delivery.</p>
         <h2>Coverage</h2>
         <p>We ship to all cities and towns across Pakistan, including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar and Quetta.</p>
         <h2>Payment on delivery</h2>

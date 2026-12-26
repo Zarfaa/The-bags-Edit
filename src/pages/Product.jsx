@@ -19,7 +19,7 @@ import { useSeo } from '../lib/useSeo'
 import { noindexMeta, productMeta, withReviewSchema } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
 import { trackAddToCart, trackViewContent } from '../lib/analytics'
-import { DELIVERY, SHIPPING, STORE, OFFER } from '../config'
+import { DELIVERY, SHIPPING, STORE, OFFER, MIN_ORDER } from '../config'
 
 export default function Product() {
   const { handle } = useParams()
@@ -99,6 +99,7 @@ export default function Product() {
           </p>
           {save > 0 && <p className="save">You save {formatPrice(save)}</p>}
           {offerOn() && kindOf(product) === 'bag' && <p className="offer-note"><strong>{OFFER.name}:</strong> buy 2 bags, get {OFFER.two}% off. Buy 3, get {OFFER.three}% off. Ends {OFFER.endsLabel}.</p>}
+          {MIN_ORDER && product.price < MIN_ORDER && <p className="min-order">Minimum order is {formatPrice(MIN_ORDER)}. Pair this with another item to check out.</p>}
           {product.colorName && <p className="muted colour">Colour: <strong>{product.colorName}</strong></p>}
           <p className="intro">{intro(product)}</p>
           <ul className="benefits">

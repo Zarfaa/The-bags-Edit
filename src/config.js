@@ -31,6 +31,10 @@ export const OFFER = {
   three: 15,
 }
 
+// Smallest order accepted: items total after discounts, delivery not counted. null = no minimum.
+// Keep in sync with MIN_ORDER in apps-script/Code.gs.
+export const MIN_ORDER = 1000
+
 export const SHIPPING = {
   flatRate: 199, // Rs per order
   freeShippingThreshold: 3999, // free shipping at or above this subtotal; set to null to disable

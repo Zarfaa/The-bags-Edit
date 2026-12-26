@@ -330,3 +330,4 @@ main:focus { outline: none; }
 .offer-eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
 .offer-btn { background: #fff; color: var(--plum); }
 .offer-note { background: #fbeaf0; border: 1px dashed var(--plum); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.min-order { background: #fff6e5; border: 1px solid #e8c37a; border-radius: 10px; padding: 10px 14px; font-size: 14px; }

@@ -5,6 +5,7 @@ import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
 import { shippingFor } from '../lib/shipping'
 import { kindOf } from '../lib/discount'
+import { amountToMinimum } from '../lib/shipping'
 import { CITIES, normalizePkPhone, validateCheckout } from '../lib/validate'
 import { newOrderId, submitOrder } from '../lib/api'
 import { PAYMENTS } from '../config'
@@ -37,7 +38,7 @@ export default function Checkout() {
   useSeo({ ...noindexMeta('Checkout'), path: '/checkout' })
   const started = useRef(false)
   useEffect(() => {
-    if (!started.current && items.length) { started.current = true; trackInitiateCheckout(items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty })), payable) }
+    if (!started.current && items.length && !amountToMinimum(payable)) { started.current = true; trackInitiateCheckout(items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty })), payable) }
   }, [items.length]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Save what has been typed so an unfinished checkout can be followed up
@@ -51,7 +52,7 @@ export default function Checkout() {
     return () => clearTimeout(contactTimer.current)
   }, [f.name, f.phone, f.email, f.address, f.city, items.length, sending]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!items.length && !placed.current) return <Navigate to="/cart" replace />
+  if (!placed.current && (!items.length || amountToMinimum(payable) > 0)) return <Navigate to="/cart" replace />
 
   const shipping = shippingFor(payable)
   const total = payable + shipping

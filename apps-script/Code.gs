@@ -54,6 +54,8 @@ const CONFIG = {
   FREE_SHIPPING_ABOVE: 3999, // set to null to disable free shipping, applied after the bag + accessory discount
   BUNDLE_DISCOUNT_PERCENT: 10, // bag + accessory deal, keep in sync with BUNDLE_DISCOUNT in src/config.js (0 = off)
 
+  MIN_ORDER: 1000, // items total after discounts; keep in sync with MIN_ORDER in src/config.js
+
   // Year End Offer, keep in sync with OFFER and SALE in src/config.js
   OFFER_NAME: 'Year End Offer',
   OFFER_ENDS: '2027-01-05T23:59:59+05:00',
@@ -213,6 +215,7 @@ function validateOrder_(b) {
     else if (known[2] === it.price && known[0] !== it.price && !(it.kind === 'accessory' && known[1] !== 'accessory')) flags.push('SALE PRICE: ' + it.title + ' at Rs ' + it.price + '. Fine if your sale is live.');
     else if (known[0] !== it.price || (it.kind === 'accessory' && known[1] !== 'accessory')) flags.push('PRICE CHECK: ' + it.title + ' was sent as Rs ' + it.price + ', price list says Rs ' + known[0] + '.');
   });
+  if (payable < CONFIG.MIN_ORDER) flags.push('BELOW MINIMUM: items total Rs ' + payable + ', minimum is Rs ' + CONFIG.MIN_ORDER + '.');
   if (Number(b.total) !== total) flags.push('TOTAL MISMATCH: website said Rs ' + Number(b.total) + ', server calculated Rs ' + total + '. Check prices before confirming.');
 
   return {

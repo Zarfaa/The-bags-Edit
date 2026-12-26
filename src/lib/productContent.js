@@ -1,5 +1,5 @@
 // Copy and small calculations for the product page. Everything here comes from the store's real policies (config.js).
-import { DELIVERY, SHIPPING } from '../config'
+import { DELIVERY, SHIPPING, MIN_ORDER } from '../config'
 import { formatPrice } from './format'
 import specs from '../data/specs.json'
 
@@ -77,6 +77,7 @@ export function faqsFor(p) {
     ['Is Cash on Delivery available?', 'Yes, on every order across Pakistan. You can also pay by bank transfer, and we ship once your payment is confirmed.'],
     ['How long will delivery take?', `We process orders in ${DELIVERY.processingDays} business days and delivery takes ${DELIVERY.transitDays} business days after that.`],
     ['How much is shipping?', `A flat ${formatPrice(SHIPPING.flatRate)}${SHIPPING.freeShippingThreshold ? `, and free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.`],
+    ['Is there a minimum order?', `Yes, ${formatPrice(MIN_ORDER)} before delivery charges.`],
     ['Will it look exactly like the photos?', 'We show our bags as accurately as we can. Colours can look slightly different on different screens.'],
     ['Can I return or exchange my order?', 'Only if it arrives damaged, something is missing or we sent the wrong product, not if you simply do not like it or its quality. Send us photos on WhatsApp or email within 7 days, then choose the same product or a voucher of the same price.'],
   ]

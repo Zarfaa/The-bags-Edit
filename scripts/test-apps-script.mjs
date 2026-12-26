@@ -94,7 +94,7 @@ test('discount is recalculated on the server: a site that forgot it gets flagged
   assert.equal(e.rows[1][11], 3508); assert.match(e.rows[1][14], /TOTAL MISMATCH/)
 })
 test('accessories alone, bundles, or a bag alone get no discount', () => {
-  for (const items of [[acc], [bag], [bag, { ...acc, kind: 'bundle' }]]) {
+  for (const items of [[{ ...acc, qty: 3 }], [bag], [bag, { ...acc, kind: 'bundle' }]]) {
     const e = makeEnv(); const sub = items.reduce((n, i) => n + i.price * i.qty, 0)
     e.post(order({ items, subtotal: sub, shipping: sub >= 3999 ? 0 : 199, total: sub + (sub >= 3999 ? 0 : 199) })); assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][14], '')
   }
@@ -119,6 +119,13 @@ test('year end offer: 2 bags get 10% off, 3 get 15%, and it stops after the end 
   const e = makeEnv({ offerEnds: '2000-01-01T00:00:00Z' })
   e.post(order({ items: [{ ...bag, qty: 2 }], subtotal: 5198, shipping: 0, total: 5198 }))
   assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][14], '')
+})
+test('an order under Rs 1,000 is flagged; one at or above is not', () => {
+  for (const [qty, flagged] of [[1, true], [3, false]]) {
+    const e = makeEnv(); const sub = 395 * qty
+    e.post(order({ items: [{ ...acc, qty }], subtotal: sub, shipping: 199, total: sub + 199 }))
+    assert.equal(/BELOW MINIMUM/.test(e.rows[1][14]), flagged)
+  }
 })
 test('no customer email: only owner is emailed', () => {
   const e = makeEnv(); e.post(order({ customer: { ...order().customer, email: '' } })); assert.equal(e.mails.length, 1)
