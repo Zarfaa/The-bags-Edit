@@ -77,7 +77,7 @@ export default function Home() {
               <Link key={c.handle} to={`/collections/${c.handle}`} className="cat">
                 <div className="cat-media">
                   <span className="cat-word" aria-hidden="true">{c.word}</span>
-                  {rep && <ProductImage product={rep} />}
+                  <img src={`/images/categories/${c.handle}.webp`} alt={rep ? rep.images[0].alt : c.title} loading="lazy" decoding="async" />
                 </div>
                 <span>{c.title}</span>
               </Link>
