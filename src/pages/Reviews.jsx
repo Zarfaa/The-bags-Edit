@@ -2,17 +2,17 @@ import { useEffect, useMemo, useState } from 'react'
 import ReviewForm from '../components/ReviewForm'
 import ReviewGrid from '../components/ReviewGrid'
 import { Summary } from '../components/ReviewCarousel'
-import { fetchReviews } from '../lib/reviews'
+import { fetchReviews, savedReviews } from '../lib/reviews'
 import { useSeo } from '../lib/useSeo'
 import { staticMeta } from '../lib/seo'
 
 export default function Reviews() {
-  const [reviews, setReviews] = useState(null)
+  const [reviews, setReviews] = useState(savedReviews)
   const [product, setProduct] = useState('all')
   const [photosOnly, setPhotosOnly] = useState(false)
   useSeo(staticMeta('reviews'))
   useEffect(() => { fetchReviews().then(setReviews) }, [])
-  const list = reviews || []
+  const list = reviews
 
   const products = useMemo(() => {
     const m = new Map()
@@ -26,7 +26,7 @@ export default function Reviews() {
       <section className="container section reviews-page">
         <h1 className="page-title center">Customer Reviews</h1>
         <p className="lead center">Real words and real photos from women across Pakistan who carry our bags every day.</p>
-        {reviews === null ? <p className="muted center">Loading reviews…</p> : <Summary reviews={list} />}
+        <Summary reviews={list} />
 
         {list.length > 0 && (
           <div className="rfilters" role="group" aria-label="Filter reviews">
@@ -39,7 +39,7 @@ export default function Reviews() {
             <span className="muted small" aria-live="polite">{shown.length} review{shown.length === 1 ? '' : 's'}</span>
           </div>
         )}
-        {reviews !== null && <ReviewGrid key={product + photosOnly} reviews={shown} />}
+        <ReviewGrid key={product + photosOnly} reviews={shown} />
       </section>
 
       <section className="container section" aria-label="Write a review">

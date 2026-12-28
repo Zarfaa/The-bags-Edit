@@ -7,13 +7,17 @@ import imported from '../data/reviews.json'
 const URL = import.meta.env.VITE_ORDERS_API_URL
 export const reviewsEnabled = !!URL
 
+const merge = (live) => {
+  const seen = new Set()
+  return [...live.map((r) => ({ ...r, productId: currentHandle(r.productId) })), ...imported].filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+}
+
+/** The reviews shipped with the site: shown at once, while the Google Sheet ones load. */
+export const savedReviews = merge([])
+
 let cache = null
 export function fetchReviews({ force = false } = {}) {
   if (cache && !force) return cache
-  const merge = (live) => {
-    const seen = new Set()
-    return [...live.map((r) => ({ ...r, productId: currentHandle(r.productId) })), ...imported].filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
-  }
   if (!URL) { cache = Promise.resolve(merge([])); return cache }
   cache = fetch(`${URL}?action=reviews`)
     .then((r) => r.json())

@@ -48,7 +48,7 @@ export function benefitsFor(p) {
   const mat = s.material || p.material
   if (mat && rows.length < 3) rows.push(mat.replace(/^✓\s*/, ''))
   rows.push(`Cash on Delivery, delivered in ${DELIVERY.transitDays} business days`)
-  if (rows.length < 4) rows.push('Exchange only if damaged, wrong or missing')
+  if (rows.length < 4) rows.push('7-day exchange')
   return rows.slice(0, 4)
 }
 
@@ -79,6 +79,7 @@ export function faqsFor(p) {
     ['How much is shipping?', `A flat ${formatPrice(SHIPPING.flatRate)}${SHIPPING.freeShippingThreshold ? `, and free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.`],
     ['Is there a minimum order?', `Yes, ${formatPrice(MIN_ORDER)} before delivery charges.`],
     ['Will it look exactly like the photos?', 'We show our bags as accurately as we can. Colours can look slightly different on different screens.'],
-    ['Can I return or exchange my order?', 'Only if it arrives damaged, something is missing or we sent the wrong product, not if you simply do not like it or its quality. Send us photos on WhatsApp or email within 7 days, then choose the same product or a voucher of the same price.'],
+    ['Can I return or exchange my order?', 'Yes, you can ask for an exchange within 7 days of delivery. The item must be unused and in its original packaging. If you changed your mind, you pay the courier charges. No cash refunds.'],
+    ['Can I check the parcel before paying?', 'Yes. With Cash on Delivery you can open the parcel and check it before you pay.'],
   ]
 }

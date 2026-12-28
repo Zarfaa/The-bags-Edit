@@ -11,6 +11,7 @@ export function CartProvider({ children }) {
   const [lines, setLines] = useState(() => {
     try { return (JSON.parse(localStorage.getItem(KEY)) || []).map((l) => ({ ...l, handle: currentHandle(l.handle) })) } catch { return [] }
   })
+  const [drawerOpen, setDrawerOpen] = useState(false)
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(lines)) }, [lines])
 
   // Save the cart for the abandoned-cart list, only when it actually changes (not on every page load)
@@ -40,19 +41,23 @@ export function CartProvider({ children }) {
       discount,
       discountLabel: dealLabel(priced),
       payable: subtotal - discount, // what shipping rules and the total use
-      add: (handle, qty = 1) =>
+      drawerOpen,
+      closeDrawer: () => setDrawerOpen(false),
+      add: (handle, qty = 1) => {
+        setDrawerOpen(true)
         setLines((cur) => {
           const found = cur.find((l) => l.handle === handle)
           return found
             ? cur.map((l) => (l.handle === handle ? { ...l, qty: l.qty + qty } : l))
             : [...cur, { handle, qty }]
-        }),
+        })
+      },
       setQty: (handle, qty) =>
         setLines((cur) => cur.map((l) => (l.handle === handle ? { ...l, qty: Math.max(1, qty) } : l))),
       remove: (handle) => setLines((cur) => cur.filter((l) => l.handle !== handle)),
       clear: () => setLines([]),
     }
-  }, [lines])
+  }, [lines, drawerOpen])
 
   return <CartContext.Provider value={api}>{children}</CartContext.Provider>
 }

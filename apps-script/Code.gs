@@ -51,7 +51,7 @@ const CONFIG = {
 
   // Keep in sync with src/config.js on the website
   FLAT_SHIPPING: 199,
-  FREE_SHIPPING_ABOVE: 3999, // set to null to disable free shipping, applied after the bag + accessory discount
+  FREE_SHIPPING_ABOVE: 3499, // set to null to disable free shipping, applied after the bag + accessory discount
   BUNDLE_DISCOUNT_PERCENT: 10, // bag + accessory deal, keep in sync with BUNDLE_DISCOUNT in src/config.js (0 = off)
 
   MIN_ORDER: 1000, // items total after discounts; keep in sync with MIN_ORDER in src/config.js
@@ -62,6 +62,7 @@ const CONFIG = {
   OFFER_TWO_PERCENT: 10,
   OFFER_THREE_PERCENT: 15,
 
+  REVIEW_URL: 'https://thebagsedit.shop/reviews#write-review',
   SITE_URL: 'https://the-bags-edit.vercel.app', // product photos and links in customer emails
   WHATSAPP: '923464174164', // same number as src/config.js, country code, no '+'
   SEND_CUSTOMER_EMAIL: true,
@@ -385,8 +386,25 @@ const CART_HEADERS = ['Cart ID', 'Visitor ID', 'Created (PKT)', 'Last activity (
 
 /** Runs when you open the spreadsheet: adds the menu and rebuilds the Dashboard. */
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Store dashboard').addItem('Refresh now', 'refreshDashboard').addToUi();
+  SpreadsheetApp.getUi().createMenu('Store dashboard').addItem('Refresh now', 'refreshDashboard').addItem('Build review request links', 'buildReviewRequests').addToUi();
   refreshDashboard();
+}
+
+/** Lists every Delivered order with a ready-to-send WhatsApp review request. Nothing is sent until you tap a link and press send. */
+function buildReviewRequests() {
+  const delivered = rows_(getOrdersSheet_(), HEADERS.length).filter(function (r) { return r[13] === 'Delivered'; });
+  const out = [['Order ID', 'Name', 'Phone', 'Items', 'Send on WhatsApp']];
+  delivered.forEach(function (r) {
+    const phone = normalizePhone_(String(r[3] || '').replace(/^'/, ''));
+    if (!phone) return;
+    const first = String(r[2] || '').split(' ')[0];
+    const text = 'Hi ' + first + '! It is The Bags Edit. Hope you are enjoying your order ' + r[0] + '. Could you leave us a short review with a photo? ' + CONFIG.REVIEW_URL;
+    out.push([r[0], safe_(r[2]), "'" + phone, safe_(r[8]), 'https://wa.me/' + toIntlPhone_(phone) + '?text=' + encodeURIComponent(text)]);
+  });
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Review Requests') || ss.insertSheet('Review Requests');
+  sheet.clear();
+  sheet.getRange(1, 1, out.length, 5).setValues(out);
 }
 
 function handleTrack_(b) {

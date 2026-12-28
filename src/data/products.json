@@ -3,10 +3,10 @@
     "id": "office-to-weekend-bundle",
     "handle": "office-to-weekend-bundle",
     "title": "Office to Weekend Bundle",
-    "description": "<p><strong>One for the desk. One for the weekend.</strong></p><p>Get the <strong>Beige Windsor Leather Tote</strong> and the <strong>Beige Canvas Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Beige Windsor Leather Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
+    "description": "<p><strong>One for the desk. One for the weekend.</strong></p><p>Get the <strong>Beige Windsor Tote</strong> and the <strong>Beige Canvas Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Beige Windsor Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
     "material": "",
     "price": 4799,
-    "compareAtPrice": 6728,
+    "compareAtPrice": 5698,
     "collections": [
       "bundles"
     ],
@@ -22,7 +22,7 @@
     "images": [
       {
         "src": "/images/office-to-weekend-bundle/bundle-v2.webp",
-        "alt": "Beige Windsor Leather Tote and Beige Canvas Bag, sold together"
+        "alt": "Beige Windsor Tote and Beige Canvas Bag, sold together"
       },
       {
         "src": "/images/beige-windsor-leather-tote/1.png",
@@ -38,16 +38,20 @@
         "sku": null,
         "name": null,
         "price": 4799,
-        "compareAtPrice": 6728,
+        "compareAtPrice": 5698,
         "inStock": true,
         "qty": null
       }
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Beige Windsor Leather Tote + Beige Canvas Bag together for less than buying separately. Cash on Delivery across Pakistan.",
+    "seoDescription": "Beige Windsor Tote + Beige Canvas Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4399
+    "salePrice": 4399,
+    "includes": [
+      "beige-windsor-leather-tote",
+      "beige-canvas-bag"
+    ]
   },
   {
     "id": "work-to-evening-bundle",
@@ -56,7 +60,7 @@
     "description": "<p><strong>A spacious work tote and a structured croc-textured bag.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Black Croc Leather Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Black Croc Leather Bag</li>\n</ul>",
     "material": "",
     "price": 4899,
-    "compareAtPrice": 7118,
+    "compareAtPrice": 6018,
     "collections": [
       "bundles"
     ],
@@ -88,7 +92,7 @@
         "sku": null,
         "name": null,
         "price": 4899,
-        "compareAtPrice": 7118,
+        "compareAtPrice": 6018,
         "inStock": true,
         "qty": null
       }
@@ -97,7 +101,11 @@
     "seoTitle": "",
     "seoDescription": "Brown Aira Tote Bag + Black Croc Leather Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4499
+    "salePrice": 4499,
+    "includes": [
+      "brown-aira-tote-bag",
+      "black-croc-leather-bag"
+    ]
   },
   {
     "id": "day-night-bundle",
@@ -106,7 +114,7 @@
     "description": "<p><strong>A roomy tote for the day, a crossbody for the evening.</strong></p><p>Get the <strong>Cyme Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Cyme Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
     "price": 4999,
-    "compareAtPrice": 7548,
+    "compareAtPrice": 6388,
     "collections": [
       "bundles"
     ],
@@ -138,7 +146,7 @@
         "sku": null,
         "name": null,
         "price": 4999,
-        "compareAtPrice": 7548,
+        "compareAtPrice": 6388,
         "inStock": true,
         "qty": null
       }
@@ -147,7 +155,11 @@
     "seoTitle": "",
     "seoDescription": "Cyme Tote + Brown Nora Crossbody Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4699
+    "salePrice": 4699,
+    "includes": [
+      "cyme-tote",
+      "brown-nora-crossbody-bag"
+    ]
   },
   {
     "id": "bag-charm-bundle",
@@ -456,7 +468,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Cyme Tote Bag in Pakistan. Stylish everyday tote for work & university. Cash on Delivery available, free shipping over Rs. 3,999.",
+    "seoDescription": "Cyme Tote Bag in Pakistan. Stylish everyday tote for work & university. Cash on Delivery available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 3099
   },
@@ -513,7 +525,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Compact brown crossbody bag, hands-free & stylish for daily essentials. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Compact brown crossbody bag, hands-free & stylish for daily essentials. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2429
   },
@@ -561,7 +573,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Bright yellow faux leather tote with adjustable strap, single compartment. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Bright yellow faux leather tote with adjustable strap, single compartment. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2499
   },
@@ -613,7 +625,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Warm tan shoulder bag for day outs & casual outings, goes with every outfit. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Warm tan shoulder bag for day outs & casual outings, goes with every outfit. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2429
   },
@@ -672,7 +684,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Structured beige tote for work, college & everything in between. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Structured beige tote for work, college & everything in between. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2649
   },
@@ -717,7 +729,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Durable black canvas tote with PU trim, perfect for work & college. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Durable black canvas tote with PU trim, perfect for work & college. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2359
   },
@@ -758,7 +770,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Durable brown canvas tote with PU trim, perfect for daily essentials. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Durable brown canvas tote with PU trim, perfect for daily essentials. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2359
   },
@@ -808,7 +820,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Versatile gray shoulder bag, spacious main compartment & adjustable strap. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Versatile gray shoulder bag, spacious main compartment & adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2219
   },
@@ -858,7 +870,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Statement red shoulder bag, high-grade leather with adjustable strap. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Statement red shoulder bag, high-grade leather with adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2219
   },
@@ -908,7 +920,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Everyday olive green shoulder bag with adjustable strap, high-grade leather. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Everyday olive green shoulder bag with adjustable strap, high-grade leather. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2219
   },
@@ -959,16 +971,16 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "High-grade leather shoulder bag with adjustable strap & spacious compartment. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "High-grade leather shoulder bag with adjustable strap & spacious compartment. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2219
   },
   {
     "id": "beige-windsor-leather-tote",
     "handle": "beige-windsor-leather-tote",
-    "title": "Beige Windsor Leather Tote",
-    "description": "<p><strong>Windsor Leather Tote</strong> in beige is the bag you'll reach for every single day. Timeless, clean and effortlessly professional.</p>\n<ul></ul>",
-    "material": "✓ Genuine Leather",
+    "title": "Beige Windsor Tote",
+    "description": "<p><strong>Windsor Tote</strong> in beige is the bag you'll reach for every single day. Timeless, clean and effortlessly professional.</p>\n<ul></ul>",
+    "material": "✓ PU (faux leather)",
     "price": 2969,
     "compareAtPrice": 3509,
     "collections": [
@@ -990,7 +1002,7 @@
       },
       {
         "src": "/images/beige-windsor-leather-tote/2.webp",
-        "alt": "Beige Windsor Leather Tote"
+        "alt": "Beige Windsor Tote"
       },
       {
         "src": "/images/beige-windsor-leather-tote/3.webp",
@@ -1013,7 +1025,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Timeless beige leather tote for office & everyday functionality. Premium finish. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Timeless beige faux leather tote for office & everyday functionality. Premium finish. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2579
   },
@@ -1061,7 +1073,7 @@
     ],
     "inStock": false,
     "seoTitle": "",
-    "seoDescription": "Warm brown croc-textured leather handbag, sophisticated & practical. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Warm brown croc-textured leather handbag, sophisticated & practical. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2569
   },
@@ -1101,7 +1113,7 @@
     ],
     "inStock": true,
     "seoTitle": "Black Croc Leather Bag – Women's Structured Handbag",
-    "seoDescription": "Bold black croc-textured handbag with luxurious look. Structured & affordable. COD available, free shipping over Rs.3999",
+    "seoDescription": "Bold black croc-textured handbag with luxurious look. Structured & affordable. COD available, free shipping over Rs. 3,499",
     "liveOverride": false,
     "salePrice": 2569
   },
@@ -1157,16 +1169,16 @@
     ],
     "inStock": true,
     "seoTitle": "Red Nora Crossbody Bag – Women's Hands-Free Bag",
-    "seoDescription": "Compact red crossbody bag with adjustable strap for everyday essentials. COD available, free shipping over Rs.3,999",
+    "seoDescription": "Compact red crossbody bag with adjustable strap for everyday essentials. COD available, free shipping over Rs. 3,499",
     "liveOverride": false,
     "salePrice": 2429
   },
   {
     "id": "brown-windsor-leather-tote",
     "handle": "brown-windsor-leather-tote",
-    "title": "Brown Windsor Leather Tote",
-    "description": "<p>A premium leather tote for the modern Pakistani woman. Sophisticated, structured and spacious enough for a full workday.</p>",
-    "material": "✓ Genuine Leather",
+    "title": "Brown Windsor Tote",
+    "description": "<p>A premium faux leather tote for the modern Pakistani woman. Sophisticated, structured and spacious enough for a full workday.</p>",
+    "material": "✓ PU (faux leather)",
     "price": 2969,
     "compareAtPrice": 3509,
     "collections": [
@@ -1199,7 +1211,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Structured brown leather tote for office & meetings. Premium feel, spacious interior. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Structured brown faux leather tote for office & meetings. Premium feel, spacious interior. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2579
   },
@@ -1259,7 +1271,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Sophisticated brown tote for work & everyday carry. Premium craftsmanship, roomy design. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Sophisticated brown tote for work & everyday carry. Premium craftsmanship, roomy design. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2649
   },
@@ -1319,7 +1331,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Lightweight black shoulder bag for daily use. Spacious, stylish & comfortable to carry. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Lightweight black shoulder bag for daily use. Spacious, stylish & comfortable to carry. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2429
   },
@@ -1360,7 +1372,7 @@
     ],
     "inStock": false,
     "seoTitle": "",
-    "seoDescription": "Bold green croc-textured leather handbag with gold hardware. Structured, stylish & durable. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Bold green croc-textured leather handbag with gold hardware. Structured, stylish & durable. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2569
   },
@@ -1415,7 +1427,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Beige canvas tote for work, college & daily essentials, with a long adjustable strap. COD available, free shipping over Rs.3,999.",
+    "seoDescription": "Beige canvas tote for work, college & daily essentials, with a long adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2359
   }

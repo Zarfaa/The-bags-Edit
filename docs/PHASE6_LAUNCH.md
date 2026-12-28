@@ -35,7 +35,7 @@ Every push to `main` on GitHub now redeploys automatically.
 On the `*.vercel.app` link, **on your own phone** (Android Chrome or iPhone Safari), ideally on mobile data:
 
 - [ ] Home, Shop and a product page load quickly; photos appear; the menu works.
-- [ ] Add 2 bags to the cart, check the total and the free-shipping message (free above Rs 3,999).
+- [ ] Add 2 bags to the cart, check the total and the free-shipping message (free above Rs 3,499).
 - [ ] Place a **Cash on Delivery** test order with your own phone number. Result: success page with an order number **and** an email to thebagsedit0@gmail.com **and** a new row in the Google Sheet "Orders" tab. Check the Gmail Spam folder too and mark it "Not spam" if it landed there.
 - [ ] Place a **Bank transfer** test order. The success page should show your bank details.
 - [ ] Post a **test review with a photo** (take a photo with the phone camera). Result: a row in the "Reviews" tab with an Approved checkbox unticked and a photo link. Tick Approved, wait about 2 minutes, refresh the product page: the review and photo appear.

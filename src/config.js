@@ -37,7 +37,7 @@ export const MIN_ORDER = 1000
 
 export const SHIPPING = {
   flatRate: 199, // Rs per order
-  freeShippingThreshold: 3999, // free shipping at or above this subtotal; set to null to disable
+  freeShippingThreshold: 3499, // free shipping at or above this subtotal; set to null to disable
 }
 
 // Bag + accessory discount: buy at least one bag and one accessory together and every accessory gets this % off.
@@ -46,7 +46,7 @@ export const BUNDLE_DISCOUNT = { percent: 10 }
 
 // Payment methods offered at checkout (Phase 2)
 export const PAYMENTS = [
-  { id: 'cod', label: 'Cash on Delivery', hint: 'Pay in cash when your order arrives.' },
+  { id: 'cod', label: 'Cash on Delivery', hint: 'Open your parcel, check it, then pay in cash.' },
   { id: 'bank', label: 'Bank Transfer', hint: 'Transfer now and send us the screenshot. We ship once payment is confirmed.' },
 ]
 

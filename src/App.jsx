@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Header from './components/Header'
+import CartDrawer from './components/CartDrawer'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
@@ -44,8 +45,11 @@ function VisitTracker() {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    target ? target.scrollIntoView() : window.scrollTo(0, 0)
+  }, [pathname, hash])
   // One page view per navigation. The timeout lets the page set its own title first.
   useEffect(() => { const t = setTimeout(() => trackPageView(pathname), 60); return () => clearTimeout(t) }, [pathname])
   return null
@@ -76,6 +80,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <CartDrawer />
     </>
   )
 }

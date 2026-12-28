@@ -143,7 +143,7 @@ export default function Checkout() {
           </dl>
           {failed && <p className="err banner" role="alert">{failed}</p>}
           <button className="btn btn-plum full" type="submit" disabled={sending}>{sending ? 'Placing order…' : `Place order · ${formatPrice(total)}`}</button>
-          <p className="muted small center">{payment === 'cod' ? 'You pay in cash on delivery.' : 'Bank details are shown after you place the order.'}</p>
+          <p className="muted small center">{payment === 'cod' ? 'Open your parcel and check it, then pay in cash. 7-day exchange.' : 'Bank details are shown after you place the order.'}</p>
           <p className="center"><Link to="/cart" className="link-arrow">← Back to cart</Link></p>
         </aside>
       </form>

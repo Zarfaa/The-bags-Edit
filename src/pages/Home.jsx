@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { fetchReviews } from '../lib/reviews'
+import { fetchReviews, savedReviews } from '../lib/reviews'
 import { thumb } from '../lib/photos'
 import ProductShot from '../components/ProductShot'
 import { useSeo } from '../lib/useSeo'
 import { homeMeta } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
+import { bundleSaving } from '../lib/bundles'
+import { formatPrice } from '../lib/format'
 import ProductCard from '../components/ProductCard'
 import ProductImage from '../components/ProductImage'
 import { bestSellers, getProduct, inCollection, products } from '../lib/products'
@@ -19,7 +21,7 @@ const REVIEWS = [
 
 export default function Home() {
   useSeo(homeMeta(SITE_URL))
-  const [live, setLive] = useState([])
+  const [live, setLive] = useState(savedReviews)
   useEffect(() => { fetchReviews().then(setLive) }, [])
   // three reviews for the home page: photo reviews first, one per product, comments long enough to say something
   const pickable = live.filter((r) => r.comment.length >= 40)
@@ -28,7 +30,8 @@ export default function Home() {
   const shown = (byPhoto.length
     ? byPhoto.filter((r) => !seenProducts.has(r.productId) && seenProducts.add(r.productId)).slice(0, 3).map((r) => ({ key: r.id, name: r.name, city: 'Customer', product: r.product, text: r.comment, photo: r.photos[0], handle: r.productId, rating: r.rating }))
     : REVIEWS.map((r) => ({ key: r.name + r.text, ...r, rating: 5 })))
-  const hero = getProduct('beige-canvas-bag') || products[0]
+  const hero = getProduct('office-to-weekend-bundle') || products[0]
+  const heroSave = bundleSaving(hero)?.save
   const bundles = inCollection('bundles').filter((p) => p.images.length).slice(0, 3)
   const best = bestSellers().filter((p) => !p.collections.includes('bundles')).slice(0, 8)
   const cats = COLLECTIONS.filter((c) => c.word && c.handle !== 'bundles')
@@ -38,19 +41,19 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">New arrivals</p>
+            <p className="eyebrow">Bundle offers · 2 bags, one price</p>
             <h1>Carry <em>beautifully.</em><br />Stay organised.</h1>
             <p className="lead">Thoughtfully designed bags for university girls &amp; working women: stylish, functional, and made for your everyday.</p>
             <div className="hero-actions">
-              <Link to="/shop" className="btn btn-plum">Shop Now</Link>
-              <Link to="/collections/tote-bags" className="link-arrow">View Collection →</Link>
+              <Link to="/collections/bundles" className="btn btn-plum">Shop Bundles</Link>
+              <Link to="/shop" className="link-arrow">All bags →</Link>
             </div>
           </div>
           <Link to={`/products/${hero.handle}`} className="hero-card" aria-label={`View ${hero.title}`}>
-            <span className="cod-pill">● Cash on Delivery</span>
+            <span className="cod-pill">● Open before you pay</span>
             <div className="hero-img"><ProductImage product={hero} eager /></div>
-            <p>{hero.title}</p>
-            <small>SHOP NOW</small>
+            <p>{hero.title} · {formatPrice(hero.price)}</p>
+            <small>{heroSave > 0 ? `SAVE ${formatPrice(heroSave).toUpperCase()} · FREE DELIVERY` : 'SHOP NOW'}</small>
           </Link>
         </div>
       </section>

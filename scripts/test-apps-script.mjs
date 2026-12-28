@@ -96,7 +96,7 @@ test('discount is recalculated on the server: a site that forgot it gets flagged
 test('accessories alone, bundles, or a bag alone get no discount', () => {
   for (const items of [[{ ...acc, qty: 3 }], [bag], [bag, { ...acc, kind: 'bundle' }]]) {
     const e = makeEnv(); const sub = items.reduce((n, i) => n + i.price * i.qty, 0)
-    e.post(order({ items, subtotal: sub, shipping: sub >= 3999 ? 0 : 199, total: sub + (sub >= 3999 ? 0 : 199) })); assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][14], '')
+    e.post(order({ items, subtotal: sub, shipping: sub >= 3499 ? 0 : 199, total: sub + (sub >= 3499 ? 0 : 199) })); assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][14], '')
   }
 })
 test('missing or unknown item kind never earns a discount', () => {
@@ -104,14 +104,14 @@ test('missing or unknown item kind never earns a discount', () => {
   assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][11], 3588)
 })
 test('free shipping is judged after the discount', () => {
-  const big = { handle: 'x', title: 'Bag', price: 3700, qty: 1, kind: 'bag' }, a = { ...acc, price: 400, qty: 1 }
-  const e = makeEnv(); e.post(order({ items: [big, a], subtotal: 4100, discount: 40, shipping: 0, total: 4060 })); assert.equal(e.rows[1][10], 0)
-  const e2 = makeEnv(); e2.post(order({ items: [{ ...big, price: 3650 }, { ...a, price: 400 }], subtotal: 4050, discount: 40, shipping: 0, total: 4010 })); assert.equal(e2.rows[1][11], 4010)
-  const e3 = makeEnv(); e3.post(order({ items: [{ ...big, price: 3620 }, { ...a, price: 400 }], subtotal: 4020, discount: 40, shipping: 199, total: 4179 })); assert.equal(e3.rows[1][10], 199); assert.doesNotMatch(e3.rows[1][14], /TOTAL MISMATCH/)
+  const big = { handle: 'x', title: 'Bag', price: 3200, qty: 1, kind: 'bag' }, a = { ...acc, price: 400, qty: 1 }
+  const e = makeEnv(); e.post(order({ items: [big, a], subtotal: 3600, discount: 40, shipping: 0, total: 3560 })); assert.equal(e.rows[1][10], 0)
+  const e2 = makeEnv(); e2.post(order({ items: [{ ...big, price: 3150 }, { ...a, price: 400 }], subtotal: 3550, discount: 40, shipping: 0, total: 3510 })); assert.equal(e2.rows[1][11], 3510)
+  const e3 = makeEnv(); e3.post(order({ items: [{ ...big, price: 3120 }, { ...a, price: 400 }], subtotal: 3520, discount: 40, shipping: 199, total: 3679 })); assert.equal(e3.rows[1][10], 199); assert.doesNotMatch(e3.rows[1][14], /TOTAL MISMATCH/)
 })
 test('year end offer: 2 bags get 10% off, 3 get 15%, and it stops after the end date', () => {
   for (const [qty, off] of [[1, 0], [2, 520], [3, 1170]]) {
-    const e = makeEnv(); const sub = 2599 * qty, ship = sub - off >= 3999 ? 0 : 199
+    const e = makeEnv(); const sub = 2599 * qty, ship = sub - off >= 3499 ? 0 : 199
     e.post(order({ items: [{ ...bag, qty }], subtotal: sub, discount: off, shipping: ship, total: sub - off + ship }))
     assert.equal(e.rows[1][16], off); assert.equal(e.rows[1][14], '')
     if (off) assert.match(e.mails[0].body, /Year End Offer: -Rs/)
@@ -155,9 +155,15 @@ test('server recomputes totals; tampered total is flagged', () => {
   const e = makeEnv(); e.post(order({ total: 1 }))
   assert.equal(e.rows[1][11], 2798); assert.match(e.rows[1][14], /TOTAL MISMATCH/); assert.match(e.mails[0].body, /WARNING/)
 })
-test('free shipping at or above Rs 3,999', () => {
-  const e = makeEnv(); e.post(order({ items: [{ handle: 'x', title: 'X', price: 2000, qty: 2 }], total: 4000 }))
-  assert.equal(e.rows[1][10], 0); assert.equal(e.rows[1][11], 4000)
+test('free shipping at or above Rs 3,499', () => {
+  const e = makeEnv(); e.post(order({ items: [{ handle: 'x', title: 'X', price: 1750, qty: 2 }], total: 3500 }))
+  assert.equal(e.rows[1][10], 0); assert.equal(e.rows[1][11], 3500)
+})
+test('review request links list delivered orders only', () => {
+  const e = makeEnv(); e.post(order()); e.post(order({ customer: { ...order().customer, phone: '03111234567' } }))
+  e.rows[1][13] = 'Delivered'; e.ctx.buildReviewRequests()
+  const list = e.sheets['Review Requests'].rows
+  assert.equal(list.length, 2); assert.match(list[1][4], /^https:\/\/wa\.me\/923001234567\?text=Hi%20Ayesha/)
 })
 test('bank transfer order is labelled and owner told to wait for payment', () => {
   const e = makeEnv(); e.post(order({ paymentMethod: 'bank' }))

@@ -9,7 +9,7 @@ const email = <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
 export const POLICIES = {
   shipping: {
     title: 'Shipping Policy',
-    updated: 'December 22, 2026',
+    updated: 'December 28, 2026',
     body: (
       <>
         <p>At {STORE.name}, we strive to deliver your order safely and on time.</p>
@@ -21,7 +21,7 @@ export const POLICIES = {
         <h2>Coverage</h2>
         <p>We ship to all cities and towns across Pakistan, including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar and Quetta.</p>
         <h2>Payment on delivery</h2>
-        <p>Cash on Delivery is available on all orders. If you choose bank transfer, we dispatch your order once your payment is confirmed.</p>
+        <p>Cash on Delivery is available on all orders, and you can open your parcel and check it before you pay. If you choose bank transfer, we dispatch your order once your payment is confirmed.</p>
         <h2>Order tracking</h2>
         <p>Once your order is dispatched, you will receive a tracking number via WhatsApp or email.</p>
         <h2>Please check your details</h2>
@@ -32,24 +32,17 @@ export const POLICIES = {
   },
   returns: {
     title: 'Returns and Exchange Policy',
-    updated: 'December 26, 2026',
+    updated: 'December 28, 2026',
     body: (
       <>
-        <p>Returns and exchanges are possible <strong>only</strong> if:</p>
-        <ul>
-          <li>the product arrives damaged,</li>
-          <li>something is missing from your order, or</li>
-          <li>we sent you the wrong product.</li>
-        </ul>
-        <p><strong>We do not accept returns or exchanges if you simply do not like the product, its colour, style or quality, or if you change your mind.</strong> We do not offer cash refunds for returns.</p>
-        <h2>What you get</h2>
-        <p>If your case is one of the three above, you choose one of these:</p>
-        <ul>
-          <li>the same product again (or the missing item), or</li>
-          <li>a voucher of the same price.</li>
-        </ul>
+        <p>You can ask for an exchange within <strong>7 days</strong> of delivery. The product must be unused and in its original packaging.</p>
+        <h2>Damaged, wrong or missing items</h2>
+        <p>If your order arrives damaged, something is missing, or we sent the wrong product, choose the same product again (or the missing item), or a voucher of the same price.</p>
+        <h2>Changed your mind?</h2>
+        <p>You can exchange for another colour or product (paying any difference in price), or take a voucher of the same price. <strong>You pay the courier charges.</strong></p>
+        <p>We do not offer cash refunds for returns.</p>
         <h2>How to request it</h2>
-        <p>Within <strong>7 days</strong> of delivery, send us your order number and photos of what you received on WhatsApp or at {email}. The product must be unused and in its original packaging.</p>
+        <p>Send us your order number and photos of what you received on WhatsApp or at {email}.</p>
       </>
     ),
   },
@@ -103,7 +96,7 @@ export const POLICIES = {
   },
   terms: {
     title: 'Terms of Service',
-    updated: 'December 22, 2026',
+    updated: 'December 28, 2026',
     body: (
       <>
         <p>By using this website and placing an order, you agree to these terms. {STORE.name} is the seller.</p>
@@ -114,7 +107,7 @@ export const POLICIES = {
         <h2>Delivery</h2>
         <p>Delivery is described in our <Link to="/policies/shipping">Shipping Policy</Link>. Delivery times are estimates, not guarantees.</p>
         <h2>Returns and exchanges</h2>
-        <p>Returns and exchanges are only possible for a damaged, wrong or incomplete order, as set out in our <Link to="/policies/returns">Returns and Exchange Policy</Link>.</p>
+        <p>You can ask for an exchange within 7 days of delivery, as set out in our <Link to="/policies/returns">Returns and Exchange Policy</Link>.</p>
         <h2>Product information</h2>
         <p>We try to show our bags as accurately as possible. Colours can look slightly different on different screens, and sizes may vary a little because items are made by hand or in batches.</p>
         <h2>Customer reviews and photos</h2>

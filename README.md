@@ -21,7 +21,7 @@ npm run dev
 
 ## Settings
 
-Shipping (flat Rs 199, free above Rs 3,999), payment methods, WhatsApp number and social links live in `src/config.js`.
+Shipping (flat Rs 199, free above Rs 3,499), payment methods, WhatsApp number and social links live in `src/config.js`.
 
 ## Status
 
