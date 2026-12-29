@@ -57,7 +57,7 @@
     "id": "work-to-evening-bundle",
     "handle": "work-to-evening-bundle",
     "title": "Work to Evening Bundle",
-    "description": "<p><strong>A spacious work tote and a structured croc-textured bag.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Black Croc Leather Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Black Croc Leather Bag</li>\n</ul>",
+    "description": "<p><strong>A spacious work tote and a structured croc-textured bag.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Black Croc Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Black Croc Bag</li>\n</ul>",
     "material": "",
     "price": 4899,
     "compareAtPrice": 6018,
@@ -76,7 +76,7 @@
     "images": [
       {
         "src": "/images/work-to-evening-bundle/bundle-v2.webp",
-        "alt": "Brown Aira Tote Bag and Black Croc Leather Bag, sold together"
+        "alt": "Brown Aira Tote Bag and Black Croc Bag, sold together"
       },
       {
         "src": "/images/brown-aira-tote-bag/1.webp",
@@ -99,7 +99,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Brown Aira Tote Bag + Black Croc Leather Bag together for less than buying separately. Cash on Delivery across Pakistan.",
+    "seoDescription": "Brown Aira Tote Bag + Black Croc Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
     "salePrice": 4499,
     "includes": [
@@ -1032,9 +1032,9 @@
   {
     "id": "brown-croc-leather-bag",
     "handle": "brown-croc-leather-bag",
-    "title": "Brown Croc Leather Bag",
-    "description": "<p><strong>Brown Croc Leather Bag</strong> gives warm tones, luxurious texture, everyday elegance. The perfect blend of sophistication and practicality.</p>",
-    "material": "✓ Croc-textured PU (faux leather)",
+    "title": "Brown Croc Bag",
+    "description": "<p><strong>Brown Croc Bag</strong> has a rich croc texture with the look of leather, in a warm brown for everyday elegance. The perfect blend of sophistication and practicality.</p>",
+    "material": "✓ Croc-textured, leather-look PU (faux leather)",
     "price": 2959,
     "compareAtPrice": 3499,
     "collections": [
@@ -1073,16 +1073,16 @@
     ],
     "inStock": false,
     "seoTitle": "",
-    "seoDescription": "Warm brown croc-textured faux leather handbag, sophisticated & practical. COD available, free shipping over Rs. 3,499.",
+    "seoDescription": "Warm brown croc-textured, leather-look handbag, sophisticated & practical. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2569
   },
   {
     "id": "black-croc-leather-bag",
     "handle": "black-croc-leather-bag",
-    "title": "Black Croc Leather Bag",
-    "description": "<p>Bold, structured and effortlessly chic. The crocodile texture gives this bag a luxurious look at an affordable price.</p>",
-    "material": "✓ Croc-textured PU (faux leather)",
+    "title": "Black Croc Bag",
+    "description": "<p>Bold, structured and effortlessly chic. The croc texture has the look of leather at an affordable price.</p>",
+    "material": "✓ Croc-textured, leather-look PU (faux leather)",
     "price": 2959,
     "compareAtPrice": 3499,
     "collections": [
@@ -1112,7 +1112,7 @@
       }
     ],
     "inStock": true,
-    "seoTitle": "Black Croc Leather Bag – Women's Structured Handbag",
+    "seoTitle": "Black Croc Bag – Women's Structured Handbag",
     "seoDescription": "Bold black croc-textured handbag with luxurious look. Structured & affordable. COD available, free shipping over Rs. 3,499",
     "liveOverride": false,
     "salePrice": 2569
@@ -1338,9 +1338,9 @@
   {
     "id": "green-croc-leather-handbag",
     "handle": "green-croc-leather-handbag",
-    "title": "Green Croc Leather Handbag",
-    "description": "<p><strong>Green Croc Leather Handbag</strong> makes a statement with every step.</p>\n<p>Bold, structured and luxuriously textured. The perfect faux leather bag for women who aren't afraid to stand out.</p>",
-    "material": "✓ Croc-textured PU (faux leather)",
+    "title": "Green Croc Handbag",
+    "description": "<p><strong>Green Croc Handbag</strong> makes a statement with every step.</p>\n<p>Bold and structured, with a rich croc texture and the look of leather. The perfect bag for women who aren't afraid to stand out.</p>",
+    "material": "✓ Croc-textured, leather-look PU (faux leather)",
     "price": 2959,
     "compareAtPrice": 3499,
     "collections": [
@@ -1372,7 +1372,7 @@
     ],
     "inStock": false,
     "seoTitle": "",
-    "seoDescription": "Bold green croc-textured faux leather handbag with gold hardware. Structured, stylish & durable. COD available, free shipping over Rs. 3,499.",
+    "seoDescription": "Bold green croc-textured, leather-look handbag with gold hardware. Structured, stylish & durable. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2569
   },

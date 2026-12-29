@@ -15,7 +15,7 @@ import { bestSellers, getProduct, inCollection, products } from '../lib/products
 import { COLLECTIONS, STORE } from '../config'
 
 const REVIEWS = [
-  { name: 'Sidra Naeem', city: 'Islamabad', product: 'Black Croc Leather Bag', text: 'I loved the colour and the quality of the bag.' },
+  { name: 'Sidra Naeem', city: 'Islamabad', product: 'Black Croc Bag', text: 'I loved the colour and the quality of the bag.' },
   { name: 'Wajeeha', city: 'Pakistan', product: 'Brown Aira Tote Bag', text: 'Received within 2 days as requested. Love the quality and detailing. Satisfied with my purchase!' },
   { name: 'Ayesha', city: 'Pakistan', product: 'Brown Aira Tote Bag', text: 'I love this bag. Product finishing is good, the stitching, the look wise. I would give them 10/10.' },
 ]

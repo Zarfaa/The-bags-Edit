@@ -29,7 +29,7 @@
     "specs": [
       "Includes a free pouch"
     ],
-    "material": "Croc-textured PU (faux leather)"
+    "material": "Croc-textured, leather-look PU (faux leather)"
   },
   "brown-croc-leather-bag": {
     "height": "11",
@@ -37,7 +37,7 @@
     "specs": [
       "Includes a free pouch"
     ],
-    "material": "Croc-textured PU (faux leather)"
+    "material": "Croc-textured, leather-look PU (faux leather)"
   },
   "beige-windsor-leather-tote": {
     "height": "11",
@@ -182,7 +182,7 @@
     "material": "Grain-textured PU (faux leather)"
   },
   "green-croc-leather-handbag": {
-    "material": "Croc-textured PU (faux leather)",
+    "material": "Croc-textured, leather-look PU (faux leather)",
     "height": "11",
     "width": "18",
     "specs": [

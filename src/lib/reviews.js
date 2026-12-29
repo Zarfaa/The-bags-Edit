@@ -9,7 +9,7 @@ export const reviewsEnabled = !!URL
 
 const merge = (live) => {
   const seen = new Set()
-  return [...live.map((r) => ({ ...r, productId: currentHandle(r.productId) })), ...imported].filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+  return [...live.map((r) => ({ ...r, productId: currentHandle(r.productId), product: String(r.product || '').replace('Croc Leather ', 'Croc ') })), ...imported].filter((r) => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
 }
 
 /** The reviews shipped with the site: shown at once, while the Google Sheet ones load. */
