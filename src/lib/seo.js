@@ -14,7 +14,7 @@ export const STATIC_PAGES = {
   about: { path: '/about', title: `About ${STORE.name}`, description: `${STORE.name} makes thoughtfully designed tote, shoulder and hand bags for university girls and working women in Pakistan. Stylish, functional, everyday.` },
   contact: { path: '/contact', title: `Contact ${STORE.name}`, description: `Message ${STORE.name} on WhatsApp, Instagram or email. ${STORE.hours}.` },
   reviews: { path: '/reviews', title: 'Customer Reviews and Photos', description: `Real photos and reviews from women across Pakistan who bought from ${STORE.name}.` },
-  'policies/shipping': { path: '/policies/shipping', title: 'Shipping Policy', description: `Delivery across Pakistan in ${DELIVERY.transitDays} business days. Flat Rs ${SHIPPING.flatRate} shipping, free above Rs ${SHIPPING.freeShippingThreshold}. Cash on Delivery available.` },
+  'policies/shipping': { path: '/policies/shipping', title: 'Shipping Policy', description: `Delivery across Pakistan ${DELIVERY.transitDays} business days after dispatch. Flat Rs ${SHIPPING.flatRate} shipping, free above Rs ${SHIPPING.freeShippingThreshold}. Cash on Delivery available.` },
   'policies/returns': { path: '/policies/returns', title: 'Returns and Exchange Policy', description: `${STORE.name} offers a 7-day exchange. Damaged, wrong or incomplete orders are replaced; for a change of mind you pay the courier charges.` },
   'policies/privacy': { path: '/policies/privacy', title: 'Privacy Policy', description: `How ${STORE.name} collects, uses and protects your personal information.` },
   'policies/terms': { path: '/policies/terms', title: 'Terms of Service', description: `Terms for shopping at ${STORE.name}: orders, payment, delivery, returns and reviews.` },

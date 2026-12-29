@@ -26,11 +26,11 @@
       },
       {
         "src": "/images/beige-windsor-leather-tote/1.png",
-        "alt": "A structured tote handbag in off-white canvas with tan leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
+        "alt": "A structured tote handbag in off-white canvas with tan faux leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
       },
       {
         "src": "/images/beige-canvas-bag/1.webp",
-        "alt": "A structured beige handbag with a textured woven body, smooth beige leather trim, dual top handles, and small gold-tone hardware, shown on a clean light gray background."
+        "alt": "A structured beige handbag with a textured woven body, smooth beige faux leather trim, dual top handles, and small gold-tone hardware, shown on a clean light gray background."
       }
     ],
     "variants": [
@@ -80,7 +80,7 @@
       },
       {
         "src": "/images/brown-aira-tote-bag/1.webp",
-        "alt": "A structured brown tote bag with tan leather handles, trim, and a central buckle strap detail, photographed against a neutral light gray background."
+        "alt": "A structured brown tote bag with tan faux leather handles, trim, and a central buckle strap detail, photographed against a neutral light gray background."
       },
       {
         "src": "/images/black-croc-leather-bag/1.webp",
@@ -138,7 +138,7 @@
       },
       {
         "src": "/images/brown-nora-crossbody-bag/1.webp",
-        "alt": "A dark brown textured leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
+        "alt": "A dark brown textured faux leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
       }
     ],
     "variants": [
@@ -219,7 +219,7 @@
     "handle": "brown-sienna-shoulder-bag",
     "title": "Brown Sienna Shoulder Bag",
     "description": "<p>Meet the <strong>Sienna Shoulder Bag, </strong>a chic, structured everyday bag designed to add an effortless touch of elegance to your look.</p>",
-    "material": "✓ High Quality Leather",
+    "material": "✓ PU (faux leather)",
     "price": 3069,
     "compareAtPrice": 3619,
     "collections": [
@@ -264,7 +264,7 @@
     "handle": "black-sienna-shoulder-bag",
     "title": "Black Sienna Shoulder Bag",
     "description": "<p>Meet the <strong>Sienna Shoulder Bag, </strong>a chic, structured everyday bag designed to add an effortless touch of elegance to your look.</p>",
-    "material": "✓ High Quality Leather",
+    "material": "✓ PU (faux leather)",
     "price": 3069,
     "compareAtPrice": 3619,
     "collections": [
@@ -400,7 +400,7 @@
     "images": [
       {
         "src": "/images/wallet/1.webp",
-        "alt": "A brown leather long wallet or clutch with a curved flap and a horizontal gold-tone metal bar clasp, shown against a light gray background."
+        "alt": "A brown faux leather long wallet or clutch with a curved flap and a horizontal gold-tone metal bar clasp, shown against a light gray background."
       }
     ],
     "variants": [
@@ -424,7 +424,7 @@
     "handle": "cyme-tote",
     "title": "Cyme Tote",
     "description": "<p><strong><span>Cyme Tote Bag </span></strong><span>designed for everyday use, this stylish tote bag is perfect for </span><strong><span>work, university, shopping, and casual outings</span></strong><span>.</span></p>",
-    "material": "✓ High Quality Leather",
+    "material": "✓ PU (faux leather)",
     "price": 3579,
     "compareAtPrice": 4229,
     "collections": [
@@ -445,7 +445,7 @@
       },
       {
         "src": "/images/cyme-tote/2.webp",
-        "alt": "A brown textured leather tote bag with dual shoulder straps, shown on a light gray background with dimension lines and measurements indicating 53cm width, 26cm height, and 10.5cm depth."
+        "alt": "A brown textured faux leather tote bag with dual shoulder straps, shown on a light gray background with dimension lines and measurements indicating 53cm width, 26cm height, and 10.5cm depth."
       },
       {
         "src": "/images/cyme-tote/3.webp",
@@ -453,7 +453,7 @@
       },
       {
         "src": "/images/cyme-tote/4.webp",
-        "alt": "A brown textured leather bucket bag with long shoulder straps, shown from the back against a light gray background."
+        "alt": "A brown textured faux leather bucket bag with long shoulder straps, shown from the back against a light gray background."
       }
     ],
     "variants": [
@@ -477,7 +477,7 @@
     "handle": "brown-nora-crossbody-bag",
     "title": "Brown Nora Crossbody Bag",
     "description": "<p>Perfect everyday bag for Pakistani women on the go. Compact, stylish and hands-free. Fits all your essentials without the bulk.</p>",
-    "material": "✓ High Quality Leather",
+    "material": "✓ PU (faux leather)",
     "price": 2809,
     "compareAtPrice": 3319,
     "collections": [
@@ -494,7 +494,7 @@
     "images": [
       {
         "src": "/images/brown-nora-crossbody-bag/1.webp",
-        "alt": "A dark brown textured leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
+        "alt": "A dark brown textured faux leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
       },
       {
         "src": "/images/brown-nora-crossbody-bag/2.webp",
@@ -510,7 +510,7 @@
       },
       {
         "src": "/images/brown-nora-crossbody-bag/5.webp",
-        "alt": "A dark brown textured leather crossbody bag with dual vertical zippers and a single shoulder strap, shown against a plain light gray background."
+        "alt": "A dark brown textured faux leather crossbody bag with dual vertical zippers and a single shoulder strap, shown against a plain light gray background."
       }
     ],
     "variants": [
@@ -534,7 +534,7 @@
     "handle": "yellow-tote-bag",
     "title": "Yellow Tote Bag",
     "description": "<p>Bright, cheerful pop of colour that turns heads wherever you go. For the bold, expressive woman who loves to stand out</p>",
-    "material": "✓ High Quality Leather",
+    "material": "✓ PU (faux leather)",
     "price": 2879,
     "compareAtPrice": 3399,
     "collections": [
@@ -550,7 +550,7 @@
     "images": [
       {
         "src": "/images/yellow-tote-bag/1.webp",
-        "alt": "A mustard yellow tote bag with brown leather handles and trim, shown against a neutral light gray background."
+        "alt": "A mustard yellow tote bag with brown faux leather handles and trim, shown against a neutral light gray background."
       },
       {
         "src": "/images/yellow-tote-bag/2.webp",
@@ -582,7 +582,7 @@
     "handle": "tan-bloom-shoulder-bag",
     "title": "Tan Bloom Shoulder Bag",
     "description": "<p><strong>Tan Bloom Shoulder Bag</strong> gives warm, versatile and endlessly stylish looks. The perfect bag for a day out, college or casual outings.</p>",
-    "material": "✓ High Quality Grain Leather",
+    "material": "✓ Grain-textured PU (faux leather)",
     "price": 2799,
     "compareAtPrice": 3309,
     "collections": [
@@ -602,11 +602,11 @@
     "images": [
       {
         "src": "/images/tan-bloom-shoulder-bag/1.webp",
-        "alt": "A structured brown leather handbag with dual top handles, gold-tone hardware, and a circular leather charm, photographed against a neutral light gray background."
+        "alt": "A structured brown faux leather handbag with dual top handles, gold-tone hardware, and a circular faux leather charm, photographed against a neutral light gray background."
       },
       {
         "src": "/images/tan-bloom-shoulder-bag/2.webp",
-        "alt": "A brown textured leather handbag with double top handles, a front zippered pocket, and gold-tone hardware, shown against a light gray background."
+        "alt": "A brown textured faux leather handbag with double top handles, a front zippered pocket, and gold-tone hardware, shown against a light gray background."
       },
       {
         "src": "/images/tan-bloom-shoulder-bag/3.webp",
@@ -634,7 +634,7 @@
     "handle": "beige-aira-tote-bag",
     "title": "Beige Aira Tote Bag",
     "description": "<p><strong>The Aira Tote Bag</strong> can be your go-to bag for work, college and everything in between. Structured, spacious and seriously stylish, in a soft beige finish that pairs with every outfit</p>",
-    "material": "✓ High Quality Leather",
+    "material": "✓ PU (faux leather)",
     "price": 3059,
     "compareAtPrice": 3619,
     "collections": [
@@ -653,7 +653,7 @@
     "images": [
       {
         "src": "/images/beige-aira-tote-bag/1.webp",
-        "alt": "A structured tote bag in a woven beige texture with smooth beige leather trim, double shoulder straps, and a decorative buckle detail on the front, shown against a neutral light gray background."
+        "alt": "A structured tote bag in a woven beige texture with smooth beige faux leather trim, double shoulder straps, and a decorative buckle detail on the front, shown against a neutral light gray background."
       },
       {
         "src": "/images/beige-aira-tote-bag/2.jpg",
@@ -665,11 +665,11 @@
       },
       {
         "src": "/images/beige-aira-tote-bag/4.webp",
-        "alt": "A beige leather and woven jute handbag shown from the bottom, featuring a smooth leather base, textured woven side panels, top handles, and gold-tone metal studs, set against a neutral gray background."
+        "alt": "A beige faux leather and woven jute handbag shown from the bottom, featuring a smooth faux leather base, textured woven side panels, top handles, and gold-tone metal studs, set against a neutral gray background."
       },
       {
         "src": "/images/beige-aira-tote-bag/5.webp",
-        "alt": "A structured tote bag in a light beige textured leather, shown from an overhead angle to display its cream-colored interior lining and double top handles against a neutral gray background."
+        "alt": "A structured tote bag in a light beige textured faux leather, shown from an overhead angle to display its cream-colored interior lining and double top handles against a neutral gray background."
       }
     ],
     "variants": [
@@ -714,7 +714,7 @@
     "images": [
       {
         "src": "/images/black-canvas-bag/1.png",
-        "alt": "A structured black handbag with a woven texture, dual top handles, vertical leather side panels, and a small gold-tone rectangular logo plaque on the front, shown against a light gray background."
+        "alt": "A structured black handbag with a woven texture, dual top handles, vertical faux leather side panels, and a small gold-tone rectangular logo plaque on the front, shown against a light gray background."
       }
     ],
     "variants": [
@@ -755,7 +755,7 @@
     "images": [
       {
         "src": "/images/brown-canvas-bag/1.webp",
-        "alt": "A structured tan tote bag with a woven brown body, smooth tan leather trim, dual top handles, and a small gold-tone logo plaque on the front, shown against a light gray background."
+        "alt": "A structured tan tote bag with a woven brown body, smooth tan faux leather trim, dual top handles, and a small gold-tone logo plaque on the front, shown against a light gray background."
       }
     ],
     "variants": [
@@ -797,15 +797,15 @@
     "images": [
       {
         "src": "/images/gray-shoulder-bag/1.webp",
-        "alt": "A light gray leather shoulder bag with a curved top, gold-tone hardware, and a matching adjustable shoulder strap, shown against a plain light gray background."
+        "alt": "A light gray faux leather shoulder bag with a curved top, gold-tone hardware, and a matching adjustable shoulder strap, shown against a plain light gray background."
       },
       {
         "src": "/images/gray-shoulder-bag/2.webp",
-        "alt": "A gray leather shoulder bag shown from the side, featuring a slim strap, gold-tone hardware, and a zippered closure, set against a light gray background."
+        "alt": "A gray faux leather shoulder bag shown from the side, featuring a slim strap, gold-tone hardware, and a zippered closure, set against a light gray background."
       },
       {
         "src": "/images/gray-shoulder-bag/3.webp",
-        "alt": "Close-up of a gray leather zipper pouch with a gold-tone metal zipper pull on a light gray background."
+        "alt": "Close-up of a gray faux leather zipper pouch with a gold-tone metal zipper pull on a light gray background."
       }
     ],
     "variants": [
@@ -847,15 +847,15 @@
     "images": [
       {
         "src": "/images/red-shoulder-bag/1.webp",
-        "alt": "A red leather shoulder bag with a curved top, gold-tone hardware, and a matching red strap, shown against a light gray background."
+        "alt": "A red faux leather shoulder bag with a curved top, gold-tone hardware, and a matching red strap, shown against a light gray background."
       },
       {
         "src": "/images/red-shoulder-bag/2.webp",
-        "alt": "A red leather shoulder bag shown from the side profile against a light gray background, featuring gold-tone hardware and a zippered closure."
+        "alt": "A red faux leather shoulder bag shown from the side profile against a light gray background, featuring gold-tone hardware and a zippered closure."
       },
       {
         "src": "/images/red-shoulder-bag/3.webp",
-        "alt": "A close-up of a red leather zippered pouch or clutch with a polished gold-tone metal zipper pull on a light gray background."
+        "alt": "A close-up of a red faux leather zippered pouch or clutch with a polished gold-tone metal zipper pull on a light gray background."
       }
     ],
     "variants": [
@@ -870,7 +870,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Statement red shoulder bag, high-grade leather with adjustable strap. COD available, free shipping over Rs. 3,499.",
+    "seoDescription": "Statement red shoulder bag, faux leather with adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2219
   },
@@ -901,11 +901,11 @@
       },
       {
         "src": "/images/olive-shoulder-bag/2.webp",
-        "alt": "Close-up of an olive green leather zippered pouch with a gold-tone metal zipper pull on a light gray background."
+        "alt": "Close-up of an olive green faux leather zippered pouch with a gold-tone metal zipper pull on a light gray background."
       },
       {
         "src": "/images/olive-shoulder-bag/3.webp",
-        "alt": "An olive green leather shoulder bag shown from a side profile view against a light gray background."
+        "alt": "An olive green faux leather shoulder bag shown from a side profile view against a light gray background."
       }
     ],
     "variants": [
@@ -920,7 +920,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "Everyday olive green shoulder bag with adjustable strap, high-grade leather. COD available, free shipping over Rs. 3,499.",
+    "seoDescription": "Everyday olive green shoulder bag with adjustable strap, faux leather. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2219
   },
@@ -948,15 +948,15 @@
     "images": [
       {
         "src": "/images/skin-shoulder-bag/1.webp",
-        "alt": "A light beige leather crescent-shaped shoulder bag with gold-tone hardware and a matching adjustable shoulder strap, shown against a neutral light gray background."
+        "alt": "A light beige faux leather crescent-shaped shoulder bag with gold-tone hardware and a matching adjustable shoulder strap, shown against a neutral light gray background."
       },
       {
         "src": "/images/skin-shoulder-bag/2.webp",
-        "alt": "Close-up of a beige leather zippered pouch with a gold-tone metal zipper pull on a light gray background."
+        "alt": "Close-up of a beige faux leather zippered pouch with a gold-tone metal zipper pull on a light gray background."
       },
       {
         "src": "/images/skin-shoulder-bag/3.webp",
-        "alt": "A side profile view of a beige leather shoulder bag with gold-tone hardware, shown against a neutral light gray background."
+        "alt": "A side profile view of a beige faux leather shoulder bag with gold-tone hardware, shown against a neutral light gray background."
       }
     ],
     "variants": [
@@ -971,7 +971,7 @@
     ],
     "inStock": true,
     "seoTitle": "",
-    "seoDescription": "High-grade leather shoulder bag with adjustable strap & spacious compartment. COD available, free shipping over Rs. 3,499.",
+    "seoDescription": "Faux leather shoulder bag with adjustable strap & spacious compartment. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2219
   },
@@ -998,7 +998,7 @@
     "images": [
       {
         "src": "/images/beige-windsor-leather-tote/1.png",
-        "alt": "A structured tote handbag in off-white canvas with tan leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
+        "alt": "A structured tote handbag in off-white canvas with tan faux leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
       },
       {
         "src": "/images/beige-windsor-leather-tote/2.webp",
@@ -1006,11 +1006,11 @@
       },
       {
         "src": "/images/beige-windsor-leather-tote/3.webp",
-        "alt": "A tan leather tote bag shown from the side against a neutral light gray background."
+        "alt": "A tan faux leather tote bag shown from the side against a neutral light gray background."
       },
       {
         "src": "/images/beige-windsor-leather-tote/4.webp",
-        "alt": "An open top view of a structured handbag with cream-colored panels and tan leather trim, handles, and zippers, set against a plain light gray background."
+        "alt": "An open top view of a structured handbag with cream-colored panels and tan faux leather trim, handles, and zippers, set against a plain light gray background."
       }
     ],
     "variants": [
@@ -1034,7 +1034,7 @@
     "handle": "brown-croc-leather-bag",
     "title": "Brown Croc Leather Bag",
     "description": "<p><strong>Brown Croc Leather Bag</strong> gives warm tones, luxurious texture, everyday elegance. The perfect blend of sophistication and practicality.</p>",
-    "material": "✓ High Quality Croc-Textured Leather",
+    "material": "✓ Croc-textured PU (faux leather)",
     "price": 2959,
     "compareAtPrice": 3499,
     "collections": [
@@ -1058,7 +1058,7 @@
       },
       {
         "src": "/images/brown-croc-leather-bag/2.webp",
-        "alt": "A brown rectangular handbag with a crocodile-embossed top panel, smooth brown leather handle and trim, and small gold-tone metal studs on the front, shown on a light gray background."
+        "alt": "A brown rectangular handbag with a crocodile-embossed top panel, smooth brown faux leather handle and trim, and small gold-tone metal studs on the front, shown on a light gray background."
       }
     ],
     "variants": [
@@ -1073,7 +1073,7 @@
     ],
     "inStock": false,
     "seoTitle": "",
-    "seoDescription": "Warm brown croc-textured leather handbag, sophisticated & practical. COD available, free shipping over Rs. 3,499.",
+    "seoDescription": "Warm brown croc-textured faux leather handbag, sophisticated & practical. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2569
   },
@@ -1082,7 +1082,7 @@
     "handle": "black-croc-leather-bag",
     "title": "Black Croc Leather Bag",
     "description": "<p>Bold, structured and effortlessly chic. The crocodile texture gives this bag a luxurious look at an affordable price.</p>",
-    "material": "✓ High Quality Croc-Textured Leather",
+    "material": "✓ Croc-textured PU (faux leather)",
     "price": 2959,
     "compareAtPrice": 3499,
     "collections": [
@@ -1122,7 +1122,7 @@
     "handle": "red-nora-crossbody-bag",
     "title": "Red Nora Crossbody Bag",
     "description": "<p><strong>Red Nora Crossbody Bag</strong>, a compact, hands-free bag with a bold pop of red for effortless everyday styling.</p>",
-    "material": "✓ High Quality Grain Leather",
+    "material": "✓ Grain-textured PU (faux leather)",
     "price": 2809,
     "compareAtPrice": 3319,
     "collections": [
@@ -1150,7 +1150,7 @@
       },
       {
         "src": "/images/red-nora-crossbody-bag/3.webp",
-        "alt": "A red leather double-zipper clutch bag shown from a top-down view on a light gray background."
+        "alt": "A red faux leather double-zipper clutch bag shown from a top-down view on a light gray background."
       },
       {
         "src": "/images/red-nora-crossbody-bag/4.webp",
@@ -1196,7 +1196,7 @@
     "images": [
       {
         "src": "/images/brown-windsor-leather-tote/1.webp",
-        "alt": "A structured tan leather handbag with black leather handles, trim, and strap details, accented by gold-tone hardware, shown against a light gray background."
+        "alt": "A structured tan faux leather handbag with black faux leather handles, trim, and strap details, accented by gold-tone hardware, shown against a light gray background."
       }
     ],
     "variants": [
@@ -1220,7 +1220,7 @@
     "handle": "brown-aira-tote-bag",
     "title": "Brown Aira Tote Bag",
     "description": "<p>The Aira Tote Bag combines elegance with everyday practicality from the office to a family gathering.</p>",
-    "material": "✓ High Quality Leather",
+    "material": "✓ PU (faux leather)",
     "price": 3059,
     "compareAtPrice": 3619,
     "collections": [
@@ -1240,7 +1240,7 @@
     "images": [
       {
         "src": "/images/brown-aira-tote-bag/1.webp",
-        "alt": "A structured brown tote bag with tan leather handles, trim, and a central buckle strap detail, photographed against a neutral light gray background."
+        "alt": "A structured brown tote bag with tan faux leather handles, trim, and a central buckle strap detail, photographed against a neutral light gray background."
       },
       {
         "src": "/images/brown-aira-tote-bag/2.webp",
@@ -1248,7 +1248,7 @@
       },
       {
         "src": "/images/brown-aira-tote-bag/3.webp",
-        "alt": "Close-up of a brown textured handbag showing the interior zipper opening, tan leather trim, and a hint of orange lining, with a small floral prop at the edge."
+        "alt": "Close-up of a brown textured handbag showing the interior zipper opening, tan faux leather trim, and a hint of orange lining, with a small floral prop at the edge."
       },
       {
         "src": "/images/brown-aira-tote-bag/4.webp",
@@ -1280,7 +1280,7 @@
     "handle": "black-bloom-shoulder-bag",
     "title": "Black Bloom Shoulder Bag",
     "description": "<p><strong>Black Bloom Shoulder Bag</strong> is perfect for effortless style for every day. Lightweight, spacious and beautifully designed.</p>",
-    "material": "✓ High Quality Grain Leather",
+    "material": "✓ Grain-textured PU (faux leather)",
     "price": 2799,
     "compareAtPrice": 3309,
     "collections": [
@@ -1339,8 +1339,8 @@
     "id": "green-croc-leather-handbag",
     "handle": "green-croc-leather-handbag",
     "title": "Green Croc Leather Handbag",
-    "description": "<p><strong>Green Croc Leather Handbag</strong> makes a statement with every step.</p>\n<p>Bold, structured and luxuriously textured. The perfect leather bag for women who aren't afraid to stand out.</p>",
-    "material": "✓ High Quality Croc-Textured Leather",
+    "description": "<p><strong>Green Croc Leather Handbag</strong> makes a statement with every step.</p>\n<p>Bold, structured and luxuriously textured. The perfect faux leather bag for women who aren't afraid to stand out.</p>",
+    "material": "✓ Croc-textured PU (faux leather)",
     "price": 2959,
     "compareAtPrice": 3499,
     "collections": [
@@ -1372,7 +1372,7 @@
     ],
     "inStock": false,
     "seoTitle": "",
-    "seoDescription": "Bold green croc-textured leather handbag with gold hardware. Structured, stylish & durable. COD available, free shipping over Rs. 3,499.",
+    "seoDescription": "Bold green croc-textured faux leather handbag with gold hardware. Structured, stylish & durable. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
     "salePrice": 2569
   },
@@ -1381,7 +1381,7 @@
     "handle": "beige-canvas-bag",
     "title": "Beige Canvas Bag",
     "description": "<p>Beige Canvas Bag is designed for students and working women who need style, space, and durability. </p>",
-    "material": "High Quality Canvas",
+    "material": "✓ High Quality Canvas",
     "price": 2729,
     "compareAtPrice": 3219,
     "collections": [
@@ -1400,7 +1400,7 @@
     "images": [
       {
         "src": "/images/beige-canvas-bag/1.webp",
-        "alt": "A structured beige handbag with a textured woven body, smooth beige leather trim, dual top handles, and small gold-tone hardware, shown on a clean light gray background."
+        "alt": "A structured beige handbag with a textured woven body, smooth beige faux leather trim, dual top handles, and small gold-tone hardware, shown on a clean light gray background."
       },
       {
         "src": "/images/beige-canvas-bag/2.webp",
@@ -1408,7 +1408,7 @@
       },
       {
         "src": "/images/beige-canvas-bag/3.webp",
-        "alt": "A beige handbag shown from the back, featuring a smooth leather base, a textured fabric top panel, and four gold-tone metal studs on the back corners."
+        "alt": "A beige handbag shown from the back, featuring a smooth faux leather base, a textured fabric top panel, and four gold-tone metal studs on the back corners."
       },
       {
         "src": "/images/beige-canvas-bag/4.jpg",

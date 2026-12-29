@@ -47,7 +47,7 @@ export function benefitsFor(p) {
   ;(s.specs || []).forEach((x) => rows.push(x))
   const mat = s.material || p.material
   if (mat && rows.length < 3) rows.push(mat.replace(/^✓\s*/, ''))
-  rows.push(`Cash on Delivery, delivered in ${DELIVERY.transitDays} business days`)
+  rows.push(`Cash on Delivery, delivered ${DELIVERY.transitDays} business days after dispatch`)
   if (rows.length < 4) rows.push('7-day exchange')
   return rows.slice(0, 4)
 }
@@ -63,6 +63,17 @@ export function deliveryWindow(today = new Date()) {
   const [p1, p2] = range(DELIVERY.processingDays), [t1, t2] = range(DELIVERY.transitDays)
   const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
   return `${fmt(addBusinessDays(today, p1 + t1))} to ${fmt(addBusinessDays(today, p2 + t2))}`
+}
+
+/** The same estimate as three steps for the product page timeline. */
+export function deliverySteps(today = new Date()) {
+  const [p1, p2] = range(DELIVERY.processingDays)
+  const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  return [
+    { label: 'Order today', date: fmt(today) },
+    { label: 'Dispatched', date: `${fmt(addBusinessDays(today, p1))} to ${fmt(addBusinessDays(today, p2))}` },
+    { label: 'Delivered', date: deliveryWindow(today) },
+  ]
 }
 
 export function careFor(p) {

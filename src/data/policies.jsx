@@ -14,7 +14,7 @@ export const POLICIES = {
       <>
         <p>At {STORE.name}, we strive to deliver your order safely and on time.</p>
         <h2>Delivery time</h2>
-        <p>Orders are processed within {DELIVERY.processingDays} business days. Delivery across Pakistan typically takes <strong>{DELIVERY.transitDays} business days</strong>.</p>
+        <p>Orders are processed within {DELIVERY.processingDays} business days. Delivery across Pakistan typically takes <strong>{DELIVERY.transitDays} business days after dispatch</strong>.</p>
         <h2>Shipping charges</h2>
         <p>Shipping is a flat <strong>{formatPrice(SHIPPING.flatRate)}</strong> per order. Orders of <strong>{formatPrice(SHIPPING.freeShippingThreshold)} or more</strong> ship free.</p>
         <p>The minimum order is <strong>{formatPrice(MIN_ORDER)}</strong>, not counting delivery.</p>

@@ -14,7 +14,7 @@ export const STORE = {
 }
 
 // Delivery promise, taken from the store's shipping policy
-export const DELIVERY = { processingDays: '1-2', transitDays: '5-7' }
+export const DELIVERY = { processingDays: '1-2', transitDays: '2-4' } // transit is counted from dispatch
 
 // SALE SWITCH. false = normal prices (35% margin). true = sale prices (25% margin) and "Sale" labels.
 // The crossed-out price (45% margin) stays the same either way. Prices live in src/data/products.json:
