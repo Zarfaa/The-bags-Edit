@@ -32,15 +32,15 @@ const MATERIAL_FIXES = new Map([
 ])
 
 // Every leather-look bag is synthetic (owner confirmed 29 Dec 2026), so no text may claim real leather.
-// Product names are left as they are.
-const NAMES = /(Croc Leather (?:Bag|Handbag))/
+// The three croc bags are named without "Leather" (owner, 29 Dec 2026). Their URLs keep the old slug so links still work.
 const syntheticMaterial = (m) => m
-  .replace(/^(✓\s*)?High Quality Croc(?:odile|-Textured) Leather$/i, '$1Croc-textured PU (faux leather)')
+  .replace(/^(✓\s*)?High Quality Croc(?:odile|-Textured) Leather$/i, '$1Croc-textured, leather-look PU (faux leather)')
   .replace(/^(✓\s*)?High Quality Grain Leather$/i, '$1Grain-textured PU (faux leather)')
   .replace(/^(✓\s*)?(?:High Quality|Genuine) Leather$/i, '$1PU (faux leather)')
-const syntheticText = (t) => t.split(NAMES).map((part, i) => i % 2 ? part : part
+const syntheticText = (t) => t
+  .replace(/Croc Leather (Bag|Handbag)/g, 'Croc $1')
   .replace(/high-grade leather/g, 'faux leather').replace(/High-grade leather/g, 'Faux leather')
-  .replace(/(?<![Ff]aux[- ]|vegan |price tag of |-)\bleather\b(?!-)/g, 'faux leather')).join('')
+  .replace(/(?<![Ff]aux[- ]|vegan |look of |price tag of |-)\bleather\b(?!-)/g, 'faux leather')
 
 let changes = 0
 const note = (h, what) => { changes++; console.log(`  ${h}: ${what}`) }
@@ -63,7 +63,7 @@ for (const p of products) {
   }
 
   if (p.material) { const m = syntheticMaterial(p.material); if (m !== p.material) { p.material = m; note(p.handle, `material -> "${m}"`) } }
-  for (const k of ['description', 'seoTitle', 'seoDescription']) if (p[k]) { const t = syntheticText(p[k]); if (t !== p[k]) { p[k] = t; note(p.handle, `${k}: faux leather`) } }
+  for (const k of ['title', 'description', 'seoTitle', 'seoDescription']) if (p[k]) { const t = syntheticText(p[k]); if (t !== p[k]) { p[k] = t; note(p.handle, `${k}: faux leather`) } }
   for (const img of p.images) if (img.alt) { const t = syntheticText(img.alt); if (t !== img.alt) { img.alt = t; note(p.handle, 'alt: faux leather') } }
 
   // SEO text must not quote an out-of-date price
