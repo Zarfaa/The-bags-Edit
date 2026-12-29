@@ -31,6 +31,17 @@ const MATERIAL_FIXES = new Map([
   ['Comes with long Adjustable Strap', 'Long adjustable strap included'],
 ])
 
+// Every leather-look bag is synthetic (owner confirmed 29 Dec 2026), so no text may claim real leather.
+// Product names are left as they are.
+const NAMES = /(Croc Leather (?:Bag|Handbag))/
+const syntheticMaterial = (m) => m
+  .replace(/^(✓\s*)?High Quality Croc(?:odile|-Textured) Leather$/i, '$1Croc-textured PU (faux leather)')
+  .replace(/^(✓\s*)?High Quality Grain Leather$/i, '$1Grain-textured PU (faux leather)')
+  .replace(/^(✓\s*)?(?:High Quality|Genuine) Leather$/i, '$1PU (faux leather)')
+const syntheticText = (t) => t.split(NAMES).map((part, i) => i % 2 ? part : part
+  .replace(/high-grade leather/g, 'faux leather').replace(/High-grade leather/g, 'Faux leather')
+  .replace(/(?<![Ff]aux[- ]|vegan |price tag of |-)\bleather\b(?!-)/g, 'faux leather')).join('')
+
 let changes = 0
 const note = (h, what) => { changes++; console.log(`  ${h}: ${what}`) }
 
@@ -51,6 +62,10 @@ for (const p of products) {
     if (out !== p.material) { p.material = out; note(p.handle, `material -> "${out}"`) }
   }
 
+  if (p.material) { const m = syntheticMaterial(p.material); if (m !== p.material) { p.material = m; note(p.handle, `material -> "${m}"`) } }
+  for (const k of ['description', 'seoTitle', 'seoDescription']) if (p[k]) { const t = syntheticText(p[k]); if (t !== p[k]) { p[k] = t; note(p.handle, `${k}: faux leather`) } }
+  for (const img of p.images) if (img.alt) { const t = syntheticText(img.alt); if (t !== img.alt) { img.alt = t; note(p.handle, 'alt: faux leather') } }
+
   // SEO text must not quote an out-of-date price
   if (p.seoDescription) {
     const fixed = p.seoDescription.replace(/(?<!over |above )Rs\.?\s?[\d,]+/gi, `Rs. ${p.price.toLocaleString('en-US')}`)
@@ -69,7 +84,7 @@ for (const [from, to] of RENAMES) {
 
 // the same renames in the other files that are keyed by handle
 for (const [file, fix] of [
-  ['src/data/specs.json', (o) => { for (const [from, to] of RENAMES) if (o[from] && !o[to]) { o[to] = o[from]; delete o[from] } }],
+  ['src/data/specs.json', (o) => { for (const [from, to] of RENAMES) if (o[from] && !o[to]) { o[to] = o[from]; delete o[from] }; for (const s of Object.values(o)) if (s.material) s.material = syntheticMaterial(s.material) }],
   ['src/data/reviews.json', (a) => { for (const r of a) r.productId = RENAMED_HANDLES[r.productId] || r.productId }],
 ]) {
   if (!fs.existsSync(file)) continue

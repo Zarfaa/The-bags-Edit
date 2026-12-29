@@ -143,7 +143,7 @@ export default function Product() {
               <ul className="plain-list">
                 <li>Open your parcel and check it before you pay on Cash on Delivery.</li>
                 <li>Cash on Delivery on all orders, or bank transfer (we ship once payment is confirmed).</li>
-                <li>Orders are processed in {DELIVERY.processingDays} business days, then delivered in {DELIVERY.transitDays} business days across Pakistan.</li>
+                <li>Orders are processed in {DELIVERY.processingDays} business days, then delivered across Pakistan {DELIVERY.transitDays} business days after dispatch.</li>
                 <li>Flat {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.</li>
               </ul>
               <p><Link to="/policies/shipping" className="link-arrow">Read the full shipping policy →</Link></p>

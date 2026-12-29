@@ -47,7 +47,7 @@ export function benefitsFor(p) {
   ;(s.specs || []).forEach((x) => rows.push(x))
   const mat = s.material || p.material
   if (mat && rows.length < 3) rows.push(mat.replace(/^✓\s*/, ''))
-  rows.push(`Cash on Delivery, delivered in ${DELIVERY.transitDays} business days`)
+  rows.push(`Cash on Delivery, delivered ${DELIVERY.transitDays} business days after dispatch`)
   if (rows.length < 4) rows.push('7-day exchange')
   return rows.slice(0, 4)
 }
