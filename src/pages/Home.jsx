@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchReviews, savedReviews } from '../lib/reviews'
 import { thumb } from '../lib/photos'
+import { TrustTiles } from '../components/Trust'
 import ProductShot from '../components/ProductShot'
 import { useSeo } from '../lib/useSeo'
 import { homeMeta } from '../lib/seo'
@@ -57,6 +58,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <section className="container home-trust"><TrustTiles /></section>
 
       {bundles.length > 0 && (
         <section className="section container">

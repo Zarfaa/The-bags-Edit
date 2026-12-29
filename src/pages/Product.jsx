@@ -6,14 +6,16 @@ import ReviewCarousel from '../components/ReviewCarousel'
 import ProductGallery from '../components/ProductGallery'
 import Accordion from '../components/Accordion'
 import PairPicker from '../components/PairPicker'
+import { DeliverySteps, TrustTiles } from '../components/Trust'
 import { BUNDLE_DISCOUNT } from '../config'
 import { bundleSaving } from '../lib/bundles'
 import { kindOf, bundleDiscount, pairItems, offerOn } from '../lib/discount'
-import { sizeRows, benefitsFor, careFor, categoryLabel, deliveryWindow, faqsFor, intro, tagsFor } from '../lib/productContent'
+import { sizeRows, benefitsFor, careFor, categoryLabel, faqsFor, intro, tagsFor } from '../lib/productContent'
 import { Stars } from '../components/Stars'
-import { average, fetchReviews, savedReviews } from '../lib/reviews'
+import { average, customerPhotos, fetchReviews, savedReviews } from '../lib/reviews'
 import { getProduct, related, products } from '../lib/products'
 import { RENAMED_HANDLES } from '../lib/renamedHandles'
+import { thumb } from '../lib/photos'
 import { formatPrice, discountPercent } from '../lib/format'
 import { useCart } from '../context/CartContext'
 import { useSeo } from '../lib/useSeo'
@@ -27,14 +29,13 @@ export default function Product() {
   const product = getProduct(handle)
   const { add } = useCart()
   const nav = useNavigate()
-  const [eta, setEta] = useState('')
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const [toggled, setToggled] = useState({}) // boxes the shopper has clicked in Complete the look
   const [allReviews, setAllReviews] = useState(savedReviews)
   useEffect(() => { fetchReviews().then(setAllReviews) }, [])
 
-  useEffect(() => { setQty(1); setAdded(false); setToggled({}); setEta(deliveryWindow()) }, [handle])
+  useEffect(() => { setQty(1); setAdded(false); setToggled({}) }, [handle])
   const baseMeta = product ? productMeta(product, SITE_URL) : noindexMeta('Product not found')
   const reviewsForSeo = allReviews.filter((r) => product && r.productId === product.handle)
   useSeo(product ? withReviewSchema(baseMeta, reviewsForSeo) : baseMeta)
@@ -44,6 +45,7 @@ export default function Product() {
   if (!product) return <section className="container section"><h1>Product not found</h1><Link to="/shop" className="btn btn-plum">Back to shop</Link></section>
 
   const reviews = allReviews.filter((r) => r.productId === product.handle)
+  const photos = customerPhotos(reviews)
   const bundle = bundleSaving(product)
   const was = bundle ? (bundle.save > 0 ? bundle.separate : null) : product.compareAtPrice
   const off = discountPercent(product.price, was)
@@ -109,19 +111,22 @@ export default function Product() {
           {STORE.whatsapp && (
             <a className="btn btn-outline full" href={`https://wa.me/${STORE.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer">Order via WhatsApp</a>
           )}
+          {STORE.whatsapp && <p className="wa-help">Confused? WhatsApp pe poochein, hum help karenge.</p>}
           {BUNDLE_DISCOUNT.percent > 0 && kindOf(product) === 'accessory' && <p className="deal-hint">🎁 Add any bag to your cart and this accessory is <strong>{BUNDLE_DISCOUNT.percent}% off</strong>. <Link to="/shop" className="link-arrow">Browse bags →</Link></p>}
-          {eta && <p className="eta">Estimated delivery: <strong>{eta}</strong></p>}
+          <TrustTiles />
+          {product.inStock && <DeliverySteps />}
+          {photos.length > 1 && (
+            <a href="#reviews" className="buyer-photos">
+              <span>Photos from our customers</span>
+              <span className="buyer-row">{photos.map((p) => <img key={p.src} src={thumb(p.src, 200)} alt={`Photo from ${p.name}`} loading="lazy" />)}</span>
+            </a>
+          )}
           <p className="intro">{intro(product)}</p>
           <ul className="benefits">
             {benefitsFor(product).map((b) => <li key={b}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></svg><span>{b}</span></li>)}
           </ul>
 
           {extras.length > 0 && <PairPicker product={product} qty={qty} items={extras} isOn={isOn} toggle={toggle} dealOn={bagOn} />}
-          <ul className="trust-icons">
-            <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg><span><strong>{SHIPPING.freeShippingThreshold ? `Free above ${formatPrice(SHIPPING.freeShippingThreshold)}` : 'Fast delivery'}</strong>Flat {formatPrice(SHIPPING.flatRate)} otherwise</span></li>
-            <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></svg><span><strong>Open before you pay</strong>Cash on Delivery</span></li>
-            <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5" /></svg><span><strong>7-day exchange</strong>Unused items</span></li>
-          </ul>
 
           <div className="accs">
             {sizeRows(product).length > 0 && (

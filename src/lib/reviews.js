@@ -44,6 +44,14 @@ export async function submitReview(review) {
   }
 }
 
+// Reviews still waiting for the owner to match them to a delivered order. They stay in the normal review list,
+// but are not picked out as customer photos. Remove an id from this list once the order is confirmed.
+const UNCONFIRMED = ['jm-a0f68621', 'jm-3665d6b3', 'jm-674e1c62', 'jm-14424d60', 'jm-ed7dccaa']
+
+/** Customer photos for the top of a product page: this product's own reviews only. */
+export const customerPhotos = (list, max = 4) =>
+  list.filter((r) => r.photos.length && !UNCONFIRMED.includes(r.id)).flatMap((r) => r.photos.map((src) => ({ src, name: r.name }))).slice(0, max)
+
 export const average = (list) => (list.length ? list.reduce((n, r) => n + r.rating, 0) / list.length : 0)
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

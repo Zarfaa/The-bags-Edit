@@ -29,6 +29,7 @@ export default function Header() {
             ? `Free shipping on orders above ${formatPrice(SHIPPING.freeShippingThreshold)} · Cash on Delivery available`
             : `Cash on Delivery available · Flat ${formatPrice(SHIPPING.flatRate)} shipping`}
       </div>
+      <div className="announce announce-trust">Check your parcel before you pay · Cash on Delivery</div>
       <header className="header">
         <div className="container header-row">
           <button className="icon-btn menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>

@@ -65,6 +65,17 @@ export function deliveryWindow(today = new Date()) {
   return `${fmt(addBusinessDays(today, p1 + t1))} to ${fmt(addBusinessDays(today, p2 + t2))}`
 }
 
+/** The same estimate as three steps for the product page timeline. */
+export function deliverySteps(today = new Date()) {
+  const [p1, p2] = range(DELIVERY.processingDays)
+  const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  return [
+    { label: 'Order today', date: fmt(today) },
+    { label: 'Dispatched', date: `${fmt(addBusinessDays(today, p1))} to ${fmt(addBusinessDays(today, p2))}` },
+    { label: 'Delivered', date: deliveryWindow(today) },
+  ]
+}
+
 export function careFor(p) {
   const m = `${p.material} ${p.title}`.toLowerCase()
   if (/canvas/.test(m)) return ['Spot clean with a damp cloth and a little mild soap, then air dry.', 'Do not machine wash or tumble dry.', 'Store somewhere dry, away from direct sunlight.']

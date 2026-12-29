@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { WhatNext } from '../components/Trust'
 import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
 import { shippingFor } from '../lib/shipping'
@@ -144,6 +145,7 @@ export default function Checkout() {
           {failed && <p className="err banner" role="alert">{failed}</p>}
           <button className="btn btn-plum full" type="submit" disabled={sending}>{sending ? 'Placing order…' : `Place order · ${formatPrice(total)}`}</button>
           <p className="muted small center">{payment === 'cod' ? 'Open your parcel and check it, then pay in cash. 7-day exchange.' : 'Bank details are shown after you place the order.'}</p>
+          <WhatNext />
           <p className="center"><Link to="/cart" className="link-arrow">← Back to cart</Link></p>
         </aside>
       </form>

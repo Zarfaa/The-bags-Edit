@@ -39,6 +39,11 @@ export default function Footer() {
           <div>
             <strong>{STORE.name}</strong>
             <p>{STORE.tagline}</p>
+            <address className="footer-contact">
+              {STORE.whatsapp && <a href={`https://wa.me/${STORE.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp: {STORE.phoneDisplay}</a>}
+              <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
+              <span>{STORE.hours}</span>
+            </address>
           </div>
           <div className="footer-links">
             <Link to="/shop">Shop</Link>
