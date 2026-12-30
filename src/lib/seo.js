@@ -54,7 +54,7 @@ export function productMeta(p, site) {
   const url = `${site}/products/${p.handle}`
   const text = stripHtml(p.description)
   const images = p.images.map((i) => abs(i.src, site))
-  const freeShip = (p.promo && PROMO.freeDelivery) || (SHIPPING.freeShippingThreshold && p.price >= SHIPPING.freeShippingThreshold)
+  const freeShip = p.promoFreeDelivery || (SHIPPING.freeShippingThreshold && p.price >= SHIPPING.freeShippingThreshold)
   return {
     title: `${p.seoTitle || p.title} | ${STORE.name}`,
     description: clip(p.seoDescription || `${p.title}${p.material ? '. ' + p.material : ''}${text ? '. ' + text.replace(/\.+$/, '') : ''}. Cash on Delivery across Pakistan.`, 300),

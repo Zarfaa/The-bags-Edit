@@ -31,7 +31,7 @@ export default function Home() {
   const shown = (byPhoto.length
     ? byPhoto.filter((r) => !seenProducts.has(r.productId) && seenProducts.add(r.productId)).slice(0, 3).map((r) => ({ key: r.id, name: r.name, city: 'Customer', product: r.product, text: r.comment, photo: r.photos[0], handle: r.productId, rating: r.rating }))
     : REVIEWS.map((r) => ({ key: r.name + r.text, ...r, rating: 5 })))
-  const hero = getProduct('office-to-weekend-bundle') || products[0]
+  const hero = getProduct('uni-to-outing-bundle') || products[0]
   const heroSave = bundleSaving(hero)?.save
   const bundles = inCollection('bundles').filter((p) => p.images.length).slice(0, 3)
   const best = bestSellers().filter((p) => !p.collections.includes('bundles')).slice(0, 8)

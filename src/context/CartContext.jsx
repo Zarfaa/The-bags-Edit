@@ -3,6 +3,7 @@ import { getProduct } from '../lib/products'
 import { bundleDiscount, dealLabel, kindOf } from '../lib/discount'
 import { currentHandle } from '../lib/renamedHandles'
 import { amountToFreeShipping, cleanCode, isFreeDeliveryCode, shippingFor } from '../lib/shipping'
+import { maxQty } from '../config'
 import { track } from '../lib/track'
 
 const CartContext = createContext(null)
@@ -41,7 +42,7 @@ export function CartProvider({ children }) {
     const priced = items.map((l) => ({ kind: kindOf(l.product), price: l.product.price, qty: l.qty }))
     const discount = bundleDiscount(priced)
     const payable = subtotal - discount
-    const promo = items.some((l) => l.product.promo)
+    const promo = items.some((l) => l.product.promoFreeDelivery)
     const shipping = shippingFor(payable, { code, promo })
     return {
       items,
@@ -63,12 +64,12 @@ export function CartProvider({ children }) {
         setLines((cur) => {
           const found = cur.find((l) => l.handle === handle)
           return found
-            ? cur.map((l) => (l.handle === handle ? { ...l, qty: l.qty + qty } : l))
-            : [...cur, { handle, qty }]
+            ? cur.map((l) => (l.handle === handle ? { ...l, qty: Math.min(maxQty(handle), l.qty + qty) } : l))
+            : [...cur, { handle, qty: Math.min(maxQty(handle), qty) }]
         })
       },
       setQty: (handle, qty) =>
-        setLines((cur) => cur.map((l) => (l.handle === handle ? { ...l, qty: Math.max(1, qty) } : l))),
+        setLines((cur) => cur.map((l) => (l.handle === handle ? { ...l, qty: Math.min(maxQty(handle), Math.max(1, qty)) } : l))),
       remove: (handle) => setLines((cur) => cur.filter((l) => l.handle !== handle)),
       clear: () => setLines([]),
     }

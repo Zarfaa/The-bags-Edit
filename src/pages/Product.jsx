@@ -14,7 +14,7 @@ import { sizeRows, benefitsFor, careFor, categoryLabel, faqsFor, intro, tagsFor 
 import { Stars } from '../components/Stars'
 import { average, customerPhotos, fetchReviews, savedReviews } from '../lib/reviews'
 import { getProduct, related, products } from '../lib/products'
-import { RENAMED_HANDLES } from '../lib/renamedHandles'
+import { RENAMED_HANDLES, RETIRED } from '../lib/renamedHandles'
 import { thumb } from '../lib/photos'
 import { formatPrice, discountPercent } from '../lib/format'
 import { useCart } from '../context/CartContext'
@@ -22,7 +22,7 @@ import { useSeo } from '../lib/useSeo'
 import { noindexMeta, productMeta, withReviewSchema } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
 import { trackAddToCart, trackViewContent } from '../lib/analytics'
-import { DELIVERY, SHIPPING, STORE, OFFER, MIN_ORDER, PROMO } from '../config'
+import { DELIVERY, SHIPPING, STORE, OFFER, MIN_ORDER, PROMO, LAST_PIECES, maxQty } from '../config'
 
 export default function Product() {
   const { handle } = useParams()
@@ -41,6 +41,7 @@ export default function Product() {
   useSeo(product ? withReviewSchema(baseMeta, reviewsForSeo) : baseMeta)
   useEffect(() => { if (product) trackViewContent(product) }, [handle]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (!product && RETIRED[handle]) return <Navigate to={RETIRED[handle]} replace />
   if (!product && RENAMED_HANDLES[handle]) return <Navigate to={`/products/${RENAMED_HANDLES[handle]}`} replace />
   if (!product) return <section className="container section"><h1>Product not found</h1><Link to="/shop" className="btn btn-plum">Back to shop</Link></section>
 
@@ -91,7 +92,8 @@ export default function Product() {
             {off > 0 && <span className="off">{off}% off</span>}
           </p>
           {save > 0 && <p className="save">You save {formatPrice(save)}{bundle ? ' vs buying separately' : ''}</p>}
-          {product.promo && <p className="offer-note"><strong>{PROMO.name}:</strong> {formatPrice(product.price)}{PROMO.freeDelivery && ' with free delivery'}. Ends {PROMO.endsLabel}.</p>}
+          {product.promo && <p className="offer-note"><strong>{PROMO.name}:</strong> {formatPrice(product.price)}{product.promoFreeDelivery && ' with free delivery'}. Ends {PROMO.endsLabel}.</p>}
+          {LAST_PIECES.includes(product.handle) && product.inStock && <p className="offer-note"><strong>Last pieces.</strong> We are not restocking this bag. One per order, and an exchange can only be for a different bag.</p>}
           {offerOn() && kindOf(product) === 'bag' && <p className="offer-note"><strong>{OFFER.name}:</strong> buy 2 or more bags, get {OFFER.two}% off{OFFER.three > OFFER.two && `. Buy 3, get ${OFFER.three}% off`}. Ends {OFFER.endsLabel}.</p>}
           {MIN_ORDER && product.price < MIN_ORDER && <p className="min-order">Minimum order is {formatPrice(MIN_ORDER)}. Pair this with another item to check out.</p>}
           {product.colorName && <p className="muted colour">Colour: <strong>{product.colorName}</strong></p>}
@@ -99,7 +101,7 @@ export default function Product() {
             <div className="qty" aria-label="Quantity">
               <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease">−</button>
               <span>{qty}</span>
-              <button onClick={() => setQty(qty + 1)} aria-label="Increase">+</button>
+              <button onClick={() => setQty(Math.min(maxQty(product.handle), qty + 1))} aria-label="Increase">+</button>
             </div>
             <button className="btn btn-plum grow" disabled={!product.inStock || nothing} onClick={addToCart}>
               {!product.inStock ? 'Sold out' : nothing ? 'Select an item' : `${lines.length > 1 ? `Add ${lines.length} items` : 'Add to cart'} · ${formatPrice(total)}`}
@@ -145,7 +147,7 @@ export default function Product() {
                 <li>Open your parcel and check it before you pay on Cash on Delivery.</li>
                 <li>Cash on Delivery on all orders, or bank transfer (we ship once payment is confirmed).</li>
                 <li>Orders are processed in {DELIVERY.processingDays} business days, then delivered across Pakistan {DELIVERY.transitDays} business days after dispatch.</li>
-                <li>{product.promo && PROMO.freeDelivery ? `Free delivery on this bag until ${PROMO.endsLabel}. Other orders: flat` : 'Flat'} {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.</li>
+                <li>{product.promoFreeDelivery ? `Free delivery on this bag until ${PROMO.endsLabel}. Other orders: flat` : 'Flat'} {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.</li>
               </ul>
               <p><Link to="/policies/shipping" className="link-arrow">Read the full shipping policy →</Link></p>
             </Accordion>

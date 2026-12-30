@@ -43,7 +43,8 @@ function makeEnv({ failMail = false, offerEnds = '2999-01-01T00:00:00Z', promoEn
   }
   vm.createContext(ctx)
   // fixed test prices, so changing real prices never breaks these tests
-  const source = fs.readFileSync('apps-script/Code.gs', 'utf8').replace(/const PRICE_LIST = \{[\s\S]*?\n\};/, "const PRICE_LIST = { 'black-canvas-bag': [2599, 'bag'], 'cherry-keychain': [395, 'accessory'], 'brown-nora-crossbody-bag': [3095, 'bag', 2429] };")
+  const source = fs.readFileSync('apps-script/Code.gs', 'utf8').replace(/const PRICE_LIST = \{[\s\S]*?\n\};/, "const PRICE_LIST = { 'black-canvas-bag': [2599, 'bag'], 'cherry-keychain': [395, 'accessory'], 'brown-nora-crossbody-bag': [3095, 'bag', 2799], 'wallet': [425, 'accessory', 379], 'black-croc-leather-bag': [2829, 'bag', 2299], 'uni-to-outing-bundle': [5495, 'bundle', 4999] };")
+    .replace(/BUNDLE_DISCOUNT_PERCENT: \d+/, 'BUNDLE_DISCOUNT_PERCENT: 10') // the deal is switched off in the shop, its maths is still tested
     .replace(/PROMO_ENDS: '[^']*'/, `PROMO_ENDS: '${promoEnds}'`)
     .replace(/OFFER_ENDS: '[^']*'/, `OFFER_ENDS: '${offerEnds}'`)
   vm.runInContext(source + '\nthis.__t = { doPost, doGet };', ctx)
@@ -126,7 +127,19 @@ test('nora sale: offer price with free delivery is accepted without a flag, and 
   const e = makeEnv(); e.post(order({ items: [nora], subtotal: 2799, shipping: 0, total: 2799 }))
   assert.equal(e.rows[1][10], 0); assert.equal(e.rows[1][11], 2799); assert.equal(e.rows[1][14], '')
   const late = makeEnv({ promoEnds: '2000-01-01T00:00:00Z' }); late.post(order({ items: [nora], subtotal: 2799, shipping: 0, total: 2799 }))
-  assert.equal(late.rows[1][11], 2998); assert.match(late.rows[1][14], /PRICE CHECK/)
+  assert.equal(late.rows[1][11], 2998); assert.match(late.rows[1][14], /SALE PRICE/)
+})
+test('sale: bundles ship free, a sale accessory alone does not, two sale bags still get the 2-bag offer', () => {
+  const b = makeEnv(); b.post(order({ items: [{ handle: 'uni-to-outing-bundle', title: 'Uni to Outing Bundle', price: 4999, qty: 1, kind: 'bundle' }], total: 4999 }))
+  assert.equal(b.rows[1][11], 4999); assert.equal(b.rows[1][14], '')
+  const w = makeEnv(); w.post(order({ items: [{ handle: 'wallet', title: 'Wallet', price: 379, qty: 3, kind: 'accessory' }], total: 1336 }))
+  assert.equal(w.rows[1][10], 199); assert.equal(w.rows[1][14], '')
+  const two = makeEnv(); two.post(order({ items: [{ ...nora, qty: 2 }], total: 5038 })); assert.equal(two.rows[1][11], 5038); assert.equal(two.rows[1][14], '')
+})
+test('more than one last-piece Croc in an order is flagged', () => {
+  const croc = { handle: 'black-croc-leather-bag', title: 'Black Croc Bag', price: 2299, kind: 'bag' }
+  const one = makeEnv(); one.post(order({ items: [{ ...croc, qty: 1 }], total: 2299 })); assert.equal(one.rows[1][14], '')
+  const two = makeEnv(); two.post(order({ items: [{ ...croc, qty: 2 }], total: 4138 })); assert.match(two.rows[1][14], /STOCK CHECK/)
 })
 test('WELCOME10 gives free delivery, not money off; an unknown code gives nothing', () => {
   const e = makeEnv(); e.post(order({ code: ' welcome10 ', shipping: 0, total: 2599 }))

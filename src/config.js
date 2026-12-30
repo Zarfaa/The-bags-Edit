@@ -32,14 +32,41 @@ export const OFFER = {
 }
 
 // Price offer on chosen products. While it runs, the normal price is crossed out and any order holding one of
-// these products gets free delivery. After endsAt the site goes back to the normal price by itself.
+// these bags or bundles gets free delivery. After endsAt the site goes back to the normal price by itself.
 // Keep in sync with PROMO in apps-script/Code.gs.
 export const PROMO = {
-  name: 'Nora Sale',
-  endsAt: '2027-01-10T23:59:59+05:00',
-  endsLabel: '10 January',
-  freeDelivery: true,
-  prices: { 'brown-nora-crossbody-bag': 2799, 'red-nora-crossbody-bag': 2799 },
+  name: 'New Year Sale',
+  endsAt: '2027-01-15T23:59:59+05:00',
+  endsLabel: '15 January',
+  freeDelivery: true, // for bags and bundles; accessories on sale do not bring free delivery
+  prices: {
+    'gray-shoulder-bag': 2499,
+    'red-shoulder-bag': 2499,
+    'olive-shoulder-bag': 2499,
+    'skin-shoulder-bag': 2499,
+    'beige-canvas-bag': 2699,
+    'black-canvas-bag': 2699,
+    'brown-canvas-bag': 2699,
+    'tan-bloom-shoulder-bag': 2699,
+    'black-bloom-shoulder-bag': 2699,
+    'brown-nora-crossbody-bag': 2799,
+    'red-nora-crossbody-bag': 2799,
+    'yellow-tote-bag': 2799,
+    'beige-windsor-leather-tote': 2899,
+    'brown-windsor-leather-tote': 2899,
+    'black-sienna-shoulder-bag': 2899,
+    'brown-sienna-shoulder-bag': 2899,
+    'beige-aira-tote-bag': 2999,
+    'brown-aira-tote-bag': 2999,
+    'cyme-tote': 3395,
+    'black-croc-leather-bag': 2299,
+    'office-to-weekend-bundle': 4899,
+    'day-night-bundle': 5549,
+    'uni-to-outing-bundle': 4999,
+    'work-to-dinner-bundle': 5099,
+    'cherry-keychain': 419,
+    'wallet': 379,
+  },
 }
 
 // Codes customers can type in the cart or at checkout. Each one gives free delivery.
@@ -61,7 +88,15 @@ export const SHIPPING = {
 
 // Bag + accessory discount: buy at least one bag and one accessory together and every accessory gets this % off.
 // Bundles are already discounted, so they neither qualify nor count as a bag. Set percent to 0 to turn it off.
-export const BUNDLE_DISCOUNT = { percent: 10 }
+// Off since 30 Dec 2026: on top of the sale prices it took the keychain and wallet under the 25% margin rule.
+export const BUNDLE_DISCOUNT = { percent: 0 }
+
+// Most pieces one order can hold, for items that are nearly gone. Keep in sync with MAX_PER_ORDER in apps-script/Code.gs.
+export const MAX_PER_ORDER = { 'black-croc-leather-bag': 1 }
+export const maxQty = (handle) => MAX_PER_ORDER[handle] || 20
+
+// Bags being sold out for good: shows a last-pieces note on the product page.
+export const LAST_PIECES = ['black-croc-leather-bag']
 
 // Payment methods offered at checkout (Phase 2)
 export const PAYMENTS = [

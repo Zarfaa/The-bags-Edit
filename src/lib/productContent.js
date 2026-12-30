@@ -87,7 +87,7 @@ export function faqsFor(p) {
   return [
     ['Is Cash on Delivery available?', `Yes, on every order across Pakistan. You can also pay by bank transfer and get ${BANK_DISCOUNT.percent}% off your whole cart. We ship once your payment is confirmed.`],
     ['How long will delivery take?', `We process orders in ${DELIVERY.processingDays} business days and delivery takes ${DELIVERY.transitDays} business days after that.`],
-    ['How much is shipping?', p.promo && PROMO.freeDelivery ? `Free on this bag until ${PROMO.endsLabel}.` : `A flat ${formatPrice(SHIPPING.flatRate)}${SHIPPING.freeShippingThreshold ? `, and free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}. Use code ${FREE_DELIVERY_CODES[0]} for free delivery.`],
+    ['How much is shipping?', p.promoFreeDelivery ? `Free on this bag until ${PROMO.endsLabel}.` : `A flat ${formatPrice(SHIPPING.flatRate)}${SHIPPING.freeShippingThreshold ? `, and free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}. Use code ${FREE_DELIVERY_CODES[0]} for free delivery.`],
     ['Is there a minimum order?', `Yes, ${formatPrice(MIN_ORDER)} before delivery charges.`],
     ['Will it look exactly like the photos?', 'We show our bags as accurately as we can. Colours can look slightly different on different screens.'],
     ['Can I return or exchange my order?', 'Yes, you can ask for an exchange within 7 days of delivery. The item must be unused and in its original packaging. If you changed your mind, you pay the courier charges. No cash refunds.'],

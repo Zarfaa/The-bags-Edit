@@ -8,5 +8,5 @@ export const priced = (list, saleLive, promo) =>
   list.map((p) => {
     if (saleLive) return p.salePrice ? { ...p, price: p.salePrice } : p
     const offer = promoOn(promo) && promo.prices[p.handle]
-    return offer ? { ...p, compareAtPrice: p.price, price: offer, promo: true } : p
+    return offer ? { ...p, compareAtPrice: p.price, price: offer, promo: true, promoFreeDelivery: promo.freeDelivery && !p.collections.includes('accessories') } : p
   })
