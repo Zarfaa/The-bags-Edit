@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { OFFER, SHIPPING, STORE } from '../config'
+import { BANK_DISCOUNT, FREE_DELIVERY_CODES, OFFER, STORE } from '../config'
 import { offerOn } from '../lib/discount'
-import { formatPrice } from '../lib/format'
 
 export default function Header() {
   const { count } = useCart()
@@ -23,13 +22,13 @@ export default function Header() {
   return (
     <>
       <div className="announce">
-        {offerOn()
-          ? `${OFFER.name}: 2 bags ${OFFER.two}% off · 3 bags ${OFFER.three}% off · Free delivery on 2+ bags · Ends ${OFFER.endsLabel}`
-          : SHIPPING.freeShippingThreshold
-            ? `Free shipping on orders above ${formatPrice(SHIPPING.freeShippingThreshold)} · Cash on Delivery available`
-            : `Cash on Delivery available · Flat ${formatPrice(SHIPPING.flatRate)} shipping`}
+        <span>{BANK_DISCOUNT.percent}% off your whole cart with bank transfer</span>
+        <span>Free delivery with code <strong>{FREE_DELIVERY_CODES[0]}</strong></span>
       </div>
-      <div className="announce announce-trust">Check your parcel before you pay · Cash on Delivery</div>
+      <div className="announce announce-trust">
+        {offerOn() && <span>{OFFER.name}: {OFFER.two}% off 2 or more bags, ends {OFFER.endsLabel}</span>}
+        <span>Check your parcel before you pay</span>
+      </div>
       <header className="header">
         <div className="container header-row">
           <button className="icon-btn menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>

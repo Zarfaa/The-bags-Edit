@@ -22,7 +22,7 @@ function makeSheet() {
   }
 }
 
-function makeEnv({ failMail = false, offerEnds = '2999-01-01T00:00:00Z' } = {}) {
+function makeEnv({ failMail = false, offerEnds = '2999-01-01T00:00:00Z', promoEnds = '2999-01-01T00:00:00Z' } = {}) {
   const sheets = {}
   const mails = []
   const cacheStore = new Map()
@@ -43,7 +43,8 @@ function makeEnv({ failMail = false, offerEnds = '2999-01-01T00:00:00Z' } = {}) 
   }
   vm.createContext(ctx)
   // fixed test prices, so changing real prices never breaks these tests
-  const source = fs.readFileSync('apps-script/Code.gs', 'utf8').replace(/const PRICE_LIST = \{[\s\S]*?\n\};/, "const PRICE_LIST = { 'black-canvas-bag': [2599, 'bag'], 'cherry-keychain': [395, 'accessory'] };")
+  const source = fs.readFileSync('apps-script/Code.gs', 'utf8').replace(/const PRICE_LIST = \{[\s\S]*?\n\};/, "const PRICE_LIST = { 'black-canvas-bag': [2599, 'bag'], 'cherry-keychain': [395, 'accessory'], 'brown-nora-crossbody-bag': [3095, 'bag', 2429] };")
+    .replace(/PROMO_ENDS: '[^']*'/, `PROMO_ENDS: '${promoEnds}'`)
     .replace(/OFFER_ENDS: '[^']*'/, `OFFER_ENDS: '${offerEnds}'`)
   vm.runInContext(source + '\nthis.__t = { doPost, doGet };', ctx)
   const post = (payload) => JSON.parse(ctx.__t.doPost({ postData: { contents: JSON.stringify(payload) } }).text)
@@ -109,8 +110,8 @@ test('free shipping is judged after the discount', () => {
   const e2 = makeEnv(); e2.post(order({ items: [{ ...big, price: 3150 }, { ...a, price: 400 }], subtotal: 3550, discount: 40, shipping: 0, total: 3510 })); assert.equal(e2.rows[1][11], 3510)
   const e3 = makeEnv(); e3.post(order({ items: [{ ...big, price: 3120 }, { ...a, price: 400 }], subtotal: 3520, discount: 40, shipping: 199, total: 3679 })); assert.equal(e3.rows[1][10], 199); assert.doesNotMatch(e3.rows[1][14], /TOTAL MISMATCH/)
 })
-test('year end offer: 2 bags get 10% off, 3 get 15%, and it stops after the end date', () => {
-  for (const [qty, off] of [[1, 0], [2, 520], [3, 1170]]) {
+test('year end offer: 2 or more bags get 10% off, and it stops after the end date', () => {
+  for (const [qty, off] of [[1, 0], [2, 520], [3, 780]]) {
     const e = makeEnv(); const sub = 2599 * qty, ship = sub - off >= 3499 ? 0 : 199
     e.post(order({ items: [{ ...bag, qty }], subtotal: sub, discount: off, shipping: ship, total: sub - off + ship }))
     assert.equal(e.rows[1][16], off); assert.equal(e.rows[1][14], '')
@@ -119,6 +120,25 @@ test('year end offer: 2 bags get 10% off, 3 get 15%, and it stops after the end 
   const e = makeEnv({ offerEnds: '2000-01-01T00:00:00Z' })
   e.post(order({ items: [{ ...bag, qty: 2 }], subtotal: 5198, shipping: 0, total: 5198 }))
   assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][14], '')
+})
+const nora = { handle: 'brown-nora-crossbody-bag', title: 'Brown Nora Crossbody Bag', price: 2799, qty: 1, kind: 'bag' }
+test('nora sale: offer price with free delivery is accepted without a flag, and flagged once the sale is over', () => {
+  const e = makeEnv(); e.post(order({ items: [nora], subtotal: 2799, shipping: 0, total: 2799 }))
+  assert.equal(e.rows[1][10], 0); assert.equal(e.rows[1][11], 2799); assert.equal(e.rows[1][14], '')
+  const late = makeEnv({ promoEnds: '2000-01-01T00:00:00Z' }); late.post(order({ items: [nora], subtotal: 2799, shipping: 0, total: 2799 }))
+  assert.equal(late.rows[1][11], 2998); assert.match(late.rows[1][14], /PRICE CHECK/)
+})
+test('WELCOME10 gives free delivery, not money off; an unknown code gives nothing', () => {
+  const e = makeEnv(); e.post(order({ code: ' welcome10 ', shipping: 0, total: 2599 }))
+  assert.equal(e.rows[1][10], 0); assert.equal(e.rows[1][11], 2599); assert.equal(e.rows[1][16], 0); assert.equal(e.rows[1][17], 'WELCOME10'); assert.equal(e.rows[1][14], '')
+  const bad = makeEnv(); bad.post(order({ code: 'FREE' })); assert.equal(bad.rows[1][11], 2798); assert.equal(bad.rows[1][17], ''); assert.equal(bad.rows[1][14], '')
+})
+test('bank transfer takes 10% off all items after other discounts, keeps free delivery, and leaves the delivery fee alone', () => {
+  const e = makeEnv(); e.post(order({ paymentMethod: 'bank', total: 2538 })) // 2599 - 260 + 199
+  assert.equal(e.rows[1][11], 2538); assert.equal(e.rows[1][16], 260); assert.equal(e.rows[1][14], ''); assert.match(e.mails[0].body, /Bank transfer discount: -Rs 260/); assert.match(e.mails[1].htmlBody, /Bank transfer discount/)
+  const two = makeEnv(); two.post(order({ items: [{ ...bag, qty: 1 }, nora], paymentMethod: 'bank', total: 4372 })) // 5398 - 540 = 4858, - 486
+  assert.equal(two.rows[1][11], 4372); assert.equal(two.rows[1][16], 1026); assert.equal(two.rows[1][14], '')
+  const edge = makeEnv(); edge.post(order({ items: [{ handle: 'x', title: 'X', price: 3600, qty: 1 }], paymentMethod: 'bank', total: 3240 })); assert.equal(edge.rows[1][10], 0)
 })
 test('an order under Rs 1,000 is flagged; one at or above is not', () => {
   for (const [qty, flagged] of [[1, true], [3, false]]) {
@@ -166,7 +186,7 @@ test('review request links list delivered orders only', () => {
   assert.equal(list.length, 2); assert.match(list[1][4], /^https:\/\/wa\.me\/923001234567\?text=Hi%20Ayesha/)
 })
 test('bank transfer order is labelled and owner told to wait for payment', () => {
-  const e = makeEnv(); e.post(order({ paymentMethod: 'bank' }))
+  const e = makeEnv(); e.post(order({ paymentMethod: 'bank', total: 2538 }))
   assert.equal(e.rows[1][12], 'Bank Transfer'); assert.match(e.mails[0].body, /wait for the payment screenshot/)
 })
 test('email failure still saves the order and flags it', () => {

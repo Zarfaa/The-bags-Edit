@@ -3,12 +3,13 @@ import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import ProductImage from './ProductImage'
 import { formatPrice } from '../lib/format'
-import { discountHint, kindOf } from '../lib/discount'
-import { amountToFreeShipping, amountToMinimum, shippingFor } from '../lib/shipping'
+import { bankDiscount, discountHint, kindOf } from '../lib/discount'
+import { BANK_DISCOUNT } from '../config'
+import { amountToMinimum } from '../lib/shipping'
 
 /** Slides in after "Add to cart" so the shopper can go straight to checkout. */
 export default function CartDrawer() {
-  const { items, subtotal, discount, discountLabel, payable, drawerOpen, closeDrawer } = useCart()
+  const { items, subtotal, discount, discountLabel, payable, shipping, toFreeShipping: toFree, drawerOpen, closeDrawer } = useCart()
   const { pathname } = useLocation()
   const panel = useRef(null)
   const open = drawerOpen && items.length > 0
@@ -34,8 +35,6 @@ export default function CartDrawer() {
   if (!open) return null
   const hint = discountHint(items.map((l) => ({ kind: kindOf(l.product), price: l.product.price, qty: l.qty })))
   const short = amountToMinimum(payable)
-  const toFree = amountToFreeShipping(payable)
-  const shipping = shippingFor(payable)
 
   return (
     <div className="drawer-back" onClick={closeDrawer}>
@@ -61,6 +60,7 @@ export default function CartDrawer() {
           {discount > 0 && <p className="drawer-row"><span>{discountLabel}</span><span>−{formatPrice(discount)}</span></p>}
           <p className="drawer-row"><span>Delivery</span><span>{shipping ? formatPrice(shipping) : 'Free'}</span></p>
           <p className="drawer-row total"><span>Total</span><span>{formatPrice(subtotal - discount + shipping)}</span></p>
+          {BANK_DISCOUNT.percent > 0 && short === 0 && <p className="small bank-save">Pay by bank transfer and save {formatPrice(bankDiscount(payable))}</p>}
           {short > 0
             ? <Link to="/shop" className="btn btn-plum full" onClick={closeDrawer}>Keep shopping</Link>
             : <Link to="/checkout" className="btn btn-plum full" onClick={closeDrawer}>Checkout</Link>}

@@ -22,7 +22,7 @@ import { useSeo } from '../lib/useSeo'
 import { noindexMeta, productMeta, withReviewSchema } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
 import { trackAddToCart, trackViewContent } from '../lib/analytics'
-import { DELIVERY, SHIPPING, STORE, OFFER, MIN_ORDER } from '../config'
+import { DELIVERY, SHIPPING, STORE, OFFER, MIN_ORDER, PROMO } from '../config'
 
 export default function Product() {
   const { handle } = useParams()
@@ -91,7 +91,8 @@ export default function Product() {
             {off > 0 && <span className="off">{off}% off</span>}
           </p>
           {save > 0 && <p className="save">You save {formatPrice(save)}{bundle ? ' vs buying separately' : ''}</p>}
-          {offerOn() && kindOf(product) === 'bag' && <p className="offer-note"><strong>{OFFER.name}:</strong> buy 2 bags, get {OFFER.two}% off. Buy 3, get {OFFER.three}% off. Ends {OFFER.endsLabel}.</p>}
+          {product.promo && <p className="offer-note"><strong>{PROMO.name}:</strong> {formatPrice(product.price)}{PROMO.freeDelivery && ' with free delivery'}. Ends {PROMO.endsLabel}.</p>}
+          {offerOn() && kindOf(product) === 'bag' && <p className="offer-note"><strong>{OFFER.name}:</strong> buy 2 or more bags, get {OFFER.two}% off{OFFER.three > OFFER.two && `. Buy 3, get ${OFFER.three}% off`}. Ends {OFFER.endsLabel}.</p>}
           {MIN_ORDER && product.price < MIN_ORDER && <p className="min-order">Minimum order is {formatPrice(MIN_ORDER)}. Pair this with another item to check out.</p>}
           {product.colorName && <p className="muted colour">Colour: <strong>{product.colorName}</strong></p>}
           <div className="buy">
@@ -144,7 +145,7 @@ export default function Product() {
                 <li>Open your parcel and check it before you pay on Cash on Delivery.</li>
                 <li>Cash on Delivery on all orders, or bank transfer (we ship once payment is confirmed).</li>
                 <li>Orders are processed in {DELIVERY.processingDays} business days, then delivered across Pakistan {DELIVERY.transitDays} business days after dispatch.</li>
-                <li>Flat {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.</li>
+                <li>{product.promo && PROMO.freeDelivery ? `Free delivery on this bag until ${PROMO.endsLabel}. Other orders: flat` : 'Flat'} {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.</li>
               </ul>
               <p><Link to="/policies/shipping" className="link-arrow">Read the full shipping policy →</Link></p>
             </Accordion>

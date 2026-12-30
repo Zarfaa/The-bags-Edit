@@ -14,9 +14,9 @@ const text = (html) =>
 const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
 const money = (n) => `${Number(n).toFixed(2)} PKR`
 
-export const COLUMNS = ['id', 'title', 'description', 'availability', 'condition', 'price', 'sale_price', 'link', 'image_link', 'additional_image_link', 'brand', 'color', 'product_type', 'custom_label_0']
+export const COLUMNS = ['id', 'title', 'description', 'availability', 'condition', 'price', 'sale_price', 'sale_price_effective_date', 'link', 'image_link', 'additional_image_link', 'brand', 'color', 'product_type', 'custom_label_0']
 
-export function feedRows(products, site) {
+export function feedRows(products, site, promo) {
   return products
     .filter((p) => !p.collections.includes('accessories') && !LEFT_OUT.includes(p.handle) && p.images.length)
     .map((p) => {
@@ -29,6 +29,8 @@ export function feedRows(products, site) {
         condition: 'new',
         price: money(onOffer ? p.compareAtPrice : p.price),
         sale_price: onOffer ? money(p.price) : '',
+        // tells Meta to stop showing the offer price by itself when the offer ends
+        sale_price_effective_date: p.promo ? `2026-12-30T00:00+05:00/${promo.endsAt.slice(0, 16)}+05:00` : '',
         link: `${site}/products/${p.handle}?utm_source=facebook&utm_medium=catalog`,
         image_link: site + p.images[0].src,
         additional_image_link: p.images.slice(1, 10).map((i) => site + i.src).join(','),
@@ -40,5 +42,5 @@ export function feedRows(products, site) {
     })
 }
 
-export const metaFeed = (products, site) =>
-  [COLUMNS.join(','), ...feedRows(products, site).map((r) => COLUMNS.map((c) => cell(r[c])).join(','))].join('\n') + '\n'
+export const metaFeed = (products, site, promo) =>
+  [COLUMNS.join(','), ...feedRows(products, site, promo).map((r) => COLUMNS.map((c) => cell(r[c])).join(','))].join('\n') + '\n'

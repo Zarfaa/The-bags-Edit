@@ -478,8 +478,8 @@
     "title": "Brown Nora Crossbody Bag",
     "description": "<p>Perfect everyday bag for Pakistani women on the go. Compact, stylish and hands-free. Fits all your essentials without the bulk.</p>",
     "material": "✓ PU (faux leather)",
-    "price": 2809,
-    "compareAtPrice": 3319,
+    "price": 3095,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -517,8 +517,8 @@
       {
         "sku": null,
         "name": "brown",
-        "price": 2809,
-        "compareAtPrice": 3319,
+        "price": 3095,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 21
       }
@@ -1123,8 +1123,8 @@
     "title": "Red Nora Crossbody Bag",
     "description": "<p><strong>Red Nora Crossbody Bag</strong>, a compact, hands-free bag with a bold pop of red for effortless everyday styling.</p>",
     "material": "✓ Grain-textured PU (faux leather)",
-    "price": 2809,
-    "compareAtPrice": 3319,
+    "price": 3095,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -1161,8 +1161,8 @@
       {
         "sku": null,
         "name": "red",
-        "price": 2809,
-        "compareAtPrice": 3319,
+        "price": 3095,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 19
       }

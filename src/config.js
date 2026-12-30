@@ -28,8 +28,27 @@ export const OFFER = {
   endsAt: '2027-01-05T23:59:59+05:00',
   endsLabel: '5 January',
   two: 10,
-  three: 15,
+  three: 10, // same as two: a higher rate for 3 bags took some orders under the 25% margin rule
 }
+
+// Price offer on chosen products. While it runs, the normal price is crossed out and any order holding one of
+// these products gets free delivery. After endsAt the site goes back to the normal price by itself.
+// Keep in sync with PROMO in apps-script/Code.gs.
+export const PROMO = {
+  name: 'Nora Sale',
+  endsAt: '2027-01-10T23:59:59+05:00',
+  endsLabel: '10 January',
+  freeDelivery: true,
+  prices: { 'brown-nora-crossbody-bag': 2799, 'red-nora-crossbody-bag': 2799 },
+}
+
+// Codes customers can type in the cart or at checkout. Each one gives free delivery.
+// Keep in sync with FREE_DELIVERY_CODES in apps-script/Code.gs.
+export const FREE_DELIVERY_CODES = ['WELCOME10']
+
+// % off all items (after other discounts, delivery not counted) when the customer pays by bank transfer. 0 = off.
+// Keep in sync with BANK_DISCOUNT_PERCENT in apps-script/Code.gs.
+export const BANK_DISCOUNT = { percent: 10 }
 
 // Smallest order accepted: items total after discounts, delivery not counted. null = no minimum.
 // Keep in sync with MIN_ORDER in apps-script/Code.gs.
@@ -47,7 +66,7 @@ export const BUNDLE_DISCOUNT = { percent: 10 }
 // Payment methods offered at checkout (Phase 2)
 export const PAYMENTS = [
   { id: 'cod', label: 'Cash on Delivery', hint: 'Open your parcel, check it, then pay in cash.' },
-  { id: 'bank', label: 'Bank Transfer', hint: 'Transfer now and send us the screenshot. We ship once payment is confirmed.' },
+  { id: 'bank', label: 'Bank Transfer', hint: 'Transfer after you order and send us the screenshot. We ship once payment is confirmed.' },
 ]
 
 // TODO (owner): fill these in. While empty, the order page tells customers the details will be sent on WhatsApp/email.

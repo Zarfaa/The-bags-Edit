@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { DELIVERY, SHIPPING, STORE, MIN_ORDER } from '../config'
+import { BANK_DISCOUNT, DELIVERY, FREE_DELIVERY_CODES, SHIPPING, STORE, MIN_ORDER } from '../config'
 import { formatPrice } from '../lib/format'
 
 const email = <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
@@ -16,12 +16,12 @@ export const POLICIES = {
         <h2>Delivery time</h2>
         <p>Orders are processed within {DELIVERY.processingDays} business days. Delivery across Pakistan typically takes <strong>{DELIVERY.transitDays} business days after dispatch</strong>.</p>
         <h2>Shipping charges</h2>
-        <p>Shipping is a flat <strong>{formatPrice(SHIPPING.flatRate)}</strong> per order. Orders of <strong>{formatPrice(SHIPPING.freeShippingThreshold)} or more</strong> ship free.</p>
+        <p>Shipping is a flat <strong>{formatPrice(SHIPPING.flatRate)}</strong> per order. Orders of <strong>{formatPrice(SHIPPING.freeShippingThreshold)} or more</strong> ship free, and so do orders placed with code <strong>{FREE_DELIVERY_CODES[0]}</strong>.</p>
         <p>The minimum order is <strong>{formatPrice(MIN_ORDER)}</strong>, not counting delivery.</p>
         <h2>Coverage</h2>
         <p>We ship to all cities and towns across Pakistan, including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar and Quetta.</p>
         <h2>Payment on delivery</h2>
-        <p>Cash on Delivery is available on all orders, and you can open your parcel and check it before you pay. If you choose bank transfer, we dispatch your order once your payment is confirmed.</p>
+        <p>Cash on Delivery is available on all orders, and you can open your parcel and check it before you pay. If you choose bank transfer, you get <strong>{BANK_DISCOUNT.percent}% off your items</strong> (delivery not included) and we dispatch your order once your payment is confirmed.</p>
         <h2>Order tracking</h2>
         <p>Once your order is dispatched, you will receive a tracking number via WhatsApp or email.</p>
         <h2>Please check your details</h2>

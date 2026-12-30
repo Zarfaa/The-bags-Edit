@@ -1,6 +1,6 @@
 // Page metadata shared by the browser (useSeo) and the build step (scripts/prerender.mjs).
 // Pure functions only: no browser APIs and no import.meta, so Node can import this file.
-import { COLLECTIONS, DELIVERY, SHIPPING, STORE } from '../config.js'
+import { COLLECTIONS, DELIVERY, PROMO, SHIPPING, STORE } from '../config.js'
 
 export const DEFAULT_IMAGE = '/og-image.jpg'
 
@@ -54,7 +54,7 @@ export function productMeta(p, site) {
   const url = `${site}/products/${p.handle}`
   const text = stripHtml(p.description)
   const images = p.images.map((i) => abs(i.src, site))
-  const freeShip = SHIPPING.freeShippingThreshold && p.price >= SHIPPING.freeShippingThreshold
+  const freeShip = (p.promo && PROMO.freeDelivery) || (SHIPPING.freeShippingThreshold && p.price >= SHIPPING.freeShippingThreshold)
   return {
     title: `${p.seoTitle || p.title} | ${STORE.name}`,
     description: clip(p.seoDescription || `${p.title}${p.material ? '. ' + p.material : ''}${text ? '. ' + text.replace(/\.+$/, '') : ''}. Cash on Delivery across Pakistan.`, 300),
@@ -65,7 +65,7 @@ export function productMeta(p, site) {
         '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: text || p.title, sku: p.variants[0]?.sku || p.handle, url,
         ...(images.length ? { image: images } : {}), brand: { '@type': 'Brand', name: STORE.name }, ...(p.colorName ? { color: p.colorName } : {}), ...(p.material ? { material: p.material } : {}),
         offers: {
-          '@type': 'Offer', url, price: p.price, priceCurrency: 'PKR', itemCondition: 'https://schema.org/NewCondition',
+          '@type': 'Offer', url, price: p.price, priceCurrency: 'PKR', ...(p.promo ? { priceValidUntil: PROMO.endsAt.slice(0, 10) } : {}), itemCondition: 'https://schema.org/NewCondition',
           availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', seller: { '@id': orgId(site) },
           shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: freeShip ? 0 : SHIPPING.flatRate, currency: 'PKR' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PK' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 5, maxValue: 7, unitCode: 'DAY' } } },
           hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'PK', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, returnMethod: 'https://schema.org/ReturnByMail' },
