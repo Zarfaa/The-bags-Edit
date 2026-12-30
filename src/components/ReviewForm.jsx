@@ -69,7 +69,7 @@ export default function ReviewForm({ product }) {
   if (done)
     return (
       <div className="box review-thanks" role="status">
-        <h3>Thank you for your review!</h3>
+        <h3>Thank you for your review</h3>
         <p>We read every review. Yours will appear on the site once we have approved it.</p>
       </div>
     )

@@ -84,12 +84,11 @@ export default function Product() {
             {reviews.length > 0 ? (
               <a href="#reviews" className="rating-link"><Stars value={average(reviews)} /> <strong>{average(reviews).toFixed(1)}</strong> <span>| {reviews.length} review{reviews.length === 1 ? '' : 's'}</span></a>
             ) : <a href="#write-review" className="muted small">Be the first to review</a>}
-            {product.inStock ? <span className="stock ok">● In stock</span> : <span className="stock out">● Sold out</span>}
+            {product.inStock ? <span className="stock ok">In stock</span> : <span className="stock out">Sold out</span>}
           </p>
           <p className="price big">
             <span>{formatPrice(product.price)}</span>
             {was && <s>{formatPrice(was)}</s>}
-            {off > 0 && <span className="off">{off}% off</span>}
           </p>
           {save > 0 && <p className="save">You save {formatPrice(save)}{bundle ? ' vs buying separately' : ''}</p>}
           {product.promo && <p className="offer-note"><strong>{PROMO.name}:</strong> {formatPrice(product.price)}{product.promoFreeDelivery && ' with free delivery'}. Ends {PROMO.endsLabel}.</p>}
@@ -108,14 +107,14 @@ export default function Product() {
             </button>
           </div>
           {added && (
-            <p className="added">Added to cart. <Link to="/cart" className="link-arrow">View cart →</Link></p>
+            <p className="added">Added to cart. <Link to="/cart" className="link-arrow">View cart</Link></p>
           )}
           <button className="btn btn-outline full" disabled={!product.inStock || nothing} onClick={() => { addSelected(); nav('/cart') }}>Buy it now</button>
           {STORE.whatsapp && (
             <a className="btn btn-outline full" href={`https://wa.me/${STORE.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer">Order via WhatsApp</a>
           )}
-          {STORE.whatsapp && <p className="wa-help">Confused? WhatsApp pe poochein, hum help karenge.</p>}
-          {BUNDLE_DISCOUNT.percent > 0 && kindOf(product) === 'accessory' && <p className="deal-hint">🎁 Add any bag to your cart and this accessory is <strong>{BUNDLE_DISCOUNT.percent}% off</strong>. <Link to="/shop" className="link-arrow">Browse bags →</Link></p>}
+          {STORE.whatsapp && <p className="wa-help">Need advice before you order? We are happy to help on WhatsApp.</p>}
+          {BUNDLE_DISCOUNT.percent > 0 && kindOf(product) === 'accessory' && <p className="deal-hint">Add any bag to your cart and this accessory is <strong>{BUNDLE_DISCOUNT.percent}% off</strong>. <Link to="/shop" className="link-arrow">Browse bags</Link></p>}
           <TrustTiles />
           {product.inStock && <DeliverySteps />}
           {photos.length > 1 && (
@@ -149,11 +148,11 @@ export default function Product() {
                 <li>Orders are processed in {DELIVERY.processingDays} business days, then delivered across Pakistan {DELIVERY.transitDays} business days after dispatch.</li>
                 <li>{product.promoFreeDelivery ? `Free delivery on this bag until ${PROMO.endsLabel}. Other orders: flat` : 'Flat'} {formatPrice(SHIPPING.flatRate)} shipping{SHIPPING.freeShippingThreshold ? `, free on orders above ${formatPrice(SHIPPING.freeShippingThreshold)}` : ''}.</li>
               </ul>
-              <p><Link to="/policies/shipping" className="link-arrow">Read the full shipping policy →</Link></p>
+              <p><Link to="/policies/shipping" className="link-arrow">Read the full shipping policy</Link></p>
             </Accordion>
             <Accordion title="Returns & Exchange">
               <p>Exchange within 7 days of delivery, unused and in original packaging. Damaged, wrong or missing items are replaced or given as a voucher. If you changed your mind, you pay the courier charges. No cash refunds.</p>
-              <p><Link to="/policies/returns" className="link-arrow">Read the full policy →</Link></p>
+              <p><Link to="/policies/returns" className="link-arrow">Read the full policy</Link></p>
             </Accordion>
             <Accordion title="FAQs">
               <dl className="faq">{faqsFor(product).map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
@@ -163,7 +162,7 @@ export default function Product() {
       </section>
 
       <section className="container section" id="reviews">
-        <h2 className="section-title">See what people are saying</h2>
+        <h2 className="section-title">Customer reviews</h2>
         <ReviewCarousel reviews={reviews} />
       </section>
 
@@ -176,7 +175,7 @@ export default function Product() {
         <section className="help-band" aria-labelledby="help-title">
           <div className="container">
             <h2 id="help-title">Not sure which bag is right for you?</h2>
-            <p>Tell us what you carry every day and we will help you choose, on WhatsApp.</p>
+            <p>Tell us what you carry each day and we will recommend one on WhatsApp.</p>
             <a className="btn btn-light" href={`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent('Hi! Can you help me choose a bag?')}`} target="_blank" rel="noreferrer">Chat with us</a>
           </div>
         </section>
