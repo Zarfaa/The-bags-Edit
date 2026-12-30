@@ -386,3 +386,15 @@ main:focus { outline: none; }
 .summary .promo, .summary .promo-on { max-width: none; margin: 14px 0; }
 .bank-save { color: var(--plum); font-size: 14px; }
 .pay-off { font-style: normal; font-size: 12px; font-weight: 600; background: var(--plum); color: #fff; border-radius: 20px; padding: 2px 9px; margin-left: 8px; }
+
+/* checkout: message on the bank transfer option. Pops in, then nudges gently; still for people who prefer less motion */
+.pay-bank { flex-wrap: wrap; border-color: var(--plum); }
+.pay-bank > span:last-child { flex: 1; min-width: 0; }
+.bank-pop { position: relative; flex: 0 0 100%; display: block; background: var(--plum); color: #fff; border-radius: 12px; padding: 11px 14px; margin-bottom: 4px; transform-origin: 24px 100%; animation: bank-pop .55s cubic-bezier(.2, 1.5, .4, 1) both, bank-nudge 3.2s ease-in-out 1.6s 4; }
+.bank-pop::after { content: ''; position: absolute; left: 22px; bottom: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: var(--plum); }
+.bank-pop strong { display: block; font-size: 15.5px; line-height: 1.35; }
+.pay .bank-pop small { color: #fff; opacity: .92; margin-top: 2px; font-size: 13px; }
+.bank-pop.done { background: #1b7f3b; animation: bank-pop .55s cubic-bezier(.2, 1.5, .4, 1) both; } .bank-pop.done::after { border-top-color: #1b7f3b; }
+@keyframes bank-pop { from { opacity: 0; transform: translateY(10px) scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes bank-nudge { 0%, 24%, 100% { transform: none; } 6% { transform: translateY(-4px) scale(1.015); } 12% { transform: none; } 18% { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .bank-pop, .bank-pop.done { animation: none; } }

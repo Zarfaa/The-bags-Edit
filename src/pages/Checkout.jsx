@@ -118,9 +118,17 @@ export default function Checkout() {
           <h2>Payment</h2>
           <div className="pay-options" role="radiogroup" aria-label="Payment method">
             {PAYMENTS.map((p) => (
-              <label key={p.id} className={`pay ${payment === p.id ? 'on' : ''}`}>
+              <label key={p.id} className={`pay ${payment === p.id ? 'on' : ''} ${p.id === 'bank' && bankOff > 0 ? 'pay-bank' : ''}`}>
+                {p.id === 'bank' && bankOff > 0 && (
+                  // key: the message pops in again when it changes
+                  <span key={payment} className={`bank-pop ${payment === 'bank' ? 'done' : ''}`} aria-live="polite">
+                    {payment === 'bank'
+                      ? <><strong>Zabardast! {formatPrice(bankOff)} bach gaye 🎉</strong><small>Pay {formatPrice(payable - bankOff + shipping)} instead of {formatPrice(payable + shipping)}</small></>
+                      : <><strong>Pay by bank, save {formatPrice(bankOff)} abhi!</strong><small>Same order, sirf {formatPrice(payable - bankOff + shipping)}. No code needed.</small></>}
+                  </span>
+                )}
                 <input type="radio" name="payment" value={p.id} checked={payment === p.id} onChange={() => setPayment(p.id)} />
-                <span><strong>{p.label}{p.id === 'bank' && BANK_DISCOUNT.percent > 0 && <em className="pay-off">{BANK_DISCOUNT.percent}% off</em>}</strong><small>{p.id === 'bank' && bankOff > 0 && `Save ${formatPrice(bankOff)} on your whole cart. `}{p.hint}</small></span>
+                <span><strong>{p.label}{p.id === 'bank' && BANK_DISCOUNT.percent > 0 && <em className="pay-off">{BANK_DISCOUNT.percent}% off</em>}</strong><small>{p.hint}</small></span>
               </label>
             ))}
           </div>
