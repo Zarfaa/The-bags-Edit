@@ -35,7 +35,7 @@ export default function Reviews() {
               <option value="all">All bags ({list.length})</option>
               {products.map(([id, p]) => <option key={id} value={id}>{p.title} ({p.n})</option>)}
             </select>
-            <button className={photosOnly ? 'chip on photo' : 'chip photo'} aria-pressed={photosOnly} onClick={() => setPhotosOnly(!photosOnly)}>📷 With photos</button>
+            <button className={photosOnly ? 'chip on photo' : 'chip photo'} aria-pressed={photosOnly} onClick={() => setPhotosOnly(!photosOnly)}>With photos</button>
             <span className="muted small" aria-live="polite">{shown.length} review{shown.length === 1 ? '' : 's'}</span>
           </div>
         )}

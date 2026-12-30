@@ -22,12 +22,9 @@ export default function Header() {
   return (
     <>
       <div className="announce">
-        <span>{BANK_DISCOUNT.percent}% off your whole cart with bank transfer</span>
-        <span>Free delivery with code <strong>{FREE_DELIVERY_CODES[0]}</strong></span>
-      </div>
-      <div className="announce announce-trust">
-        {offerOn() && <span>{OFFER.name}: {OFFER.two}% off 2 or more bags, ends {OFFER.endsLabel}</span>}
-        <span>Check your parcel before you pay</span>
+        <span>{BANK_DISCOUNT.percent}% off with bank transfer</span>
+        <span>Free delivery with code {FREE_DELIVERY_CODES[0]}</span>
+        {offerOn() && <span>{OFFER.two}% off two or more bags until {OFFER.endsLabel}</span>}
       </div>
       <header className="header">
         <div className="container header-row">
@@ -54,7 +51,7 @@ export default function Header() {
         </div>
         {searching && (
           <form className="container search-row" onSubmit={onSearch} role="search">
-            <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search bags, charms, colours…" aria-label="Search products" />
+            <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by bag or colour" aria-label="Search products" />
             <button className="btn btn-plum" type="submit">Search</button>
           </form>
         )}

@@ -56,7 +56,7 @@ export default function CartDrawer() {
           {short > 0 ? <p className="min-order">Add {formatPrice(short)} more to reach the minimum order.</p>
             : toFree > 0 ? <p className="free-ship">Add {formatPrice(toFree)} more for free delivery</p>
             : <p className="free-ship">You have free delivery</p>}
-          {hint && <p className="small">🎁 {hint.text}</p>}
+          {hint && <p className="small">{hint.text}</p>}
           {discount > 0 && <p className="drawer-row"><span>{discountLabel}</span><span>−{formatPrice(discount)}</span></p>}
           <p className="drawer-row"><span>Delivery</span><span>{shipping ? formatPrice(shipping) : 'Free'}</span></p>
           <p className="drawer-row total"><span>Total</span><span>{formatPrice(subtotal - discount + shipping)}</span></p>
@@ -65,7 +65,7 @@ export default function CartDrawer() {
             ? <Link to="/shop" className="btn btn-plum full" onClick={closeDrawer}>Keep shopping</Link>
             : <Link to="/checkout" className="btn btn-plum full" onClick={closeDrawer}>Checkout</Link>}
           <Link to="/cart" className="btn btn-outline full" onClick={closeDrawer}>View cart</Link>
-          <p className="muted small center">Cash on Delivery · Open before you pay</p>
+          <p className="muted small center">Cash on Delivery. Open your parcel before you pay.</p>
         </div>
       </aside>
     </div>

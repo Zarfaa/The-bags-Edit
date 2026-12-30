@@ -3,6 +3,13 @@
 Derived from the live Shopify store **thebagsedit.shop** (theme "Copy of Tinker" with custom `tbe-*` sections).
 The React site should look like the same brand. Shoppers moving from Instagram or the old store should see no break.
 
+## 0. Current look (December 2026). This overrides anything older below.
+
+- One accent only: wine `#5b1a2d` (deep `#3c0f1d` for the top bar and footer). Everything else is ink `#231c1d` on white or stone `#e9e7e6`, the backdrop of the studio photos. No pink, gradients, shadows, emoji or rounded boxes.
+- Site copy is plain, confident English. No Roman Urdu in the store's own words; customer reviews are never edited.
+- Pair photos show both bags at their true relative sizes.
+- Motion only answers the shopper (cart, bank transfer saving), once, with no looping.
+
 ---
 
 ## 1. Brand

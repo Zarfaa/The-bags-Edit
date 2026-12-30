@@ -17,7 +17,7 @@ export default function OrderSuccess() {
   return (
     <section className="container section success">
       <p className="check" aria-hidden="true">✓</p>
-      <h1 className="page-title">Thank you, {order.customer.name.split(' ')[0]}!</h1>
+      <h1 className="page-title">Thank you, {order.customer.name.split(' ')[0]}</h1>
       <p className="lead center">Your order <strong>{order.orderId}</strong> has been received. We'll contact you on {order.customer.phone} to confirm it.</p>
 
       {bank && (

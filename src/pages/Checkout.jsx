@@ -123,8 +123,8 @@ export default function Checkout() {
                   // key: the message pops in again when it changes
                   <span key={payment} className={`bank-pop ${payment === 'bank' ? 'done' : ''}`} aria-live="polite">
                     {payment === 'bank'
-                      ? <><strong>Zabardast! {formatPrice(bankOff)} bach gaye 🎉</strong><small>Pay {formatPrice(payable - bankOff + shipping)} instead of {formatPrice(payable + shipping)}</small></>
-                      : <><strong>Pay by bank, save {formatPrice(bankOff)} abhi!</strong><small>Same order, sirf {formatPrice(payable - bankOff + shipping)}. No code needed.</small></>}
+                      ? <><strong>You have saved {formatPrice(bankOff)}</strong><small>Your total is now {formatPrice(payable - bankOff + shipping)} instead of {formatPrice(payable + shipping)}.</small></>
+                      : <><strong>Save {formatPrice(bankOff)} when you pay by bank</strong><small>Your total becomes {formatPrice(payable - bankOff + shipping)}. Applied automatically, no code needed.</small></>}
                   </span>
                 )}
                 <input type="radio" name="payment" value={p.id} checked={payment === p.id} onChange={() => setPayment(p.id)} />
@@ -157,7 +157,7 @@ export default function Checkout() {
           <button className="btn btn-plum full" type="submit" disabled={sending}>{sending ? 'Placing order…' : `Place order · ${formatPrice(total)}`}</button>
           <p className="muted small center">{payment === 'cod' ? 'Open your parcel and check it, then pay in cash. 7-day exchange.' : 'Bank details are shown after you place the order.'}</p>
           <WhatNext />
-          <p className="center"><Link to="/cart" className="link-arrow">← Back to cart</Link></p>
+          <p className="center"><Link to="/cart" className="link-arrow">Back to cart</Link></p>
         </aside>
       </form>
     </section>

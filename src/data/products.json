@@ -3,7 +3,7 @@
     "id": "uni-to-outing-bundle",
     "handle": "uni-to-outing-bundle",
     "title": "Uni to Outing Bundle",
-    "description": "<p><strong>Laptop in one, evening plans in the other.</strong></p><p>Get the <strong>Beige Windsor Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Beige Windsor Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
+    "description": "<p><strong>A laptop tote for the day, a compact bag for the evening.</strong></p><p>The <strong>Beige Windsor Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together, for less than buying them separately.</p><ul>\n<li>Beige Windsor Tote</li>\n<li>Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
     "price": 5495,
     "compareAtPrice": null,
@@ -21,7 +21,7 @@
     "colorName": null,
     "images": [
       {
-        "src": "/images/uni-to-outing-bundle/bundle-v3.webp",
+        "src": "/images/uni-to-outing-bundle/bundle-v4.webp",
         "alt": "Beige Windsor Tote and Brown Nora Crossbody Bag, sold together"
       },
       {
@@ -57,7 +57,7 @@
     "id": "work-to-dinner-bundle",
     "handle": "work-to-dinner-bundle",
     "title": "Work to Dinner Bundle",
-    "description": "<p><strong>A roomy tote for the workday, a small bag for the evening.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
+    "description": "<p><strong>A generous tote for work, a compact bag for dinner.</strong></p><p>The <strong>Brown Aira Tote Bag</strong> and the <strong>Brown Nora Crossbody Bag</strong> together, for less than buying them separately.</p><ul>\n<li>Brown Aira Tote Bag</li>\n<li>Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
     "price": 5695,
     "compareAtPrice": null,
@@ -75,7 +75,7 @@
     "colorName": null,
     "images": [
       {
-        "src": "/images/work-to-dinner-bundle/bundle-v3.webp",
+        "src": "/images/work-to-dinner-bundle/bundle-v4.webp",
         "alt": "Brown Aira Tote Bag and Brown Nora Crossbody Bag, sold together"
       },
       {
@@ -111,7 +111,7 @@
     "id": "office-to-weekend-bundle",
     "handle": "office-to-weekend-bundle",
     "title": "Office to Weekend Bundle",
-    "description": "<p><strong>One for the desk. One for the weekend.</strong></p><p>Get the <strong>Beige Windsor Tote</strong> and the <strong>Beige Canvas Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Beige Windsor Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
+    "description": "<p><strong>One for the desk, one for the weekend.</strong></p><p>The <strong>Beige Windsor Tote</strong> and the <strong>Beige Canvas Bag</strong> together, for less than buying them separately.</p><ul>\n<li>Beige Windsor Tote</li>\n<li>Beige Canvas Bag</li>\n</ul>",
     "material": "",
     "price": 5195,
     "compareAtPrice": null,
@@ -129,7 +129,7 @@
     "colorName": null,
     "images": [
       {
-        "src": "/images/office-to-weekend-bundle/bundle-v3.webp",
+        "src": "/images/office-to-weekend-bundle/bundle-v4.webp",
         "alt": "Beige Windsor Tote and Beige Canvas Bag, sold together"
       },
       {
@@ -165,7 +165,7 @@
     "id": "day-night-bundle",
     "handle": "day-night-bundle",
     "title": "Day & Night Bundle",
-    "description": "<p><strong>A roomy tote for the day, a crossbody for the evening.</strong></p><p>Get the <strong>Cyme Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Cyme Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
+    "description": "<p><strong>A wide tote for the day, a crossbody for the evening.</strong></p><p>The <strong>Cyme Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together, for less than buying them separately.</p><ul>\n<li>Cyme Tote</li>\n<li>Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
     "price": 5995,
     "compareAtPrice": null,
@@ -183,7 +183,7 @@
     "colorName": null,
     "images": [
       {
-        "src": "/images/day-night-bundle/bundle-v3.webp",
+        "src": "/images/day-night-bundle/bundle-v4.webp",
         "alt": "Cyme Tote and Brown Nora Crossbody Bag, sold together"
       },
       {
@@ -219,7 +219,7 @@
     "id": "bag-charm-bundle",
     "handle": "bag-charm-bundle",
     "title": "Bag Charm Bundle",
-    "description": "<p>The Bag Charm Bundle consisting of 4 trendy bag charms</p>",
+    "description": "<p>Four charms to finish a bag or a set of keys.</p>",
     "material": "",
     "price": 1399,
     "compareAtPrice": null,
@@ -272,8 +272,8 @@
     "id": "brown-sienna-shoulder-bag",
     "handle": "brown-sienna-shoulder-bag",
     "title": "Brown Sienna Shoulder Bag",
-    "description": "<p>Meet the <strong>Sienna Shoulder Bag, </strong>a chic, structured everyday bag designed to add an effortless touch of elegance to your look.</p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A structured shoulder bag in brown with gold-tone hardware and an inner pocket for the small things.</p>",
+    "material": "PU (faux leather)",
     "price": 3095,
     "compareAtPrice": null,
     "collections": [
@@ -317,8 +317,8 @@
     "id": "black-sienna-shoulder-bag",
     "handle": "black-sienna-shoulder-bag",
     "title": "Black Sienna Shoulder Bag",
-    "description": "<p>Meet the <strong>Sienna Shoulder Bag, </strong>a chic, structured everyday bag designed to add an effortless touch of elegance to your look.</p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A structured shoulder bag in black with gold-tone hardware and an inner pocket for the small things.</p>",
+    "material": "PU (faux leather)",
     "price": 3095,
     "compareAtPrice": null,
     "collections": [
@@ -362,7 +362,7 @@
     "id": "cherry-keychain",
     "handle": "cherry-keychain",
     "title": "Cherry Keychain",
-    "description": "<p>Trending golden cherry keychain to add a statement look to your bag</p>",
+    "description": "<p>A golden cherry charm that clips to your bag or keys.</p>",
     "material": "",
     "price": 449,
     "compareAtPrice": null,
@@ -401,7 +401,7 @@
     "id": "heart-charm",
     "handle": "heart-charm",
     "title": "Heart Charm",
-    "description": "<p>A solid black heart charm to add a statement look to your bag</p>",
+    "description": "<p>A solid black heart charm for your bag or keys.</p>",
     "material": "",
     "price": 245,
     "compareAtPrice": null,
@@ -439,7 +439,7 @@
     "id": "wallet",
     "handle": "wallet",
     "title": "Wallet",
-    "description": "<p>A solid brown wallet </p>",
+    "description": "<p>A slim everyday wallet in solid brown.</p>",
     "material": "",
     "price": 425,
     "compareAtPrice": null,
@@ -477,8 +477,8 @@
     "id": "cyme-tote",
     "handle": "cyme-tote",
     "title": "Cyme Tote",
-    "description": "<p><strong><span>Cyme Tote Bag </span></strong><span>designed for everyday use, this stylish tote bag is perfect for </span><strong><span>work, university, shopping, and casual outings</span></strong><span>.</span></p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A wide, softly shaped tote with a matching pouch for makeup or small essentials.</p>",
+    "material": "PU (faux leather)",
     "price": 3595,
     "compareAtPrice": null,
     "collections": [
@@ -530,8 +530,8 @@
     "id": "brown-nora-crossbody-bag",
     "handle": "brown-nora-crossbody-bag",
     "title": "Brown Nora Crossbody Bag",
-    "description": "<p>Perfect everyday bag for Pakistani women on the go. Compact, stylish and hands-free. Fits all your essentials without the bulk.</p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A compact, structured bag in deep brown. Carry it by the handles, or add the long strap and keep your hands free.</p>",
+    "material": "PU (faux leather)",
     "price": 3095,
     "compareAtPrice": null,
     "collections": [
@@ -587,8 +587,8 @@
     "id": "yellow-tote-bag",
     "handle": "yellow-tote-bag",
     "title": "Yellow Tote Bag",
-    "description": "<p>Bright, cheerful pop of colour that turns heads wherever you go. For the bold, expressive woman who loves to stand out</p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A structured laptop tote in yellow, for days when the bag is the outfit.</p>",
+    "material": "PU (faux leather)",
     "price": 2945,
     "compareAtPrice": null,
     "collections": [
@@ -635,8 +635,8 @@
     "id": "tan-bloom-shoulder-bag",
     "handle": "tan-bloom-shoulder-bag",
     "title": "Tan Bloom Shoulder Bag",
-    "description": "<p><strong>Tan Bloom Shoulder Bag</strong> gives warm, versatile and endlessly stylish looks. The perfect bag for a day out, college or casual outings.</p>",
-    "material": "✓ Grain-textured PU (faux leather)",
+    "description": "<p>A soft tan shoulder bag with a fine grain, sized for a day out.</p>",
+    "material": "Grain-textured PU (faux leather)",
     "price": 2795,
     "compareAtPrice": null,
     "collections": [
@@ -687,8 +687,8 @@
     "id": "beige-aira-tote-bag",
     "handle": "beige-aira-tote-bag",
     "title": "Beige Aira Tote Bag",
-    "description": "<p><strong>The Aira Tote Bag</strong> can be your go-to bag for work, college and everything in between. Structured, spacious and seriously stylish, in a soft beige finish that pairs with every outfit</p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A tall, structured tote in soft beige with a belted front. Room for a 17-inch laptop and the rest of your day.</p>",
+    "material": "PU (faux leather)",
     "price": 3295,
     "compareAtPrice": null,
     "collections": [
@@ -746,8 +746,8 @@
     "id": "black-canvas-bag",
     "handle": "black-canvas-bag",
     "title": "Black Canvas Bag",
-    "description": "<p>The fail-safe black tote for work, college or everyday errands. Goes with absolutely anything in your wardrobe.</p>",
-    "material": "✓ High Quality Canvas",
+    "description": "<p>A structured canvas bag in black that works with almost everything you own.</p>",
+    "material": "Canvas",
     "price": 2795,
     "compareAtPrice": null,
     "collections": [
@@ -791,8 +791,8 @@
     "id": "brown-canvas-bag",
     "handle": "brown-canvas-bag",
     "title": "Brown Canvas Bag",
-    "description": "<p>A <strong></strong>warm, earthy everyday tote for students and working women who want style without the price tag of leather.</p>",
-    "material": "✓ High Quality Canvas",
+    "description": "<p>A structured canvas bag in warm brown, light enough for every day.</p>",
+    "material": "Canvas",
     "price": 2795,
     "compareAtPrice": null,
     "collections": [
@@ -832,7 +832,7 @@
     "id": "gray-shoulder-bag",
     "handle": "gray-shoulder-bag",
     "title": "Gray Shoulder Bag",
-    "description": "<p>Clean, minimal and understated. For the days you want your outfit to do the talking while your bag keeps everything organised.</p>",
+    "description": "<p>A small, quiet shoulder bag in gray that lets the outfit lead.</p>",
     "material": "",
     "price": 2595,
     "compareAtPrice": null,
@@ -882,7 +882,7 @@
     "id": "red-shoulder-bag",
     "handle": "red-shoulder-bag",
     "title": "Red Shoulder Bag",
-    "description": "<p>A bold pop of colour that transforms any simple outfit into a statement look. For the woman who isn't afraid to stand out.</p>",
+    "description": "<p>A small shoulder bag in red, enough colour to finish a simple outfit.</p>",
     "material": "",
     "price": 2595,
     "compareAtPrice": null,
@@ -932,8 +932,8 @@
     "id": "olive-shoulder-bag",
     "handle": "olive-shoulder-bag",
     "title": "Olive Shoulder Bag",
-    "description": "<p><strong>The Olive Shoulder Bag</strong> — an earthy, versatile green that adds a subtle pop of colour to any outfit. Perfect for the Pakistani woman who loves nature-inspired tones.</p>",
-    "material": "✓ Premium Textured Vegan Leather",
+    "description": "<p>A small shoulder bag in olive, a green that wears like a neutral.</p>",
+    "material": "Textured PU (faux leather)",
     "price": 2595,
     "compareAtPrice": null,
     "collections": [
@@ -982,8 +982,8 @@
     "id": "skin-shoulder-bag",
     "handle": "skin-shoulder-bag",
     "title": "Skin Shoulder Bag",
-    "description": "<p><strong>The Skin Shoulder Bag</strong> — a true neutral that works with absolutely everything in your wardrobe, from casual jeans to formal shalwar kameez.</p>",
-    "material": "✓ Premium Textured Vegan Leather",
+    "description": "<p>A small shoulder bag in a skin tone that goes from denim to formal shalwar kameez.</p>",
+    "material": "Textured PU (faux leather)",
     "price": 2595,
     "compareAtPrice": null,
     "collections": [
@@ -1033,8 +1033,8 @@
     "id": "beige-windsor-leather-tote",
     "handle": "beige-windsor-leather-tote",
     "title": "Beige Windsor Tote",
-    "description": "<p><strong>Windsor Tote</strong> in beige is the bag you'll reach for every single day. Timeless, clean and effortlessly professional.</p>\n<ul></ul>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A clean, structured tote in beige with tan trim and a buckled front. Made to hold a laptop without looking like a laptop bag.</p>",
+    "material": "PU (faux leather)",
     "price": 2995,
     "compareAtPrice": null,
     "collections": [
@@ -1087,8 +1087,8 @@
     "id": "black-croc-leather-bag",
     "handle": "black-croc-leather-bag",
     "title": "Black Croc Bag",
-    "description": "<p>Bold, structured and effortlessly chic. The croc texture has the look of leather at an affordable price.</p>",
-    "material": "✓ Croc-textured, leather-look PU (faux leather)",
+    "description": "<p>A structured black handbag in croc-textured faux leather, with a matching pouch included.</p>",
+    "material": "Croc-textured PU (faux leather)",
     "price": 2829,
     "compareAtPrice": null,
     "collections": [
@@ -1127,8 +1127,8 @@
     "id": "red-nora-crossbody-bag",
     "handle": "red-nora-crossbody-bag",
     "title": "Red Nora Crossbody Bag",
-    "description": "<p><strong>Red Nora Crossbody Bag</strong>, a compact, hands-free bag with a bold pop of red for effortless everyday styling.</p>",
-    "material": "✓ Grain-textured PU (faux leather)",
+    "description": "<p>A compact, structured bag in rich red. Carry it by the handles, or add the long strap and keep your hands free.</p>",
+    "material": "Grain-textured PU (faux leather)",
     "price": 3095,
     "compareAtPrice": null,
     "collections": [
@@ -1183,8 +1183,8 @@
     "id": "brown-windsor-leather-tote",
     "handle": "brown-windsor-leather-tote",
     "title": "Brown Windsor Tote",
-    "description": "<p>A premium faux leather tote for the modern Pakistani woman. Sophisticated, structured and spacious enough for a full workday.</p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A clean, structured tote in tan with black trim and a buckled front. Made to hold a laptop without looking like a laptop bag.</p>",
+    "material": "PU (faux leather)",
     "price": 2995,
     "compareAtPrice": null,
     "collections": [
@@ -1225,8 +1225,8 @@
     "id": "brown-aira-tote-bag",
     "handle": "brown-aira-tote-bag",
     "title": "Brown Aira Tote Bag",
-    "description": "<p>The Aira Tote Bag combines elegance with everyday practicality from the office to a family gathering.</p>",
-    "material": "✓ PU (faux leather)",
+    "description": "<p>A tall, structured tote in warm brown with a belted front. Room for a 17-inch laptop and the rest of your day.</p>",
+    "material": "PU (faux leather)",
     "price": 3295,
     "compareAtPrice": null,
     "collections": [
@@ -1285,8 +1285,8 @@
     "id": "black-bloom-shoulder-bag",
     "handle": "black-bloom-shoulder-bag",
     "title": "Black Bloom Shoulder Bag",
-    "description": "<p><strong>Black Bloom Shoulder Bag</strong> is perfect for effortless style for every day. Lightweight, spacious and beautifully designed.</p>",
-    "material": "✓ Grain-textured PU (faux leather)",
+    "description": "<p>A black shoulder bag with a fine grain, sized for a day out.</p>",
+    "material": "Grain-textured PU (faux leather)",
     "price": 2795,
     "compareAtPrice": null,
     "collections": [
@@ -1345,8 +1345,8 @@
     "id": "beige-canvas-bag",
     "handle": "beige-canvas-bag",
     "title": "Beige Canvas Bag",
-    "description": "<p>Beige Canvas Bag is designed for students and working women who need style, space, and durability. </p>",
-    "material": "✓ High Quality Canvas",
+    "description": "<p>A structured canvas bag in natural beige, light enough for every day.</p>",
+    "material": "Canvas",
     "price": 2795,
     "compareAtPrice": null,
     "collections": [

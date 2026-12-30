@@ -12,18 +12,18 @@ export function Badges() {
       <div className="container badges-row">
         <div>
           <Icon d={<><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" /><path d="m4 7 8 4 8-4M12 11v10" /></>} />
-          <h4>Free Shipping</h4>
+          <h4>Free delivery</h4>
           <p>{SHIPPING.freeShippingThreshold ? `Orders above ${formatPrice(SHIPPING.freeShippingThreshold)} across Pakistan` : `Flat ${formatPrice(SHIPPING.flatRate)} across Pakistan`}</p>
         </div>
         <div>
           <Icon d={<><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>} />
-          <h4>7-Day Exchange</h4>
+          <h4>7-day exchange</h4>
           <p>Within 7 days of delivery. <Link to="/policies/returns">See how it works</Link></p>
         </div>
         <div>
           <Icon d={<path d="M4 5h16v11H9l-5 4V5Z" />} />
-          <h4>Support Online</h4>
-          <p>We reply to every question</p>
+          <h4>Personal help</h4>
+          <p>On WhatsApp, before and after you order</p>
         </div>
       </div>
     </section>
