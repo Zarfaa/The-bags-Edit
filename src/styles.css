@@ -376,3 +376,13 @@ main:focus { outline: none; }
 .footer-contact { font-style: normal; display: grid; gap: 4px; margin-top: 14px; } .footer-contact a { text-decoration: underline; } .footer-contact span { opacity: .7; }
 .steps strong { text-transform: none !important; }
 .what-next ol { list-style: decimal; } .what-next ol li { display: list-item; padding: 0; }
+
+/* announcement bars: offers sit side by side, and stack on phones */
+.announce { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; }
+.promo { width: 100%; max-width: 340px; text-align: left; } .promo label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+.promo-row { display: flex; gap: 8px; } .promo-row input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid #d9c9cf; border-radius: var(--radius-input); font-size: 16px; text-transform: uppercase; } .promo-row input::placeholder { text-transform: none; }
+.cart-foot .promo-row .btn, .promo-row .btn { margin: 0; padding: 10px 18px; }
+.promo-on { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--blush-soft); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.summary .promo, .summary .promo-on { max-width: none; margin: 14px 0; }
+.bank-save { color: var(--plum); font-size: 14px; }
+.pay-off { font-style: normal; font-size: 12px; font-weight: 600; background: var(--plum); color: #fff; border-radius: 20px; padding: 2px 9px; margin-left: 8px; }

@@ -4,12 +4,12 @@ import { useCart } from '../context/CartContext'
 import { WhatNext } from '../components/Trust'
 import ProductImage from '../components/ProductImage'
 import { formatPrice } from '../lib/format'
-import { shippingFor } from '../lib/shipping'
-import { kindOf } from '../lib/discount'
+import PromoCode from '../components/PromoCode'
+import { bankDiscount as bankDiscountFor, kindOf } from '../lib/discount'
 import { amountToMinimum } from '../lib/shipping'
 import { CITIES, normalizePkPhone, validateCheckout } from '../lib/validate'
 import { newOrderId, submitOrder } from '../lib/api'
-import { PAYMENTS } from '../config'
+import { BANK_DISCOUNT, PAYMENTS } from '../config'
 import { useSeo } from '../lib/useSeo'
 import { noindexMeta } from '../lib/seo'
 import { trackInitiateCheckout, trackPurchase } from '../lib/analytics'
@@ -28,7 +28,7 @@ function Field({ id, label, hint, error, children }) {
 }
 
 export default function Checkout() {
-  const { items, subtotal, discount, discountLabel, payable, clear } = useCart()
+  const { items, subtotal, discount, discountLabel, payable, shipping, code, clear } = useCart()
   const nav = useNavigate()
   const [f, setF] = useState(empty)
   const [payment, setPayment] = useState('cod')
@@ -55,8 +55,9 @@ export default function Checkout() {
 
   if (!placed.current && (!items.length || amountToMinimum(payable) > 0)) return <Navigate to="/cart" replace />
 
-  const shipping = shippingFor(payable)
-  const total = payable + shipping
+  const bankOff = bankDiscountFor(payable) // what paying by bank transfer saves
+  const bankDiscount = payment === 'bank' ? bankOff : 0
+  const total = payable - bankDiscount + shipping
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }) }
 
   const onSubmit = async (e) => {
@@ -74,7 +75,7 @@ export default function Checkout() {
       createdAt: new Date().toISOString(),
       customer: { name: f.name.trim(), phone: normalizePkPhone(f.phone), email: f.email.trim(), address: f.address.trim(), city: f.city.trim(), notes: f.notes.trim() },
       items: items.map((l) => ({ handle: l.handle, title: l.product.title, price: l.product.price, qty: l.qty, kind: kindOf(l.product) })),
-      subtotal, discount, discountLabel, shipping, total, paymentMethod: payment,
+      subtotal, discount, discountLabel, bankDiscount, code, shipping, total, paymentMethod: payment,
       website: f.website,
       visitorId: visitorId(),
     }
@@ -119,7 +120,7 @@ export default function Checkout() {
             {PAYMENTS.map((p) => (
               <label key={p.id} className={`pay ${payment === p.id ? 'on' : ''}`}>
                 <input type="radio" name="payment" value={p.id} checked={payment === p.id} onChange={() => setPayment(p.id)} />
-                <span><strong>{p.label}</strong><small>{p.hint}</small></span>
+                <span><strong>{p.label}{p.id === 'bank' && BANK_DISCOUNT.percent > 0 && <em className="pay-off">{BANK_DISCOUNT.percent}% off</em>}</strong><small>{p.id === 'bank' && bankOff > 0 && `Save ${formatPrice(bankOff)} on your whole cart. `}{p.hint}</small></span>
               </label>
             ))}
           </div>
@@ -136,9 +137,11 @@ export default function Checkout() {
               </li>
             ))}
           </ul>
+          <PromoCode />
           <dl>
             <div><dt>Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
             {discount > 0 && <div className="deal"><dt>{discountLabel}</dt><dd>−{formatPrice(discount)}</dd></div>}
+            {bankDiscount > 0 && <div className="deal"><dt>Bank transfer {BANK_DISCOUNT.percent}% off</dt><dd>−{formatPrice(bankDiscount)}</dd></div>}
             <div><dt>Shipping</dt><dd>{shipping ? formatPrice(shipping) : 'Free'}</dd></div>
             <div className="total"><dt>Total</dt><dd>{formatPrice(total)}</dd></div>
           </dl>

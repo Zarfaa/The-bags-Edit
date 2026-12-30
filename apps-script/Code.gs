@@ -12,35 +12,34 @@
 
 // Price check: [normal price, kind, sale price] for every product. Update when a price or product changes on the website.
 const PRICE_LIST = {
-  'office-to-weekend-bundle': [4799, 'bundle', 4399],
-  'work-to-evening-bundle': [4899, 'bundle', 4499],
-  'day-night-bundle': [4999, 'bundle', 4699],
+  'uni-to-outing-bundle': [5495, 'bundle', 4999],
+  'work-to-dinner-bundle': [5695, 'bundle', 5099],
+  'office-to-weekend-bundle': [5195, 'bundle', 4899],
+  'day-night-bundle': [5995, 'bundle', 5549],
   'bag-charm-bundle': [1399, 'bundle', 1399],
-  'brown-sienna-shoulder-bag': [3069, 'bag', 2659],
-  'black-sienna-shoulder-bag': [3069, 'bag', 2659],
-  'cherry-keychain': [439, 'accessory', 379],
+  'brown-sienna-shoulder-bag': [3095, 'bag', 2899],
+  'black-sienna-shoulder-bag': [3095, 'bag', 2899],
+  'cherry-keychain': [449, 'accessory', 419],
   'heart-charm': [245, 'accessory', 245],
-  'wallet': [389, 'accessory', 339],
-  'cyme-tote': [3579, 'bag', 3099],
-  'brown-nora-crossbody-bag': [2809, 'bag', 2429],
-  'yellow-tote-bag': [2879, 'bag', 2499],
-  'tan-bloom-shoulder-bag': [2799, 'bag', 2429],
-  'beige-aira-tote-bag': [3059, 'bag', 2649],
-  'black-canvas-bag': [2729, 'bag', 2359],
-  'brown-canvas-bag': [2729, 'bag', 2359],
-  'gray-shoulder-bag': [2559, 'bag', 2219],
-  'red-shoulder-bag': [2559, 'bag', 2219],
-  'olive-shoulder-bag': [2559, 'bag', 2219],
-  'skin-shoulder-bag': [2559, 'bag', 2219],
-  'beige-windsor-leather-tote': [2969, 'bag', 2579],
-  'brown-croc-leather-bag': [2959, 'bag', 2569],
-  'black-croc-leather-bag': [2959, 'bag', 2569],
-  'red-nora-crossbody-bag': [2809, 'bag', 2429],
-  'brown-windsor-leather-tote': [2969, 'bag', 2579],
-  'brown-aira-tote-bag': [3059, 'bag', 2649],
-  'black-bloom-shoulder-bag': [2799, 'bag', 2429],
-  'green-croc-leather-handbag': [2959, 'bag', 2569],
-  'beige-canvas-bag': [2729, 'bag', 2359],
+  'wallet': [425, 'accessory', 379],
+  'cyme-tote': [3595, 'bag', 3395],
+  'brown-nora-crossbody-bag': [3095, 'bag', 2799],
+  'yellow-tote-bag': [2945, 'bag', 2799],
+  'tan-bloom-shoulder-bag': [2795, 'bag', 2699],
+  'beige-aira-tote-bag': [3295, 'bag', 2999],
+  'black-canvas-bag': [2795, 'bag', 2699],
+  'brown-canvas-bag': [2795, 'bag', 2699],
+  'gray-shoulder-bag': [2595, 'bag', 2499],
+  'red-shoulder-bag': [2595, 'bag', 2499],
+  'olive-shoulder-bag': [2595, 'bag', 2499],
+  'skin-shoulder-bag': [2595, 'bag', 2499],
+  'beige-windsor-leather-tote': [2995, 'bag', 2899],
+  'black-croc-leather-bag': [2829, 'bag', 2299],
+  'red-nora-crossbody-bag': [3095, 'bag', 2799],
+  'brown-windsor-leather-tote': [2995, 'bag', 2899],
+  'brown-aira-tote-bag': [3295, 'bag', 2999],
+  'black-bloom-shoulder-bag': [2795, 'bag', 2699],
+  'beige-canvas-bag': [2795, 'bag', 2699],
 };
 
 const CONFIG = {
@@ -52,7 +51,7 @@ const CONFIG = {
   // Keep in sync with src/config.js on the website
   FLAT_SHIPPING: 199,
   FREE_SHIPPING_ABOVE: 3499, // set to null to disable free shipping, applied after the bag + accessory discount
-  BUNDLE_DISCOUNT_PERCENT: 10, // bag + accessory deal, keep in sync with BUNDLE_DISCOUNT in src/config.js (0 = off)
+  BUNDLE_DISCOUNT_PERCENT: 0, // bag + accessory deal, keep in sync with BUNDLE_DISCOUNT in src/config.js (0 = off)
 
   MIN_ORDER: 1000, // items total after discounts; keep in sync with MIN_ORDER in src/config.js
 
@@ -60,7 +59,42 @@ const CONFIG = {
   OFFER_NAME: 'Year End Offer',
   OFFER_ENDS: '2027-01-05T23:59:59+05:00',
   OFFER_TWO_PERCENT: 10,
-  OFFER_THREE_PERCENT: 15,
+  OFFER_THREE_PERCENT: 10,
+
+  // New Year Sale, keep in sync with PROMO in src/config.js. Any order holding one of these bags or bundles gets free delivery until PROMO_ENDS.
+  PROMO_ENDS: '2027-01-15T23:59:59+05:00',
+  PROMO_PRICES: {
+    'gray-shoulder-bag': 2499,
+    'red-shoulder-bag': 2499,
+    'olive-shoulder-bag': 2499,
+    'skin-shoulder-bag': 2499,
+    'beige-canvas-bag': 2699,
+    'black-canvas-bag': 2699,
+    'brown-canvas-bag': 2699,
+    'tan-bloom-shoulder-bag': 2699,
+    'black-bloom-shoulder-bag': 2699,
+    'brown-nora-crossbody-bag': 2799,
+    'red-nora-crossbody-bag': 2799,
+    'yellow-tote-bag': 2799,
+    'beige-windsor-leather-tote': 2899,
+    'brown-windsor-leather-tote': 2899,
+    'black-sienna-shoulder-bag': 2899,
+    'brown-sienna-shoulder-bag': 2899,
+    'beige-aira-tote-bag': 2999,
+    'brown-aira-tote-bag': 2999,
+    'cyme-tote': 3395,
+    'black-croc-leather-bag': 2299,
+    'office-to-weekend-bundle': 4899,
+    'day-night-bundle': 5549,
+    'uni-to-outing-bundle': 4999,
+    'work-to-dinner-bundle': 5099,
+    'cherry-keychain': 419,
+    'wallet': 379,
+  },
+
+  FREE_DELIVERY_CODES: ['WELCOME10'], // keep in sync with FREE_DELIVERY_CODES in src/config.js
+  MAX_PER_ORDER: { 'black-croc-leather-bag': 1 }, // last pieces, keep in sync with MAX_PER_ORDER in src/config.js
+  BANK_DISCOUNT_PERCENT: 10, // off all items when paying by bank transfer, keep in sync with BANK_DISCOUNT in src/config.js (0 = off)
 
   REVIEW_URL: 'https://thebagsedit.shop/reviews#write-review',
   SITE_URL: 'https://the-bags-edit.vercel.app', // product photos and links in customer emails
@@ -91,7 +125,7 @@ const CONFIG = {
 
 const HEADERS = [
   'Order ID', 'Created (PKT)', 'Name', 'Phone', 'Email', 'Address', 'City', 'Notes',
-  'Items', 'Subtotal', 'Shipping', 'Total', 'Payment', 'Status', 'Flags', 'Items JSON', 'Discount',
+  'Items', 'Subtotal', 'Shipping', 'Total', 'Payment', 'Status', 'Flags', 'Items JSON', 'Discount', 'Code',
 ];
 const REVIEW_HEADERS = ['Review ID', 'Created (PKT)', 'Product ID', 'Product', 'Name', 'Rating', 'Comment', 'Photos', 'Approved'];
 const STATUSES = ['New', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
@@ -206,13 +240,20 @@ function validateOrder_(b) {
   const subtotal = items.reduce(function (n, it) { return n + it.price * it.qty; }, 0);
   const discount = bundleDiscount_(items);
   const payable = subtotal - discount;
-  const shipping = CONFIG.FREE_SHIPPING_ABOVE && payable >= CONFIG.FREE_SHIPPING_ABOVE ? 0 : CONFIG.FLAT_SHIPPING;
-  const total = payable + shipping;
+  const typedCode = str_(b.code, 30).toUpperCase();
+  const code = CONFIG.FREE_DELIVERY_CODES.indexOf(typedCode) >= 0 ? typedCode : '';
+  // free delivery is judged before the bank discount, so paying by bank never costs someone their free delivery
+  const freeDelivery = code || items.some(function (i) { return isPromoItem_(i) && PRICE_LIST[i.handle] && PRICE_LIST[i.handle][1] !== 'accessory'; }) || (CONFIG.FREE_SHIPPING_ABOVE && payable >= CONFIG.FREE_SHIPPING_ABOVE);
+  const shipping = freeDelivery ? 0 : CONFIG.FLAT_SHIPPING;
+  const bankDiscount = paymentMethod === 'bank' ? Math.round(payable * CONFIG.BANK_DISCOUNT_PERCENT / 100) : 0;
+  const total = payable - bankDiscount + shipping;
 
   const flags = [];
   items.forEach(function (it) {
+    if (it.qty > (CONFIG.MAX_PER_ORDER[it.handle] || CONFIG.MAX_QTY)) flags.push('STOCK CHECK: ' + it.qty + ' x ' + it.title + ' ordered, only ' + CONFIG.MAX_PER_ORDER[it.handle] + ' allowed per order.');
     const known = PRICE_LIST[it.handle];
     if (!known) flags.push('UNKNOWN PRODUCT: ' + it.title + '. Check before confirming.');
+    else if (isPromoItem_(it)) return; // right price for the running offer
     else if (known[2] === it.price && known[0] !== it.price && !(it.kind === 'accessory' && known[1] !== 'accessory')) flags.push('SALE PRICE: ' + it.title + ' at Rs ' + it.price + '. Fine if your sale is live.');
     else if (known[0] !== it.price || (it.kind === 'accessory' && known[1] !== 'accessory')) flags.push('PRICE CHECK: ' + it.title + ' was sent as Rs ' + it.price + ', price list says Rs ' + known[0] + '.');
   });
@@ -222,8 +263,13 @@ function validateOrder_(b) {
   return {
     name: name, phone: phone, email: email, address: address, city: city, notes: notes,
     items: items, itemsKey: items.map(function (i) { return i.handle + 'x' + i.qty; }).join(','),
-    subtotal: subtotal, discount: discount, shipping: shipping, total: total, paymentMethod: paymentMethod, flags: flags,
+    subtotal: subtotal, discount: discount, bankDiscount: bankDiscount, code: code, shipping: shipping, total: total, paymentMethod: paymentMethod, flags: flags,
   };
+}
+
+/** True for a product sent at its PROMO_PRICES price while that offer runs. */
+function isPromoItem_(it) {
+  return CONFIG.PROMO_PRICES[it.handle] === it.price && Date.now() <= Date.parse(CONFIG.PROMO_ENDS);
 }
 
 /** Bag + accessory deal: with at least one bag in the order, every accessory is CONFIG.BUNDLE_DISCOUNT_PERCENT % off. Same rule as src/lib/discount.js. */
@@ -231,12 +277,12 @@ function bundleDiscount_(items) {
   return offerDiscount_(items) + accessoryDiscount_(items);
 }
 
-/** 2 bags: 10% off the bags, 3 or more: 15%. Off after OFFER_ENDS, and for orders at sale prices. */
+/** 2 or more bags: 10% off the bags. Off after OFFER_ENDS, and for orders at sale prices. */
 function offerDiscount_(items) {
   // only products the price list knows as bags count, whatever kind the request claims
   const bags = items.filter(function (i) { const k = PRICE_LIST[i.handle]; return i.kind === 'bag' && k && k[1] === 'bag'; });
   const count = bags.reduce(function (n, i) { return n + i.qty; }, 0);
-  const onSale = bags.some(function (i) { const k = PRICE_LIST[i.handle]; return k && k[2] === i.price && k[0] !== i.price; });
+  const onSale = bags.some(function (i) { const k = PRICE_LIST[i.handle]; return k && k[2] === i.price && k[0] !== i.price && !isPromoItem_(i); });
   if (count < 2 || onSale || Date.now() > Date.parse(CONFIG.OFFER_ENDS)) return 0;
   const pct = count >= 3 ? CONFIG.OFFER_THREE_PERCENT : CONFIG.OFFER_TWO_PERCENT;
   return bags.reduce(function (n, i) { return n + Math.round(i.price * pct / 100) * i.qty; }, 0);
@@ -610,8 +656,12 @@ function getOrdersSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(CONFIG.ORDERS_SHEET);
   if (!sheet) sheet = ss.insertSheet(CONFIG.ORDERS_SHEET);
-  if (sheet.getLastRow() > 0 && !sheet.getRange(1, HEADERS.length).getValue()) {
-    sheet.getRange(1, HEADERS.length).setValue('Discount'); // sheets created before the bag + accessory deal get the new last column
+  if (sheet.getLastRow() > 0) {
+    // sheets created before these columns existed get their headings
+    ['Discount', 'Code'].forEach(function (h) {
+      const cell = sheet.getRange(1, HEADERS.indexOf(h) + 1);
+      if (!cell.getValue()) cell.setValue(h);
+    });
   }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
@@ -632,7 +682,7 @@ function appendOrder_(o) {
     Utilities.formatDate(o.createdAt, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm'),
     safe_(o.name), "'" + o.phone, safe_(o.email), safe_(o.address), safe_(o.city), safe_(o.notes),
     itemsText_(o.items), o.subtotal, o.shipping, o.total,
-    PAYMENT_LABELS[o.paymentMethod], 'New', o.flags.join(' | '), JSON.stringify(o.items), o.discount,
+    PAYMENT_LABELS[o.paymentMethod], 'New', o.flags.join(' | '), JSON.stringify(o.items), o.discount + o.bankDiscount, o.code,
   ]);
 }
 
@@ -677,7 +727,8 @@ function notifyOwner_(o) {
     '',
     'Subtotal: Rs ' + fmt_(o.subtotal),
     o.discount ? dealLabel_(o.items) + ': -Rs ' + fmt_(o.discount) : null,
-    'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
+    o.bankDiscount ? 'Bank transfer discount: -Rs ' + fmt_(o.bankDiscount) : null,
+    'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') + (o.code ? ' (code ' + o.code + ')' : ''),
     'TOTAL: Rs ' + fmt_(o.total) + '  (' + pay + ')',
     o.paymentMethod === 'bank' ? '\nBANK TRANSFER: wait for the payment screenshot before shipping.' : '\nCash on Delivery: confirm with the customer by call/WhatsApp before shipping.',
     o.flags.length ? '\nWARNING: ' + o.flags.join(' | ') : null,
@@ -693,7 +744,7 @@ function notifyOwner_(o) {
     '<p><b>' + esc_(o.name) + '</b><br>' + esc_(o.phone) + ' · <a href="' + wa + '">WhatsApp</a>' + (o.email ? '<br>' + esc_(o.email) : '') +
     '<br>' + esc_(o.address) + ', ' + esc_(o.city) + (o.notes ? '<br><i>' + esc_(o.notes) + '</i>' : '') + '</p>' +
     '<table width="100%" cellpadding="4" style="border-top:1px solid #eee;border-bottom:1px solid #eee">' + rows + '</table>' +
-    '<p>Subtotal Rs ' + fmt_(o.subtotal) + (o.discount ? '<br>' + dealLabel_(o.items) + ' -Rs ' + fmt_(o.discount) : '') + '<br>Shipping ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') +
+    '<p>Subtotal Rs ' + fmt_(o.subtotal) + (o.discount ? '<br>' + dealLabel_(o.items) + ' -Rs ' + fmt_(o.discount) : '') + (o.bankDiscount ? '<br>Bank transfer discount -Rs ' + fmt_(o.bankDiscount) : '') + '<br>Shipping ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free') +
     '<br><b>Total Rs ' + fmt_(o.total) + '</b> · ' + esc_(pay) + '</p></div>';
 
   MailApp.sendEmail({ to: CONFIG.OWNER_EMAIL, subject: subject, body: lines.join('\n'), htmlBody: html, name: CONFIG.STORE_NAME + ' orders' });
@@ -711,6 +762,7 @@ function notifyCustomer_(o) {
     '',
     itemsText_(o.items),
     o.discount ? dealLabel_(o.items) + ': -Rs ' + fmt_(o.discount) : null,
+    o.bankDiscount ? 'Bank transfer discount: -Rs ' + fmt_(o.bankDiscount) : null,
     'Shipping: ' + (o.shipping ? 'Rs ' + fmt_(o.shipping) : 'Free'),
     'Total: Rs ' + fmt_(o.total) + ' (' + pay + ')',
     bankLine,
@@ -754,6 +806,7 @@ function customerHtml_(o) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;font-size:14px">' +
     sum('Subtotal', rs(o.subtotal)) +
     (o.discount ? sum(dealLabel_(o.items), '-' + rs(o.discount), 'color:#1b7f3b') : '') +
+    (o.bankDiscount ? sum('Bank transfer discount', '-' + rs(o.bankDiscount), 'color:#1b7f3b') : '') +
     sum('Shipping', o.shipping ? rs(o.shipping) : 'Free') +
     sum('Total', rs(o.total), 'font-weight:bold;font-size:18px;color:#1a1a1a;border-top:2px solid #7b1e3a;padding-top:10px') +
     '</table></td></tr>' +

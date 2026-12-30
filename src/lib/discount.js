@@ -1,4 +1,4 @@
-import { BUNDLE_DISCOUNT, OFFER, SALE } from '../config'
+import { BANK_DISCOUNT, BUNDLE_DISCOUNT, OFFER, SALE } from '../config'
 
 export const offerOn = () => !SALE.live && Date.now() <= Date.parse(OFFER.endsAt)
 
@@ -11,6 +11,9 @@ export function offerDiscount(items) {
   const percent = count >= 3 ? OFFER.three : OFFER.two
   return items.filter((i) => i.kind === 'bag').reduce((n, i) => n + Math.round((i.price * percent) / 100) * i.qty, 0)
 }
+
+/** Rs off for paying by bank transfer: a % of all items after the other discounts, delivery not counted. */
+export const bankDiscount = (payable) => Math.round((payable * BANK_DISCOUNT.percent) / 100)
 
 export function dealLabel(items) {
   if (!offerDiscount(items)) return 'Bag + accessory deal'
@@ -50,7 +53,7 @@ export function discountHint(items) {
   const { percent } = BUNDLE_DISCOUNT
   const bags = bagCount(items)
   if (offerOn() && bags === 1) return { missing: 'bag', text: `${OFFER.name}: add one more bag and get ${OFFER.two}% off both, with free delivery.` }
-  if (offerOn() && bags === 2) return { missing: 'bag', text: `${OFFER.name}: add a third bag and get ${OFFER.three}% off all three.` }
+  if (offerOn() && bags === 2 && OFFER.three > OFFER.two) return { missing: 'bag', text: `${OFFER.name}: add a third bag and get ${OFFER.three}% off all three.` }
   if (!percent || !items.length || bundleDiscount(items) > 0) return null
   const hasBag = items.some((i) => i.kind === 'bag'), hasAcc = items.some((i) => i.kind === 'accessory')
   if (hasBag && !hasAcc) return { missing: 'accessory', text: `Add any accessory and get ${percent}% off it.` }

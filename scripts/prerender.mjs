@@ -4,14 +4,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { collectionMeta, homeMeta, productMeta, renderHead, staticMeta, STATIC_PAGES, withReviewSchema } from '../src/lib/seo.js'
-import { COLLECTIONS, SALE } from '../src/config.js'
+import { COLLECTIONS, PROMO, SALE } from '../src/config.js'
 import { priced } from '../src/lib/pricing.js'
 import { metaFeed } from './meta-feed.mjs'
 
 const SITE = (process.env.VITE_SITE_URL || 'https://thebagsedit.shop').replace(/\/$/, '') // keep in sync with src/lib/site.js
 const DIST = 'dist'
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
-const products = priced(JSON.parse(fs.readFileSync('src/data/products.json', 'utf8')), SALE.live)
+const products = priced(JSON.parse(fs.readFileSync('src/data/products.json', 'utf8')), SALE.live, PROMO)
 
 const pages = [homeMeta(SITE)]
 for (const c of COLLECTIONS) pages.push(collectionMeta(c.handle, SITE, c.handle === 'all' ? products : products.filter((p) => p.collections.includes(c.handle))))
@@ -33,6 +33,6 @@ const urls = pages.map((m) => `  <url><loc>${SITE}${m.path === '/' ? '/' : m.pat
 write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /cart\nDisallow: /checkout\nDisallow: /order-success\n\nSitemap: ${SITE}/sitemap.xml\n`)
 
-write(path.join(DIST, 'meta-feed.csv'), metaFeed(products, SITE)) // product feed for Meta ads
+write(path.join(DIST, 'meta-feed.csv'), metaFeed(products, SITE, PROMO)) // product feed for Meta ads
 
 console.log(`Prerendered ${pages.length} pages for ${SITE}, wrote sitemap.xml, robots.txt and meta-feed.csv`)

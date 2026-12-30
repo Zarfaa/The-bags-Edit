@@ -1,12 +1,120 @@
 [
   {
+    "id": "uni-to-outing-bundle",
+    "handle": "uni-to-outing-bundle",
+    "title": "Uni to Outing Bundle",
+    "description": "<p><strong>Laptop in one, evening plans in the other.</strong></p><p>Get the <strong>Beige Windsor Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Beige Windsor Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
+    "material": "",
+    "price": 5495,
+    "compareAtPrice": null,
+    "collections": [
+      "bundles"
+    ],
+    "bestseller": true,
+    "tags": [
+      "bestseller",
+      "bundle",
+      "crossbody",
+      "deal",
+      "tote"
+    ],
+    "colorName": null,
+    "images": [
+      {
+        "src": "/images/uni-to-outing-bundle/bundle-v3.webp",
+        "alt": "Beige Windsor Tote and Brown Nora Crossbody Bag, sold together"
+      },
+      {
+        "src": "/images/beige-windsor-leather-tote/1.png",
+        "alt": "A structured tote handbag in off-white canvas with tan faux leather trim, double top handles, and gold-tone hardware, photographed against a neutral light gray background."
+      },
+      {
+        "src": "/images/brown-nora-crossbody-bag/1.webp",
+        "alt": "A dark brown textured faux leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
+      }
+    ],
+    "variants": [
+      {
+        "sku": null,
+        "name": null,
+        "price": 5495,
+        "compareAtPrice": null,
+        "inStock": true,
+        "qty": null
+      }
+    ],
+    "inStock": true,
+    "seoTitle": "",
+    "seoDescription": "Beige Windsor Tote + Brown Nora Crossbody Bag together for less than buying separately. Cash on Delivery across Pakistan.",
+    "liveOverride": false,
+    "salePrice": 4999,
+    "includes": [
+      "beige-windsor-leather-tote",
+      "brown-nora-crossbody-bag"
+    ]
+  },
+  {
+    "id": "work-to-dinner-bundle",
+    "handle": "work-to-dinner-bundle",
+    "title": "Work to Dinner Bundle",
+    "description": "<p><strong>A roomy tote for the workday, a small bag for the evening.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
+    "material": "",
+    "price": 5695,
+    "compareAtPrice": null,
+    "collections": [
+      "bundles"
+    ],
+    "bestseller": true,
+    "tags": [
+      "bestseller",
+      "bundle",
+      "crossbody",
+      "deal",
+      "tote"
+    ],
+    "colorName": null,
+    "images": [
+      {
+        "src": "/images/work-to-dinner-bundle/bundle-v3.webp",
+        "alt": "Brown Aira Tote Bag and Brown Nora Crossbody Bag, sold together"
+      },
+      {
+        "src": "/images/brown-aira-tote-bag/1.webp",
+        "alt": "A structured brown tote bag with tan faux leather handles, trim, and a central buckle strap detail, photographed against a neutral light gray background."
+      },
+      {
+        "src": "/images/brown-nora-crossbody-bag/1.webp",
+        "alt": "A dark brown textured faux leather handbag with double top handles, a small rectangular metal plaque on the front, and side hardware, shown against a plain light gray background."
+      }
+    ],
+    "variants": [
+      {
+        "sku": null,
+        "name": null,
+        "price": 5695,
+        "compareAtPrice": null,
+        "inStock": true,
+        "qty": null
+      }
+    ],
+    "inStock": true,
+    "seoTitle": "",
+    "seoDescription": "Brown Aira Tote Bag + Brown Nora Crossbody Bag together for less than buying separately. Cash on Delivery across Pakistan.",
+    "liveOverride": false,
+    "salePrice": 5099,
+    "includes": [
+      "brown-aira-tote-bag",
+      "brown-nora-crossbody-bag"
+    ]
+  },
+  {
     "id": "office-to-weekend-bundle",
     "handle": "office-to-weekend-bundle",
     "title": "Office to Weekend Bundle",
     "description": "<p><strong>One for the desk. One for the weekend.</strong></p><p>Get the <strong>Beige Windsor Tote</strong> and the <strong>Beige Canvas Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Beige Windsor Tote</li>\n<li>✓ Beige Canvas Bag</li>\n</ul>",
     "material": "",
-    "price": 4799,
-    "compareAtPrice": 5698,
+    "price": 5195,
+    "compareAtPrice": null,
     "collections": [
       "bundles"
     ],
@@ -21,7 +129,7 @@
     "colorName": null,
     "images": [
       {
-        "src": "/images/office-to-weekend-bundle/bundle-v2.webp",
+        "src": "/images/office-to-weekend-bundle/bundle-v3.webp",
         "alt": "Beige Windsor Tote and Beige Canvas Bag, sold together"
       },
       {
@@ -37,8 +145,8 @@
       {
         "sku": null,
         "name": null,
-        "price": 4799,
-        "compareAtPrice": 5698,
+        "price": 5195,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": null
       }
@@ -47,64 +155,10 @@
     "seoTitle": "",
     "seoDescription": "Beige Windsor Tote + Beige Canvas Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4399,
+    "salePrice": 4899,
     "includes": [
       "beige-windsor-leather-tote",
       "beige-canvas-bag"
-    ]
-  },
-  {
-    "id": "work-to-evening-bundle",
-    "handle": "work-to-evening-bundle",
-    "title": "Work to Evening Bundle",
-    "description": "<p><strong>A spacious work tote and a structured croc-textured bag.</strong></p><p>Get the <strong>Brown Aira Tote Bag</strong> and the <strong>Black Croc Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Brown Aira Tote Bag</li>\n<li>✓ Black Croc Bag</li>\n</ul>",
-    "material": "",
-    "price": 4899,
-    "compareAtPrice": 6018,
-    "collections": [
-      "bundles"
-    ],
-    "bestseller": true,
-    "tags": [
-      "bestseller",
-      "bundle",
-      "crossbody",
-      "deal",
-      "tote"
-    ],
-    "colorName": null,
-    "images": [
-      {
-        "src": "/images/work-to-evening-bundle/bundle-v2.webp",
-        "alt": "Brown Aira Tote Bag and Black Croc Bag, sold together"
-      },
-      {
-        "src": "/images/brown-aira-tote-bag/1.webp",
-        "alt": "A structured brown tote bag with tan faux leather handles, trim, and a central buckle strap detail, photographed against a neutral light gray background."
-      },
-      {
-        "src": "/images/black-croc-leather-bag/1.webp",
-        "alt": "Black crocodile-embossed tote bag with dual top handles, a detachable shoulder strap, a matching vertical wallet, and gold-tone hardware, shown on a light gray background."
-      }
-    ],
-    "variants": [
-      {
-        "sku": null,
-        "name": null,
-        "price": 4899,
-        "compareAtPrice": 6018,
-        "inStock": true,
-        "qty": null
-      }
-    ],
-    "inStock": true,
-    "seoTitle": "",
-    "seoDescription": "Brown Aira Tote Bag + Black Croc Bag together for less than buying separately. Cash on Delivery across Pakistan.",
-    "liveOverride": false,
-    "salePrice": 4499,
-    "includes": [
-      "brown-aira-tote-bag",
-      "black-croc-leather-bag"
     ]
   },
   {
@@ -113,8 +167,8 @@
     "title": "Day & Night Bundle",
     "description": "<p><strong>A roomy tote for the day, a crossbody for the evening.</strong></p><p>Get the <strong>Cyme Tote</strong> and the <strong>Brown Nora Crossbody Bag</strong> together for less than buying them separately.</p><ul>\n<li>✓ Cyme Tote</li>\n<li>✓ Brown Nora Crossbody Bag</li>\n</ul>",
     "material": "",
-    "price": 4999,
-    "compareAtPrice": 6388,
+    "price": 5995,
+    "compareAtPrice": null,
     "collections": [
       "bundles"
     ],
@@ -129,7 +183,7 @@
     "colorName": null,
     "images": [
       {
-        "src": "/images/day-night-bundle/bundle-v2.webp",
+        "src": "/images/day-night-bundle/bundle-v3.webp",
         "alt": "Cyme Tote and Brown Nora Crossbody Bag, sold together"
       },
       {
@@ -145,8 +199,8 @@
       {
         "sku": null,
         "name": null,
-        "price": 4999,
-        "compareAtPrice": 6388,
+        "price": 5995,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": null
       }
@@ -155,7 +209,7 @@
     "seoTitle": "",
     "seoDescription": "Cyme Tote + Brown Nora Crossbody Bag together for less than buying separately. Cash on Delivery across Pakistan.",
     "liveOverride": false,
-    "salePrice": 4699,
+    "salePrice": 5549,
     "includes": [
       "cyme-tote",
       "brown-nora-crossbody-bag"
@@ -220,8 +274,8 @@
     "title": "Brown Sienna Shoulder Bag",
     "description": "<p>Meet the <strong>Sienna Shoulder Bag, </strong>a chic, structured everyday bag designed to add an effortless touch of elegance to your look.</p>",
     "material": "✓ PU (faux leather)",
-    "price": 3069,
-    "compareAtPrice": 3619,
+    "price": 3095,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -247,8 +301,8 @@
       {
         "sku": null,
         "name": "brown",
-        "price": 3069,
-        "compareAtPrice": 3619,
+        "price": 3095,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 10
       }
@@ -257,7 +311,7 @@
     "seoTitle": "",
     "seoDescription": "",
     "liveOverride": false,
-    "salePrice": 2659
+    "salePrice": 2899
   },
   {
     "id": "black-sienna-shoulder-bag",
@@ -265,8 +319,8 @@
     "title": "Black Sienna Shoulder Bag",
     "description": "<p>Meet the <strong>Sienna Shoulder Bag, </strong>a chic, structured everyday bag designed to add an effortless touch of elegance to your look.</p>",
     "material": "✓ PU (faux leather)",
-    "price": 3069,
-    "compareAtPrice": 3619,
+    "price": 3095,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -292,8 +346,8 @@
       {
         "sku": null,
         "name": "black",
-        "price": 3069,
-        "compareAtPrice": 3619,
+        "price": 3095,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 10
       }
@@ -302,7 +356,7 @@
     "seoTitle": "",
     "seoDescription": "",
     "liveOverride": false,
-    "salePrice": 2659
+    "salePrice": 2899
   },
   {
     "id": "cherry-keychain",
@@ -310,8 +364,8 @@
     "title": "Cherry Keychain",
     "description": "<p>Trending golden cherry keychain to add a statement look to your bag</p>",
     "material": "",
-    "price": 439,
-    "compareAtPrice": 519,
+    "price": 449,
+    "compareAtPrice": null,
     "collections": [
       "accessories"
     ],
@@ -331,8 +385,8 @@
       {
         "sku": null,
         "name": null,
-        "price": 439,
-        "compareAtPrice": 519,
+        "price": 449,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 96
       }
@@ -341,7 +395,7 @@
     "seoTitle": "",
     "seoDescription": "",
     "liveOverride": false,
-    "salePrice": 379
+    "salePrice": 419
   },
   {
     "id": "heart-charm",
@@ -387,8 +441,8 @@
     "title": "Wallet",
     "description": "<p>A solid brown wallet </p>",
     "material": "",
-    "price": 389,
-    "compareAtPrice": 459,
+    "price": 425,
+    "compareAtPrice": null,
     "collections": [
       "accessories"
     ],
@@ -407,8 +461,8 @@
       {
         "sku": null,
         "name": null,
-        "price": 389,
-        "compareAtPrice": 459,
+        "price": 425,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 98
       }
@@ -417,7 +471,7 @@
     "seoTitle": "",
     "seoDescription": "",
     "liveOverride": false,
-    "salePrice": 339
+    "salePrice": 379
   },
   {
     "id": "cyme-tote",
@@ -425,8 +479,8 @@
     "title": "Cyme Tote",
     "description": "<p><strong><span>Cyme Tote Bag </span></strong><span>designed for everyday use, this stylish tote bag is perfect for </span><strong><span>work, university, shopping, and casual outings</span></strong><span>.</span></p>",
     "material": "✓ PU (faux leather)",
-    "price": 3579,
-    "compareAtPrice": 4229,
+    "price": 3595,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags"
     ],
@@ -460,8 +514,8 @@
       {
         "sku": null,
         "name": "brown",
-        "price": 3579,
-        "compareAtPrice": 4229,
+        "price": 3595,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 3
       }
@@ -470,7 +524,7 @@
     "seoTitle": "",
     "seoDescription": "Cyme Tote Bag in Pakistan. Stylish everyday tote for work & university. Cash on Delivery available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 3099
+    "salePrice": 3395
   },
   {
     "id": "brown-nora-crossbody-bag",
@@ -478,8 +532,8 @@
     "title": "Brown Nora Crossbody Bag",
     "description": "<p>Perfect everyday bag for Pakistani women on the go. Compact, stylish and hands-free. Fits all your essentials without the bulk.</p>",
     "material": "✓ PU (faux leather)",
-    "price": 2809,
-    "compareAtPrice": 3319,
+    "price": 3095,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -517,8 +571,8 @@
       {
         "sku": null,
         "name": "brown",
-        "price": 2809,
-        "compareAtPrice": 3319,
+        "price": 3095,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 21
       }
@@ -527,7 +581,7 @@
     "seoTitle": "",
     "seoDescription": "Compact brown crossbody bag, hands-free & stylish for daily essentials. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2429
+    "salePrice": 2799
   },
   {
     "id": "yellow-tote-bag",
@@ -535,8 +589,8 @@
     "title": "Yellow Tote Bag",
     "description": "<p>Bright, cheerful pop of colour that turns heads wherever you go. For the bold, expressive woman who loves to stand out</p>",
     "material": "✓ PU (faux leather)",
-    "price": 2879,
-    "compareAtPrice": 3399,
+    "price": 2945,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags"
     ],
@@ -565,8 +619,8 @@
       {
         "sku": null,
         "name": "yellow",
-        "price": 2879,
-        "compareAtPrice": 3399,
+        "price": 2945,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 19
       }
@@ -575,7 +629,7 @@
     "seoTitle": "",
     "seoDescription": "Bright yellow faux leather tote with adjustable strap, single compartment. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2499
+    "salePrice": 2799
   },
   {
     "id": "tan-bloom-shoulder-bag",
@@ -583,8 +637,8 @@
     "title": "Tan Bloom Shoulder Bag",
     "description": "<p><strong>Tan Bloom Shoulder Bag</strong> gives warm, versatile and endlessly stylish looks. The perfect bag for a day out, college or casual outings.</p>",
     "material": "✓ Grain-textured PU (faux leather)",
-    "price": 2799,
-    "compareAtPrice": 3309,
+    "price": 2795,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -617,8 +671,8 @@
       {
         "sku": null,
         "name": "bronze",
-        "price": 2799,
-        "compareAtPrice": 3309,
+        "price": 2795,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 10
       }
@@ -627,7 +681,7 @@
     "seoTitle": "",
     "seoDescription": "Warm tan shoulder bag for day outs & casual outings, goes with every outfit. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2429
+    "salePrice": 2699
   },
   {
     "id": "beige-aira-tote-bag",
@@ -635,8 +689,8 @@
     "title": "Beige Aira Tote Bag",
     "description": "<p><strong>The Aira Tote Bag</strong> can be your go-to bag for work, college and everything in between. Structured, spacious and seriously stylish, in a soft beige finish that pairs with every outfit</p>",
     "material": "✓ PU (faux leather)",
-    "price": 3059,
-    "compareAtPrice": 3619,
+    "price": 3295,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags"
     ],
@@ -676,8 +730,8 @@
       {
         "sku": null,
         "name": "beige",
-        "price": 3059,
-        "compareAtPrice": 3619,
+        "price": 3295,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 46
       }
@@ -686,7 +740,7 @@
     "seoTitle": "",
     "seoDescription": "Structured beige tote for work, college & everything in between. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2649
+    "salePrice": 2999
   },
   {
     "id": "black-canvas-bag",
@@ -694,8 +748,8 @@
     "title": "Black Canvas Bag",
     "description": "<p>The fail-safe black tote for work, college or everyday errands. Goes with absolutely anything in your wardrobe.</p>",
     "material": "✓ High Quality Canvas",
-    "price": 2729,
-    "compareAtPrice": 3219,
+    "price": 2795,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags",
       "shoulder-bags"
@@ -721,8 +775,8 @@
       {
         "sku": null,
         "name": "black",
-        "price": 2729,
-        "compareAtPrice": 3219,
+        "price": 2795,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 30
       }
@@ -731,7 +785,7 @@
     "seoTitle": "",
     "seoDescription": "Durable black canvas tote with PU trim, perfect for work & college. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2359
+    "salePrice": 2699
   },
   {
     "id": "brown-canvas-bag",
@@ -739,8 +793,8 @@
     "title": "Brown Canvas Bag",
     "description": "<p>A <strong></strong>warm, earthy everyday tote for students and working women who want style without the price tag of leather.</p>",
     "material": "✓ High Quality Canvas",
-    "price": 2729,
-    "compareAtPrice": 3219,
+    "price": 2795,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags",
       "shoulder-bags"
@@ -762,8 +816,8 @@
       {
         "sku": null,
         "name": "brown",
-        "price": 2729,
-        "compareAtPrice": 3219,
+        "price": 2795,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 20
       }
@@ -772,7 +826,7 @@
     "seoTitle": "",
     "seoDescription": "Durable brown canvas tote with PU trim, perfect for daily essentials. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2359
+    "salePrice": 2699
   },
   {
     "id": "gray-shoulder-bag",
@@ -780,8 +834,8 @@
     "title": "Gray Shoulder Bag",
     "description": "<p>Clean, minimal and understated. For the days you want your outfit to do the talking while your bag keeps everything organised.</p>",
     "material": "",
-    "price": 2559,
-    "compareAtPrice": 3019,
+    "price": 2595,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -812,8 +866,8 @@
       {
         "sku": null,
         "name": "gray",
-        "price": 2559,
-        "compareAtPrice": 3019,
+        "price": 2595,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 10
       }
@@ -822,7 +876,7 @@
     "seoTitle": "",
     "seoDescription": "Versatile gray shoulder bag, spacious main compartment & adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2219
+    "salePrice": 2499
   },
   {
     "id": "red-shoulder-bag",
@@ -830,8 +884,8 @@
     "title": "Red Shoulder Bag",
     "description": "<p>A bold pop of colour that transforms any simple outfit into a statement look. For the woman who isn't afraid to stand out.</p>",
     "material": "",
-    "price": 2559,
-    "compareAtPrice": 3019,
+    "price": 2595,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -862,8 +916,8 @@
       {
         "sku": null,
         "name": "red",
-        "price": 2559,
-        "compareAtPrice": 3019,
+        "price": 2595,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 20
       }
@@ -872,7 +926,7 @@
     "seoTitle": "",
     "seoDescription": "Statement red shoulder bag, faux leather with adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2219
+    "salePrice": 2499
   },
   {
     "id": "olive-shoulder-bag",
@@ -880,8 +934,8 @@
     "title": "Olive Shoulder Bag",
     "description": "<p><strong>The Olive Shoulder Bag</strong> — an earthy, versatile green that adds a subtle pop of colour to any outfit. Perfect for the Pakistani woman who loves nature-inspired tones.</p>",
     "material": "✓ Premium Textured Vegan Leather",
-    "price": 2559,
-    "compareAtPrice": 3019,
+    "price": 2595,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -912,8 +966,8 @@
       {
         "sku": null,
         "name": "green",
-        "price": 2559,
-        "compareAtPrice": 3019,
+        "price": 2595,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 10
       }
@@ -922,7 +976,7 @@
     "seoTitle": "",
     "seoDescription": "Everyday olive green shoulder bag with adjustable strap, faux leather. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2219
+    "salePrice": 2499
   },
   {
     "id": "skin-shoulder-bag",
@@ -930,8 +984,8 @@
     "title": "Skin Shoulder Bag",
     "description": "<p><strong>The Skin Shoulder Bag</strong> — a true neutral that works with absolutely everything in your wardrobe, from casual jeans to formal shalwar kameez.</p>",
     "material": "✓ Premium Textured Vegan Leather",
-    "price": 2559,
-    "compareAtPrice": 3019,
+    "price": 2595,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -963,8 +1017,8 @@
       {
         "sku": null,
         "name": "beige",
-        "price": 2559,
-        "compareAtPrice": 3019,
+        "price": 2595,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 10
       }
@@ -973,7 +1027,7 @@
     "seoTitle": "",
     "seoDescription": "Faux leather shoulder bag with adjustable strap & spacious compartment. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2219
+    "salePrice": 2499
   },
   {
     "id": "beige-windsor-leather-tote",
@@ -981,8 +1035,8 @@
     "title": "Beige Windsor Tote",
     "description": "<p><strong>Windsor Tote</strong> in beige is the bag you'll reach for every single day. Timeless, clean and effortlessly professional.</p>\n<ul></ul>",
     "material": "✓ PU (faux leather)",
-    "price": 2969,
-    "compareAtPrice": 3509,
+    "price": 2995,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags",
       "shoulder-bags"
@@ -1017,8 +1071,8 @@
       {
         "sku": null,
         "name": "beige",
-        "price": 2969,
-        "compareAtPrice": 3509,
+        "price": 2995,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 19
       }
@@ -1027,55 +1081,7 @@
     "seoTitle": "",
     "seoDescription": "Timeless beige faux leather tote for office & everyday functionality. Premium finish. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2579
-  },
-  {
-    "id": "brown-croc-leather-bag",
-    "handle": "brown-croc-leather-bag",
-    "title": "Brown Croc Bag",
-    "description": "<p><strong>Brown Croc Bag</strong> has a rich croc texture with the look of leather, in a warm brown for everyday elegance. The perfect blend of sophistication and practicality.</p>",
-    "material": "✓ Croc-textured, leather-look PU (faux leather)",
-    "price": 2959,
-    "compareAtPrice": 3499,
-    "collections": [
-      "handbags"
-    ],
-    "bestseller": false,
-    "tags": [
-      "brown bag",
-      "croc leather bag",
-      "hand bag",
-      "premium bag",
-      "structured bag",
-      "women bag Pakistan",
-      "women leather bag Pakistan"
-    ],
-    "colorName": "brown",
-    "images": [
-      {
-        "src": "/images/brown-croc-leather-bag/1.png",
-        "alt": "A dark brown crocodile-embossed handbag set with a matching zip-around wallet and detachable shoulder strap, displayed on a light gray background."
-      },
-      {
-        "src": "/images/brown-croc-leather-bag/2.webp",
-        "alt": "A brown rectangular handbag with a crocodile-embossed top panel, smooth brown faux leather handle and trim, and small gold-tone metal studs on the front, shown on a light gray background."
-      }
-    ],
-    "variants": [
-      {
-        "sku": null,
-        "name": "brown",
-        "price": 2959,
-        "compareAtPrice": 3499,
-        "inStock": false,
-        "qty": 0
-      }
-    ],
-    "inStock": false,
-    "seoTitle": "",
-    "seoDescription": "Warm brown croc-textured, leather-look handbag, sophisticated & practical. COD available, free shipping over Rs. 3,499.",
-    "liveOverride": false,
-    "salePrice": 2569
+    "salePrice": 2899
   },
   {
     "id": "black-croc-leather-bag",
@@ -1083,8 +1089,8 @@
     "title": "Black Croc Bag",
     "description": "<p>Bold, structured and effortlessly chic. The croc texture has the look of leather at an affordable price.</p>",
     "material": "✓ Croc-textured, leather-look PU (faux leather)",
-    "price": 2959,
-    "compareAtPrice": 3499,
+    "price": 2829,
+    "compareAtPrice": null,
     "collections": [
       "handbags"
     ],
@@ -1105,8 +1111,8 @@
       {
         "sku": null,
         "name": "black",
-        "price": 2959,
-        "compareAtPrice": 3499,
+        "price": 2829,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 3
       }
@@ -1115,7 +1121,7 @@
     "seoTitle": "Black Croc Bag – Women's Structured Handbag",
     "seoDescription": "Bold black croc-textured handbag with luxurious look. Structured & affordable. COD available, free shipping over Rs. 3,499",
     "liveOverride": false,
-    "salePrice": 2569
+    "salePrice": 2299
   },
   {
     "id": "red-nora-crossbody-bag",
@@ -1123,8 +1129,8 @@
     "title": "Red Nora Crossbody Bag",
     "description": "<p><strong>Red Nora Crossbody Bag</strong>, a compact, hands-free bag with a bold pop of red for effortless everyday styling.</p>",
     "material": "✓ Grain-textured PU (faux leather)",
-    "price": 2809,
-    "compareAtPrice": 3319,
+    "price": 3095,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -1161,8 +1167,8 @@
       {
         "sku": null,
         "name": "red",
-        "price": 2809,
-        "compareAtPrice": 3319,
+        "price": 3095,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 19
       }
@@ -1171,7 +1177,7 @@
     "seoTitle": "Red Nora Crossbody Bag – Women's Hands-Free Bag",
     "seoDescription": "Compact red crossbody bag with adjustable strap for everyday essentials. COD available, free shipping over Rs. 3,499",
     "liveOverride": false,
-    "salePrice": 2429
+    "salePrice": 2799
   },
   {
     "id": "brown-windsor-leather-tote",
@@ -1179,8 +1185,8 @@
     "title": "Brown Windsor Tote",
     "description": "<p>A premium faux leather tote for the modern Pakistani woman. Sophisticated, structured and spacious enough for a full workday.</p>",
     "material": "✓ PU (faux leather)",
-    "price": 2969,
-    "compareAtPrice": 3509,
+    "price": 2995,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags"
     ],
@@ -1203,8 +1209,8 @@
       {
         "sku": null,
         "name": "bronze",
-        "price": 2969,
-        "compareAtPrice": 3509,
+        "price": 2995,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 19
       }
@@ -1213,7 +1219,7 @@
     "seoTitle": "",
     "seoDescription": "Structured brown faux leather tote for office & meetings. Premium feel, spacious interior. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2579
+    "salePrice": 2899
   },
   {
     "id": "brown-aira-tote-bag",
@@ -1221,8 +1227,8 @@
     "title": "Brown Aira Tote Bag",
     "description": "<p>The Aira Tote Bag combines elegance with everyday practicality from the office to a family gathering.</p>",
     "material": "✓ PU (faux leather)",
-    "price": 3059,
-    "compareAtPrice": 3619,
+    "price": 3295,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags"
     ],
@@ -1263,8 +1269,8 @@
       {
         "sku": null,
         "name": "brown",
-        "price": 3059,
-        "compareAtPrice": 3619,
+        "price": 3295,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 7
       }
@@ -1273,7 +1279,7 @@
     "seoTitle": "",
     "seoDescription": "Sophisticated brown tote for work & everyday carry. Premium craftsmanship, roomy design. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2649
+    "salePrice": 2999
   },
   {
     "id": "black-bloom-shoulder-bag",
@@ -1281,8 +1287,8 @@
     "title": "Black Bloom Shoulder Bag",
     "description": "<p><strong>Black Bloom Shoulder Bag</strong> is perfect for effortless style for every day. Lightweight, spacious and beautifully designed.</p>",
     "material": "✓ Grain-textured PU (faux leather)",
-    "price": 2799,
-    "compareAtPrice": 3309,
+    "price": 2795,
+    "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
     ],
@@ -1323,8 +1329,8 @@
       {
         "sku": null,
         "name": "black",
-        "price": 2799,
-        "compareAtPrice": 3309,
+        "price": 2795,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 20
       }
@@ -1333,48 +1339,7 @@
     "seoTitle": "",
     "seoDescription": "Lightweight black shoulder bag for daily use. Spacious, stylish & comfortable to carry. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2429
-  },
-  {
-    "id": "green-croc-leather-handbag",
-    "handle": "green-croc-leather-handbag",
-    "title": "Green Croc Handbag",
-    "description": "<p><strong>Green Croc Handbag</strong> makes a statement with every step.</p>\n<p>Bold and structured, with a rich croc texture and the look of leather. The perfect bag for women who aren't afraid to stand out.</p>",
-    "material": "✓ Croc-textured, leather-look PU (faux leather)",
-    "price": 2959,
-    "compareAtPrice": 3499,
-    "collections": [
-      "handbags"
-    ],
-    "bestseller": false,
-    "tags": [
-      "hand bag",
-      "premium bag",
-      "women bag Pakistan",
-      "women leather bag Pakistan"
-    ],
-    "colorName": "green",
-    "images": [
-      {
-        "src": "/images/green-croc-leather-handbag/1.webp",
-        "alt": "An olive green handbag set with a crocodile-embossed texture, featuring dual top handles, a detachable shoulder strap, and a matching zippered wallet or card holder, shown on a light gray background."
-      }
-    ],
-    "variants": [
-      {
-        "sku": null,
-        "name": "green",
-        "price": 2959,
-        "compareAtPrice": 3499,
-        "inStock": false,
-        "qty": 0
-      }
-    ],
-    "inStock": false,
-    "seoTitle": "",
-    "seoDescription": "Bold green croc-textured, leather-look handbag with gold hardware. Structured, stylish & durable. COD available, free shipping over Rs. 3,499.",
-    "liveOverride": false,
-    "salePrice": 2569
+    "salePrice": 2699
   },
   {
     "id": "beige-canvas-bag",
@@ -1382,8 +1347,8 @@
     "title": "Beige Canvas Bag",
     "description": "<p>Beige Canvas Bag is designed for students and working women who need style, space, and durability. </p>",
     "material": "✓ High Quality Canvas",
-    "price": 2729,
-    "compareAtPrice": 3219,
+    "price": 2795,
+    "compareAtPrice": null,
     "collections": [
       "tote-bags"
     ],
@@ -1419,8 +1384,8 @@
       {
         "sku": null,
         "name": "beige",
-        "price": 2729,
-        "compareAtPrice": 3219,
+        "price": 2795,
+        "compareAtPrice": null,
         "inStock": true,
         "qty": 10
       }
@@ -1429,6 +1394,6 @@
     "seoTitle": "",
     "seoDescription": "Beige canvas tote for work, college & daily essentials, with a long adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2359
+    "salePrice": 2699
   }
 ]

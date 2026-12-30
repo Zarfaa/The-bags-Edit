@@ -11,22 +11,37 @@
       "permanent": true
     },
     {
-      "source": "/products/green-croc-leather-bag",
-      "destination": "/products/green-croc-leather-handbag",
-      "permanent": true
-    },
-    {
       "source": "/products/bag-charms-bundle",
       "destination": "/products/bag-charm-bundle",
       "permanent": true
     },
     {
       "source": "/products/duo-deal-windsor-nora",
-      "destination": "/collections/bundles",
+      "destination": "/products/uni-to-outing-bundle",
       "permanent": false
     },
     {
       "source": "/products/duo-deal-windsor-tote-nora-bag",
+      "destination": "/products/uni-to-outing-bundle",
+      "permanent": false
+    },
+    {
+      "source": "/products/green-croc-leather-bag",
+      "destination": "/collections/handbags",
+      "permanent": false
+    },
+    {
+      "source": "/products/green-croc-leather-handbag",
+      "destination": "/collections/handbags",
+      "permanent": false
+    },
+    {
+      "source": "/products/brown-croc-leather-bag",
+      "destination": "/collections/handbags",
+      "permanent": false
+    },
+    {
+      "source": "/products/work-to-evening-bundle",
       "destination": "/collections/bundles",
       "permanent": false
     }
