@@ -104,7 +104,7 @@ button, select, input { font: inherit; }
 .follow { background: var(--plum); color: #fff; text-align: center; padding: var(--band-gap) 16px; }
 .follow h2 { font-size: 44px; } .follow p { margin: 8px 0 0; } .follow-links { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
 .badges { background: var(--rose); color: var(--plum-deep); padding: var(--band-gap) 0; }
-.badges-row { display: grid; gap: 28px; text-align: center; } @media (min-width: 800px) { .badges-row { grid-template-columns: repeat(3, 1fr); } }
+.badges-row { display: grid; gap: 28px; text-align: center; } @media (min-width: 800px) { .badges-row { grid-auto-flow: column; grid-auto-columns: 1fr; } }
 .badges h4 { font-size: 22px; margin: 8px 0 2px; color: var(--plum); } .badges p { margin: 0; font-size: 13px; }
 .footer { background: var(--ink); color: #fff; padding: 32px 0 20px; font-size: 13px; }
 .footer-row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; } .footer p { margin: 4px 0 0; opacity: .7; }
