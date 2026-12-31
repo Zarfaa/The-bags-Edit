@@ -25,7 +25,7 @@ export const SALE = { live: false }
 // Switches itself off after endsAt, and while SALE.live is true. Keep in sync with apps-script/Code.gs.
 export const OFFER = {
   name: 'Year End Offer',
-  endsAt: '2027-01-05T23:59:59+05:00',
+  endsAt: '2026-12-31T13:00:00+05:00', // ended early when the sale prices were lowered
   endsLabel: '5 January',
   two: 10,
   three: 10, // same as two: a higher rate for 3 bags took some orders under the 25% margin rule
@@ -44,20 +44,20 @@ export const PROMO = {
     'red-shoulder-bag': 2499,
     'olive-shoulder-bag': 2499,
     'skin-shoulder-bag': 2499,
-    'beige-canvas-bag': 2699,
-    'black-canvas-bag': 2699,
-    'brown-canvas-bag': 2699,
-    'tan-bloom-shoulder-bag': 2699,
-    'black-bloom-shoulder-bag': 2699,
-    'brown-nora-crossbody-bag': 2799,
-    'red-nora-crossbody-bag': 2799,
-    'yellow-tote-bag': 2799,
-    'beige-windsor-leather-tote': 2899,
-    'brown-windsor-leather-tote': 2899,
-    'black-sienna-shoulder-bag': 2899,
-    'brown-sienna-shoulder-bag': 2899,
-    'beige-aira-tote-bag': 2999,
-    'brown-aira-tote-bag': 2999,
+    'beige-canvas-bag': 2399,
+    'black-canvas-bag': 2399,
+    'brown-canvas-bag': 2399,
+    'tan-bloom-shoulder-bag': 2399,
+    'black-bloom-shoulder-bag': 2399,
+    'brown-nora-crossbody-bag': 2499,
+    'red-nora-crossbody-bag': 2499,
+    'yellow-tote-bag': 2549,
+    'beige-windsor-leather-tote': 2749,
+    'brown-windsor-leather-tote': 2749,
+    'black-sienna-shoulder-bag': 2699,
+    'brown-sienna-shoulder-bag': 2699,
+    'beige-aira-tote-bag': 2699,
+    'brown-aira-tote-bag': 2699,
     'cyme-tote': 3395,
     'black-croc-leather-bag': 2299,
     'office-to-weekend-bundle': 4899,
@@ -75,7 +75,8 @@ export const FREE_DELIVERY_CODES = ['WELCOME10']
 
 // % off all items (after other discounts, delivery not counted) when the customer pays by bank transfer. 0 = off.
 // Keep in sync with BANK_DISCOUNT_PERCENT in apps-script/Code.gs.
-export const BANK_DISCOUNT = { percent: 10 }
+// Off since 31 Dec 2026: on top of the lower sale prices it took bags far under 23% margin. It was 10.
+export const BANK_DISCOUNT = { percent: 0 }
 
 // Smallest order accepted: items total after discounts, delivery not counted. null = no minimum.
 // Keep in sync with MIN_ORDER in apps-script/Code.gs.

@@ -23,7 +23,8 @@ export default function Header() {
   return (
     <>
       <div className="announce">
-        <span>{BANK_DISCOUNT.percent}% off with bank transfer</span>
+        {PROMO.freeDelivery && promoOn(PROMO) && <span>{PROMO.name}: ends {PROMO.endsLabel}</span>}
+        {BANK_DISCOUNT.percent > 0 && <span>{BANK_DISCOUNT.percent}% off with bank transfer</span>}
         <span>{PROMO.freeDelivery && promoOn(PROMO) ? `Free delivery on all bags until ${PROMO.endsLabel}` : `Free delivery with code ${FREE_DELIVERY_CODES[0]}`}</span>
         {offerOn() && <span>{OFFER.two}% off two or more bags until {OFFER.endsLabel}</span>}
       </div>
