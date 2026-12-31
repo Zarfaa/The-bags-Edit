@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { BANK_DISCOUNT, DELIVERY, FREE_DELIVERY_CODES, SHIPPING, STORE, MIN_ORDER } from '../config'
+import { BANK_DISCOUNT, DELIVERY, FREE_DELIVERY_CODES, PROMO, SHIPPING, STORE, MIN_ORDER } from '../config'
+import { promoOn } from '../lib/pricing'
 import { formatPrice } from '../lib/format'
 
 const email = <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
@@ -16,6 +17,7 @@ export const POLICIES = {
         <h2>Delivery time</h2>
         <p>Orders are processed within {DELIVERY.processingDays} business days. Delivery across Pakistan typically takes <strong>{DELIVERY.transitDays} business days after dispatch</strong>.</p>
         <h2>Shipping charges</h2>
+        {PROMO.freeDelivery && promoOn(PROMO) && <p><strong>{PROMO.name}: free delivery on any order with a bag until {PROMO.endsLabel}.</strong> The usual charges below apply after that.</p>}
         <p>Shipping is a flat <strong>{formatPrice(SHIPPING.flatRate)}</strong> per order. Orders of <strong>{formatPrice(SHIPPING.freeShippingThreshold)} or more</strong> ship free, and so do orders placed with code <strong>{FREE_DELIVERY_CODES[0]}</strong>.</p>
         <p>The minimum order is <strong>{formatPrice(MIN_ORDER)}</strong>, not counting delivery.</p>
         <h2>Coverage</h2>
