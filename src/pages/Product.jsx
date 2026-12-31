@@ -17,7 +17,8 @@ import { average, customerPhotos, fetchReviews, savedReviews } from '../lib/revi
 import { getProduct, related, products } from '../lib/products'
 import { RENAMED_HANDLES, RETIRED } from '../lib/renamedHandles'
 import { thumb } from '../lib/photos'
-import { formatPrice, discountPercent } from '../lib/format'
+import { formatPrice } from '../lib/format'
+import { saleBadge } from '../lib/badge'
 import { useCart } from '../context/CartContext'
 import { useSeo } from '../lib/useSeo'
 import { noindexMeta, productMeta, withReviewSchema } from '../lib/seo'
@@ -50,7 +51,6 @@ export default function Product() {
   const photos = customerPhotos(reviews)
   const bundle = bundleSaving(product)
   const was = bundle ? (bundle.save > 0 ? bundle.separate : null) : product.compareAtPrice
-  const off = discountPercent(product.price, was)
   const extras = pairItems(product, products)
   // the bag starts ticked, accessories start unticked
   const isOn = (h) => (h === '__self' ? !toggled[h] : !!toggled[h])
@@ -74,7 +74,7 @@ export default function Product() {
   return (
     <>
       <section className="container section pdp">
-        <ProductGallery key={product.handle} product={product} badge={off > 0 ? `${off}% off` : categoryLabel(product)} />
+        <ProductGallery key={product.handle} product={product} badge={saleBadge(product) || categoryLabel(product)} />
 
         <div className="pdp-info">
           <ul className="tag-pills" aria-label="Product highlights">
