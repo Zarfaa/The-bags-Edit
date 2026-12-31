@@ -311,7 +311,7 @@
     "seoTitle": "",
     "seoDescription": "",
     "liveOverride": false,
-    "salePrice": 2699
+    "salePrice": 2499
   },
   {
     "id": "black-sienna-shoulder-bag",
@@ -356,7 +356,7 @@
     "seoTitle": "",
     "seoDescription": "",
     "liveOverride": false,
-    "salePrice": 2699
+    "salePrice": 2499
   },
   {
     "id": "cherry-keychain",
@@ -785,7 +785,7 @@
     "seoTitle": "",
     "seoDescription": "Durable black canvas tote with PU trim, perfect for work & college. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2399
+    "salePrice": 2499
   },
   {
     "id": "brown-canvas-bag",
@@ -826,7 +826,7 @@
     "seoTitle": "",
     "seoDescription": "Durable brown canvas tote with PU trim, perfect for daily essentials. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2399
+    "salePrice": 2499
   },
   {
     "id": "gray-shoulder-bag",
@@ -1081,7 +1081,7 @@
     "seoTitle": "",
     "seoDescription": "Timeless beige faux leather tote for office & everyday functionality. Premium finish. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2749
+    "salePrice": 2799
   },
   {
     "id": "black-croc-leather-bag",
@@ -1219,7 +1219,7 @@
     "seoTitle": "",
     "seoDescription": "Structured brown faux leather tote for office & meetings. Premium feel, spacious interior. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2749
+    "salePrice": 2799
   },
   {
     "id": "brown-aira-tote-bag",
@@ -1394,6 +1394,6 @@
     "seoTitle": "",
     "seoDescription": "Beige canvas tote for work, college & daily essentials, with a long adjustable strap. COD available, free shipping over Rs. 3,499.",
     "liveOverride": false,
-    "salePrice": 2399
+    "salePrice": 2499
   }
 ]
