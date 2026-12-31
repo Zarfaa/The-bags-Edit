@@ -21,7 +21,7 @@ export const POLICIES = {
         <h2>Coverage</h2>
         <p>We ship to all cities and towns across Pakistan, including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar and Quetta.</p>
         <h2>Payment on delivery</h2>
-        <p>Cash on Delivery is available on all orders, and you can open your parcel and check it before you pay. If you choose bank transfer, you get <strong>{BANK_DISCOUNT.percent}% off your items</strong> (delivery not included) and we dispatch your order once your payment is confirmed.</p>
+        <p>Cash on Delivery is available on all orders, and you can open your parcel and check it before you pay. If you choose bank transfer, {BANK_DISCOUNT.percent > 0 && <>you get <strong>{BANK_DISCOUNT.percent}% off your items</strong> (delivery not included) and </>}we dispatch your order once your payment is confirmed.</p>
         <h2>Order tracking</h2>
         <p>Once your order is dispatched, you will receive a tracking number via WhatsApp or email.</p>
         <h2>Please check your details</h2>
