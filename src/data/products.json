@@ -637,7 +637,7 @@
     "title": "Tan Bloom Shoulder Bag",
     "description": "<p>A soft tan shoulder bag with a fine grain, sized for a day out.</p>",
     "material": "Grain-textured PU (faux leather)",
-    "price": 2895,
+    "price": 2845,
     "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
@@ -671,7 +671,7 @@
       {
         "sku": null,
         "name": "bronze",
-        "price": 2895,
+        "price": 2845,
         "compareAtPrice": null,
         "inStock": true,
         "qty": 10
@@ -748,7 +748,7 @@
     "title": "Black Canvas Bag",
     "description": "<p>A structured canvas bag in black that works with almost everything you own.</p>",
     "material": "Canvas",
-    "price": 2895,
+    "price": 2845,
     "compareAtPrice": null,
     "collections": [
       "tote-bags",
@@ -775,7 +775,7 @@
       {
         "sku": null,
         "name": "black",
-        "price": 2895,
+        "price": 2845,
         "compareAtPrice": null,
         "inStock": true,
         "qty": 30
@@ -793,7 +793,7 @@
     "title": "Brown Canvas Bag",
     "description": "<p>A structured canvas bag in warm brown, light enough for every day.</p>",
     "material": "Canvas",
-    "price": 2895,
+    "price": 2845,
     "compareAtPrice": null,
     "collections": [
       "tote-bags",
@@ -816,7 +816,7 @@
       {
         "sku": null,
         "name": "brown",
-        "price": 2895,
+        "price": 2845,
         "compareAtPrice": null,
         "inStock": true,
         "qty": 20
@@ -1035,7 +1035,7 @@
     "title": "Beige Windsor Tote",
     "description": "<p>A clean, structured tote in beige with tan trim and a buckled front. Made to hold a laptop without looking like a laptop bag.</p>",
     "material": "PU (faux leather)",
-    "price": 3195,
+    "price": 3099,
     "compareAtPrice": null,
     "collections": [
       "tote-bags",
@@ -1071,7 +1071,7 @@
       {
         "sku": null,
         "name": "beige",
-        "price": 3195,
+        "price": 3099,
         "compareAtPrice": null,
         "inStock": true,
         "qty": 19
@@ -1185,7 +1185,7 @@
     "title": "Brown Windsor Tote",
     "description": "<p>A clean, structured tote in tan with black trim and a buckled front. Made to hold a laptop without looking like a laptop bag.</p>",
     "material": "PU (faux leather)",
-    "price": 3195,
+    "price": 3099,
     "compareAtPrice": null,
     "collections": [
       "tote-bags"
@@ -1209,7 +1209,7 @@
       {
         "sku": null,
         "name": "bronze",
-        "price": 3195,
+        "price": 3099,
         "compareAtPrice": null,
         "inStock": true,
         "qty": 19
@@ -1287,7 +1287,7 @@
     "title": "Black Bloom Shoulder Bag",
     "description": "<p>A black shoulder bag with a fine grain, sized for a day out.</p>",
     "material": "Grain-textured PU (faux leather)",
-    "price": 2895,
+    "price": 2845,
     "compareAtPrice": null,
     "collections": [
       "shoulder-bags"
@@ -1329,7 +1329,7 @@
       {
         "sku": null,
         "name": "black",
-        "price": 2895,
+        "price": 2845,
         "compareAtPrice": null,
         "inStock": true,
         "qty": 20
@@ -1347,7 +1347,7 @@
     "title": "Beige Canvas Bag",
     "description": "<p>A structured canvas bag in natural beige, light enough for every day.</p>",
     "material": "Canvas",
-    "price": 2895,
+    "price": 2845,
     "compareAtPrice": null,
     "collections": [
       "tote-bags"
@@ -1384,7 +1384,7 @@
       {
         "sku": null,
         "name": "beige",
-        "price": 2895,
+        "price": 2845,
         "compareAtPrice": null,
         "inStock": true,
         "qty": 10
