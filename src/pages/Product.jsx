@@ -7,6 +7,7 @@ import ProductGallery from '../components/ProductGallery'
 import Accordion from '../components/Accordion'
 import PairPicker from '../components/PairPicker'
 import { DeliverySteps, TrustTiles } from '../components/Trust'
+import VideoRow from '../components/VideoRow'
 import { BUNDLE_DISCOUNT } from '../config'
 import { bundleSaving } from '../lib/bundles'
 import { kindOf, bundleDiscount, pairItems, offerOn } from '../lib/discount'
@@ -106,6 +107,7 @@ export default function Product() {
               {!product.inStock ? 'Sold out' : nothing ? 'Select an item' : `${lines.length > 1 ? `Add ${lines.length} items` : 'Add to cart'} · ${formatPrice(total)}`}
             </button>
           </div>
+          <p className="cod-note"><strong>Cash on Delivery.</strong> Open your parcel before you pay.</p>
           {added && (
             <p className="added">Added to cart. <Link to="/cart" className="link-arrow">View cart</Link></p>
           )}
@@ -165,6 +167,8 @@ export default function Product() {
         <h2 className="section-title">Customer reviews</h2>
         <ReviewCarousel reviews={reviews} />
       </section>
+
+      <VideoRow />
 
       <section className="container section">
         <h2 className="section-title">You may also like</h2>

@@ -9,6 +9,7 @@ import { homeMeta } from '../lib/seo'
 import { SITE_URL } from '../lib/site'
 import { formatPrice } from '../lib/format'
 import ProductCard from '../components/ProductCard'
+import VideoRow from '../components/VideoRow'
 import { bestSellers, getProduct, inCollection, products } from '../lib/products'
 import { COLLECTIONS, STORE } from '../config'
 
@@ -87,6 +88,8 @@ export default function Home() {
           })}
         </div>
       </section>
+
+      <VideoRow />
 
       <section className="section reviews">
         <div className="container">

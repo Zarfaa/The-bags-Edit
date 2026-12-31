@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { BANK_DISCOUNT, FREE_DELIVERY_CODES, OFFER, STORE } from '../config'
+import { BANK_DISCOUNT, FREE_DELIVERY_CODES, OFFER, PROMO, STORE } from '../config'
 import { offerOn } from '../lib/discount'
+import { promoOn } from '../lib/pricing'
 
 export default function Header() {
   const { count } = useCart()
@@ -23,7 +24,7 @@ export default function Header() {
     <>
       <div className="announce">
         <span>{BANK_DISCOUNT.percent}% off with bank transfer</span>
-        <span>Free delivery with code {FREE_DELIVERY_CODES[0]}</span>
+        <span>{PROMO.freeDelivery && promoOn(PROMO) ? `Free delivery on all bags until ${PROMO.endsLabel}` : `Free delivery with code ${FREE_DELIVERY_CODES[0]}`}</span>
         {offerOn() && <span>{OFFER.two}% off two or more bags until {OFFER.endsLabel}</span>}
       </div>
       <header className="header">
