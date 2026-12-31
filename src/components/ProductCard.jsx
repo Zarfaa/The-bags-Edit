@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom'
 import ProductImage from './ProductImage'
-import { formatPrice, discountPercent } from '../lib/format'
+import { formatPrice } from '../lib/format'
+import { saleBadge } from '../lib/badge'
 import { bundleSaving } from '../lib/bundles'
 
 export default function ProductCard({ product, eager }) {
   const bundle = bundleSaving(product)
   const was = bundle ? (bundle.save > 0 ? bundle.separate : null) : product.compareAtPrice
-  const off = discountPercent(product.price, was) // same figure as the badge on the product page
+  const badge = saleBadge(product)
   return (
     <Link to={`/products/${product.handle}`} className="card">
       <div className="card-media">
         <ProductImage product={product} eager={eager} />
-        {!product.inStock ? <span className="badge badge-dark">Sold out</span> : off > 0 && <span className="badge badge-sale">{off}% off</span>}
+        {!product.inStock ? <span className="badge badge-dark">Sold out</span> : badge && <span className="badge badge-sale">{badge}</span>}
       </div>
       <div className="card-body">
         <h3>{product.title}</h3>
